@@ -4,7 +4,19 @@
   <url>
     <loc>https://kanjidoku.net/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/"/>
@@ -12,7 +24,19 @@
   <url>
     <loc>https://kanjidoku.net/es/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/"/>
@@ -20,7 +44,9 @@
   <url>
     <loc>https://kanjidoku.net/it/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/"/>
@@ -28,7 +54,9 @@
   <url>
     <loc>https://kanjidoku.net/ja/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/"/>

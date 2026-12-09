@@ -34,8 +34,8 @@ OUT = os.path.join(HERE, "..", "docs")
 DOMAIN = "kanjidoku.net"
 ORIGIN = "https://" + DOMAIN
 
-LANGS = ["en", "es", "it", "ja"]
-PATH = {"en": "/", "es": "/es/", "it": "/it/", "ja": "/ja/"}
+LANGS = ["en", "de", "es", "fr", "it", "ja"]
+PATH = {"en": "/", "de": "/de/", "es": "/es/", "fr": "/fr/", "it": "/it/", "ja": "/ja/"}
 
 # Page-level copy. Not element copy, so it lives here rather than in the
 # markup: a title and a description have no element to hang off.
@@ -71,6 +71,22 @@ META = {
                 "無料の見本と筆順の資料もあります。",
         "og_alt": "三つの網かけマスが日本語を綴る Kanjidoku の盤面。",
     },
+    "fr": {
+        "title": "Kanjidoku — le sudoku qui vous laisse un mot",
+        "desc": "Le sudoku joué avec des kanji. Remplissez la grille, lisez les "
+                "cases grisées dans l’ordre\u00a0: elles forment un vrai mot "
+                "japonais. Quatre niveaux du JLPT et Kanadoku, avec des grilles "
+                "d’essai gratuites et des guides d’ordre des traits.",
+        "og_alt": "Une grille Kanjidoku dont trois cases grisées forment 日本語.",
+    },
+    "de": {
+        "title": "Kanjidoku — Sudoku, das dir ein Wort hinterlässt",
+        "desc": "Sudoku mit Kanji. Füll das Raster aus, lies die grauen Felder "
+                "der Reihe nach, und sie ergeben ein echtes japanisches Wort. "
+                "Vier JLPT-Stufen und Kanadoku, mit kostenlosen Leseproben und "
+                "Anleitungen zur Strichreihenfolge.",
+        "og_alt": "Ein Kanjidoku-Raster, dessen drei graue Felder 日本語 ergeben.",
+    },
 }
 
 STROKES_META = {
@@ -81,9 +97,11 @@ STROKES_META = {
     "og_alt": "Three characters drawn large with every stroke numbered.",
 }
 
-LABEL = {"en": "EN", "es": "ES", "it": "IT", "ja": "日本語"}
-NAME = {"en": "English", "es": "Español", "it": "Italiano", "ja": "日本語"}
-OG_LOCALE = {"en": "en_US", "es": "es_ES", "it": "it_IT", "ja": "ja_JP"}
+LABEL = {"en": "EN", "de": "DE", "es": "ES", "fr": "FR", "it": "IT", "ja": "日本語"}
+NAME = {"en": "English", "de": "Deutsch", "es": "Español", "fr": "Français",
+        "it": "Italiano", "ja": "日本語"}
+OG_LOCALE = {"en": "en_US", "de": "de_DE", "es": "es_ES", "fr": "fr_FR",
+             "it": "it_IT", "ja": "ja_JP"}
 
 IMG = {
     "__HERO_V1__": "hero-v1.webp",
@@ -247,6 +265,9 @@ def head(lang, title, desc, url, og_image, og_alt, alternates=True):
         '<meta property="og:image:height" content="630">',
         '<meta property="og:image:alt" content="%s">' % og_alt,
         '<meta name="twitter:card" content="summary_large_image">',
+        '<link rel="icon" href="/favicon.ico" sizes="any">',
+        '<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         '<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">',
         '<meta name="theme-color" content="#141519" media="(prefers-color-scheme: dark)">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
@@ -398,12 +419,13 @@ def localise(body, lang, en, src):
         return body
     table = json.loads(table_json(src, lang))
     out = body
+    # every element carrying the key, not just the first: the buy, sample and
+    # download buttons repeat once per book, and they are written by buttons()
+    # rather than lifted from the markup, so they are not in `en` either
     for key, value in table.items():
-        if key not in en:
-            continue
         pat = re.compile(r'(<([a-z0-9]+)[^>]*\bdata-i18n="%s"[^>]*>)(.*?)(</\2>)'
                          % re.escape(key), re.S)
-        out, n = pat.subn(lambda m: m.group(1) + value + m.group(4), out, count=1)
+        out, n = pat.subn(lambda m: m.group(1) + value + m.group(4), out)
     return out
 
 
@@ -568,6 +590,11 @@ def build_extras():
         for name in names:
             shutil.copy2(os.path.join(HERE, "pdf", name),
                          os.path.join(OUT, folder, name))
+
+    # favicons go at the root: browsers ask for /favicon.ico without being told.
+    # source-1080.png stays behind; it is the master the others were cut from.
+    for name in ("favicon.ico", "favicon-32.png", "apple-touch-icon.png"):
+        shutil.copy2(os.path.join(HERE, "icons", name), os.path.join(OUT, name))
 
     shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"),
                     dirs_exist_ok=True)

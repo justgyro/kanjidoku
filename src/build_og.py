@@ -20,13 +20,17 @@ OUT = os.path.join(HERE, "og")
 
 STRAP = {
     "en": "Sudoku that leaves you with a word",
+    "de": "Sudoku, das dir ein Wort hinterlässt",
     "es": "Sudoku que te deja una palabra",
+    "fr": "Le sudoku qui vous laisse un mot",
     "it": "Sudoku che ti lascia una parola",
     "ja": "解いたあとに、言葉が残る数独",
 }
 FOOT = {
     "en": "Five books · JLPT N5 to N1 · free sample puzzles",
+    "de": "Fünf Bücher · JLPT N5 bis N1 · kostenlose Leseproben",
     "es": "Cinco libros · JLPT N5 a N1 · puzles de muestra gratis",
+    "fr": "Cinq livres · JLPT N5 à N1 · grilles d’essai gratuites",
     "it": "Cinque libri · JLPT N5 a N1 · schemi di prova gratis",
     "ja": "全五冊 · JLPT N5〜N1 · 無料の見本",
 }
@@ -58,9 +62,9 @@ body.wide{grid-template-columns:1fr 470px}
   <h1>__TITLE__</h1>
   <p class="strap">__STRAP__</p>
   <div class="ladder">
-    <span style="background:#3573bc"></span><span style="background:#45a099"></span>
-    <span style="background:#88c029"></span><span style="background:#fa9716"></span>
-    <span style="background:#eb2b92"></span><span style="background:#9d4bd7"></span>
+    <span style="background:#9d4bd7"></span><span style="background:#3573bc"></span>
+    <span style="background:#45a099"></span><span style="background:#88c029"></span>
+    <span style="background:#fa9716"></span><span style="background:#eb2b92"></span>
   </div>
   <p class="foot">__FOOT__</p>
 </div>

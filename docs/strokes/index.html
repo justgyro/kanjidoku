@@ -17,6 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Three characters drawn large with every stroke numbered.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141519" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,7 +176,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
   .steps{grid-template-columns:1fr; gap:24px}
   .book,.book.pending-book{grid-template-columns:1fr; gap:22px}
   .book .art{max-width:230px}
-  .samples{grid-template-columns:1fr 1fr}
+  .samples{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sample.wide{flex-direction:column; align-items:flex-start; gap:14px}
   .inside{grid-template-columns:1fr 1fr}
   .proof ul{grid-template-columns:1fr}
@@ -297,6 +300,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
       <h1>Stroke order</h1>
       <p class="strap">Every character in the book, big enough to read.</p>
       <div class="ladder" aria-hidden="true">
+        <span style="background:var(--kana)"></span>
         <span style="background:var(--n5)"></span>
         <span style="background:var(--n4)"></span>
         <span style="background:var(--n3)"></span>
