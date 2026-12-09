@@ -129,6 +129,12 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .spec b{display:block; font-size:19px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
 .spec span{font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
 .actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.actions .reviews{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500;
+  color:var(--muted); text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:var(--rule); padding:6px 2px}
+.actions .reviews:hover{color:var(--ink); text-decoration-color:var(--ink)}
+/* the reviews live on amazon.com, so the link only matters where Buy goes elsewhere */
+:root:not([data-lang="it"]):not([data-lang="de"]):not([data-lang="fr"]):not([data-lang="ja"]) .actions .reviews{display:none}
 
 .btn{
   display:inline-flex; align-items:center; gap:8px;

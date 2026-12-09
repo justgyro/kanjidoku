@@ -208,12 +208,19 @@ def buttons(body, script):
 
     for key in ("vol1", "n3", "n2", "n1", "kana"):
         url = (amazon.get(key) or "").strip()
+        asin = re.search(r"/dp/(\w+)", url).group(1) if url else None
         if url:
-            buy = ('<a class="btn" href="%s" target="_blank" rel="noopener" '
-                   'data-i18n="btn.buy">Buy on Amazon</a>' % url)
+            buy = ('<a class="btn" href="https://www.amazon.com/dp/%s" data-asin="%s" '
+                   'target="_blank" rel="noopener" data-i18n="btn.buy">Buy on Amazon</a>'
+                   % (asin, asin))
         else:
             buy = ('<span class="pending" data-i18n="btn.soon"><i></i> '
                    "Coming to Amazon</span>")
+        # the reviews are all on amazon.com; CSS shows this only on pages whose
+        # Buy button goes to a local store
+        reviews = (' <a class="reviews" href="https://www.amazon.com/dp/%s" target="_blank" '
+                   'rel="noopener" data-i18n="btn.reviews">Read the reviews on Amazon.com</a>'
+                   % asin) if asin else ""
         pdf = SAMPLERS.get(key)
         if pdf:
             dl = ('<a class="btn ghost" href="/samples/%s" data-i18n="btn.sample">'
@@ -221,7 +228,7 @@ def buttons(body, script):
         else:
             dl = '<span class="pending" data-i18n="btn.coming"><i></i> Coming</span>'
         body = once(body, '<div class="actions" data-book="%s"></div>' % key,
-                    '<div class="actions" data-book="%s">%s %s</div>' % (key, buy, dl),
+                    '<div class="actions" data-book="%s">%s %s%s</div>' % (key, buy, dl, reviews),
                     "actions " + key)
 
     # the sampler cards lower down: a button that JS upgraded becomes a link
@@ -407,10 +414,28 @@ applyLang(document.documentElement.getAttribute("data-lang") || "en");''' % json
         doc = document(
             lang,
             head(lang, m["title"], m["desc"], url, "/og/card-%s.png" % lang, m["og_alt"]),
-            css, localise(body, lang, en, src), script)
+            css, local_store(localise(body, lang, en, src), lang), script)
         rel = "index.html" if lang == "en" else lang + "/index.html"
         write(rel, doc)
         print("  %-16s %6.1f KB" % (rel, len(doc.encode()) / 1024))
+
+
+# Buy goes to the reader's own store on these pages; the rest use amazon.com.
+# Same list as STORE in template.html, which applies it when the language is
+# switched in place.
+STORE = {"it": "www.amazon.it", "de": "www.amazon.de", "fr": "www.amazon.fr",
+         "ja": "www.amazon.co.jp"}
+
+
+def local_store(body, lang):
+    host = STORE.get(lang)
+    if not host:
+        return body
+    body, n = re.subn(r'href="https://www\.amazon\.com/dp/(\w+)" data-asin=',
+                      lambda m: 'href="https://%s/dp/%s" data-asin=' % (host, m.group(1)), body)
+    if n != 5:
+        raise SystemExit("local store links for %s: %d, expected 5" % (lang, n))
+    return body
 
 
 def localise(body, lang, en, src):

@@ -171,6 +171,12 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .spec b{display:block; font-size:19px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
 .spec span{font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
 .actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.actions .reviews{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500;
+  color:var(--muted); text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:var(--rule); padding:6px 2px}
+.actions .reviews:hover{color:var(--ink); text-decoration-color:var(--ink)}
+/* the reviews live on amazon.com, so the link only matters where Buy goes elsewhere */
+:root:not([data-lang="it"]):not([data-lang="de"]):not([data-lang="fr"]):not([data-lang="ja"]) .actions .reviews{display:none}
 
 .btn{
   display:inline-flex; align-items:center; gap:8px;
@@ -405,7 +411,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
           <div><b>160</b><span data-i18n="lbl.pages">Páginas</span></div>
           <div><b data-i18n="b1.squaresn">3.791</b><span data-i18n="b1.squares">Casillas por rellenar</span></div>
         </div>
-        <div class="actions" data-book="vol1"><a class="btn" href="https://www.amazon.com/dp/B0HKYGP2TP" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-vol1-N5.N4-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a></div>
+        <div class="actions" data-book="vol1"><a class="btn" href="https://www.amazon.com/dp/B0HKYGP2TP" data-asin="B0HKYGP2TP" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-vol1-N5.N4-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a> <a class="reviews" href="https://www.amazon.com/dp/B0HKYGP2TP" target="_blank" rel="noopener" data-i18n="btn.reviews">Lee las reseñas en Amazon.com</a></div>
       </div>
     </div>
 
@@ -424,7 +430,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
           <div><b>497</b><span data-i18n="lbl.indexed">Caracteres indexados</span></div>
           <div><b>170</b><span data-i18n="lbl.pages">Páginas</span></div>
         </div>
-        <div class="actions" data-book="n3"><a class="btn" href="https://www.amazon.com/dp/B0HKYD525C" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-vol2-N3-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a></div>
+        <div class="actions" data-book="n3"><a class="btn" href="https://www.amazon.com/dp/B0HKYD525C" data-asin="B0HKYD525C" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-vol2-N3-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a> <a class="reviews" href="https://www.amazon.com/dp/B0HKYD525C" target="_blank" rel="noopener" data-i18n="btn.reviews">Lee las reseñas en Amazon.com</a></div>
       </div>
     </div>
 
@@ -443,7 +449,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
           <div><b>13</b><span data-i18n="lbl.phrases">Expresiones de cuatro caracteres</span></div>
           <div><b>170</b><span data-i18n="lbl.pages">Páginas</span></div>
         </div>
-        <div class="actions" data-book="n2"><a class="btn" href="https://www.amazon.com/dp/B0HKY7G1JL" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-vol3-N2-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a></div>
+        <div class="actions" data-book="n2"><a class="btn" href="https://www.amazon.com/dp/B0HKY7G1JL" data-asin="B0HKY7G1JL" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-vol3-N2-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a> <a class="reviews" href="https://www.amazon.com/dp/B0HKY7G1JL" target="_blank" rel="noopener" data-i18n="btn.reviews">Lee las reseñas en Amazon.com</a></div>
       </div>
     </div>
 
@@ -463,7 +469,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
           <div><b>164</b><span data-i18n="lbl.pages">Páginas</span></div>
         </div>
         <p class="caveat" data-i18n="b4.caveat">En este no hay páginas de práctica de escritura. Da por hecho que ya sabes escribir y dedica esas páginas a diez puzles más. El trazado está en los volúmenes uno a tres. El orden de trazos de los 705 caracteres se puede <a class='inline' data-strokes href='#'>descargar gratis</a>.</p>
-        <div class="actions" data-book="n1"><a class="btn" href="https://www.amazon.com/dp/B0HKYD9RTV" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-vol4-N1-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a></div>
+        <div class="actions" data-book="n1"><a class="btn" href="https://www.amazon.com/dp/B0HKYD9RTV" data-asin="B0HKYD9RTV" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-vol4-N1-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a> <a class="reviews" href="https://www.amazon.com/dp/B0HKYD9RTV" target="_blank" rel="noopener" data-i18n="btn.reviews">Lee las reseñas en Amazon.com</a></div>
       </div>
     </div>
 
@@ -482,7 +488,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
           <div><b>3</b><span data-i18n="lbl.parts">Partes</span></div>
           <div><b>153</b><span data-i18n="lbl.pages">Páginas</span></div>
         </div>
-        <div class="actions" data-book="kana"><a class="btn" href="https://www.amazon.com/dp/B0HL4ZLSV3" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanadoku-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a></div>
+        <div class="actions" data-book="kana"><a class="btn" href="https://www.amazon.com/dp/B0HL4ZLSV3" data-asin="B0HL4ZLSV3" target="_blank" rel="noopener" data-i18n="btn.buy">Comprar en Amazon</a> <a class="btn ghost" href="/samples/kanadoku-sampler.pdf" data-i18n="btn.sample">Puzles de muestra gratis</a> <a class="reviews" href="https://www.amazon.com/dp/B0HL4ZLSV3" target="_blank" rel="noopener" data-i18n="btn.reviews">Lee las reseñas en Amazon.com</a></div>
       </div>
     </div>
 
@@ -680,6 +686,7 @@ const EN_MARKUP = {
 const STRINGS = {
   en: {
     "btn.buy": "Buy on Amazon",
+    "btn.reviews": "Read the reviews on Amazon.com",
     "btn.soon": "<i></i> Coming to Amazon",
     "btn.sample": "Free sample puzzles",
     "btn.unavailable": "Sample unavailable here",
@@ -781,6 +788,7 @@ const STRINGS = {
     "human.p3": "Sie sind eine gute Ergänzung zu deinen anderen Lernmaterialien. Deshalb stehen sie neben deinem Lehrbuch, statt mit ihm zu konkurrieren, und deshalb fangen viele nach dem einen gleich das nächste an.",
     "footer.tag": "Rätselbücher, die dir etwas hinterlassen.",
     "btn.buy": "Bei Amazon kaufen",
+    "btn.reviews": "Rezensionen auf Amazon.com lesen",
     "btn.soon": "<i></i> Bald bei Amazon",
     "btn.sample": "Kostenlose Leseprobe",
     "btn.unavailable": "Leseprobe hier nicht verfügbar",
@@ -884,6 +892,7 @@ const STRINGS = {
     "strokes.line": "Las guías de orden de trazos también son gratuitas, una por volumen: cada carácter del libro dibujado en grande, con el orden en que se traza. <a class=\"inline\" data-strokes href=\"#\">Aquí están</a>.",
     "footer.tag": "Libros de puzles que te dejan algo.",
     "btn.buy": "Comprar en Amazon",
+    "btn.reviews": "Lee las reseñas en Amazon.com",
     "btn.soon": "<i></i> Próximamente en Amazon",
     "btn.sample": "Puzles de muestra gratis",
     "btn.unavailable": "Muestra no disponible aquí",
@@ -985,6 +994,7 @@ const STRINGS = {
     "human.p3": "Ils complètent très bien vos autres supports d’apprentissage. C’est pourquoi ils se rangent à côté de votre manuel au lieu de lui faire concurrence, et pourquoi on en finit un pour en commencer un autre.",
     "footer.tag": "Des livres de jeux qui vous laissent quelque chose.",
     "btn.buy": "Acheter sur Amazon",
+    "btn.reviews": "Lire les avis sur Amazon.com",
     "btn.soon": "<i></i> Bientôt sur Amazon",
     "btn.sample": "Grilles d’essai gratuites",
     "btn.unavailable": "Extrait indisponible ici",
@@ -1088,6 +1098,7 @@ const STRINGS = {
     "strokes.line": "Anche le guide all’ordine dei tratti sono gratuite, una per volume: ogni carattere del libro disegnato in grande, con l’ordine in cui si traccia. <a class=\"inline\" data-strokes href=\"#\">Sono qui</a>.",
     "footer.tag": "Libri di enigmi che ti lasciano qualcosa.",
     "btn.buy": "Compra su Amazon",
+    "btn.reviews": "Leggi le recensioni su Amazon.com",
     "btn.soon": "<i></i> Presto su Amazon",
     "btn.sample": "Schemi di prova gratis",
     "btn.unavailable": "Estratto non disponibile qui",
@@ -1191,6 +1202,7 @@ const STRINGS = {
     "strokes.line": "筆順の一覧も無料です。巻ごとに一冊、収録字をすべて大きく、書く順番つきで。<a class=\"inline\" data-strokes href=\"#\">こちらから</a>。",
     "footer.tag": "何かが残るパズルブックを。",
     "btn.buy": "Amazonで買う",
+    "btn.reviews": "Amazon.comでレビューを読む",
     "btn.soon": "<i></i> Amazonで近日公開",
     "btn.sample": "無料の見本パズル",
     "btn.unavailable": "この画面では保存できません",
@@ -1221,6 +1233,18 @@ const STRINGS = {
 
 /* Where the stroke-order page lives. On kanjidoku.net this becomes "/strokes". */
 const STROKES = "/strokes/";
+
+/* Buy goes to the reader's own Amazon store on the Italian, French, German
+   and Japanese pages. English and Spanish readers are spread over too many
+   countries to guess, so they stay on amazon.com. Same list in build_site.py. */
+const STORE = { it: "www.amazon.it", de: "www.amazon.de", fr: "www.amazon.fr", ja: "www.amazon.co.jp" };
+
+function wireStores() {
+  const host = STORE[lang] || "www.amazon.com";
+  document.querySelectorAll("a[data-asin]").forEach(function (a) {
+    a.href = "https://" + host + "/dp/" + a.dataset.asin;
+  });
+}
 
 function wireStrokeLinks() {
   document.querySelectorAll("a[data-strokes]").forEach(function (a) {
@@ -1263,6 +1287,7 @@ function applyLang(code) {
   });
   try { localStorage.setItem("kanjidoku.lang", lang); } catch (e) {}
   wireStrokeLinks();
+  wireStores();
 }
 
 const PATHS = {
