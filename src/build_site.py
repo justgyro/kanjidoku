@@ -8,7 +8,7 @@ Output tree, which is what GitHub Pages serves:
     es/ it/ ja/         the same page, prerendered
     strokes/            the stroke-order page at the URL printed in the books
     strokes/*.pdf       the five supplements
-    samples/*.pdf       the five samplers
+    samples/*.pdf       the six samplers
     img/*.webp          shared by every page
     og/*.png            link-preview cards
     CNAME 404.html robots.txt sitemap.xml
@@ -44,7 +44,7 @@ META = {
         "title": "Kanjidoku — sudoku that leaves you with a word",
         "desc": "Sudoku played with kanji. Fill the grid, read the shaded "
                 "cells in order, and they spell a real Japanese word. Four "
-                "JLPT levels and Kanadoku, with free sample puzzles and "
+                "JLPT levels, Kanadoku and the yearly Kanjidoku 2026, with free sample puzzles and "
                 "stroke-order references.",
         "og_alt": "A Kanjidoku grid with three shaded cells spelling 日本語.",
     },
@@ -52,7 +52,8 @@ META = {
         "title": "Kanjidoku — sudoku que te deja una palabra",
         "desc": "Sudoku jugado con kanji. Completa la cuadrícula, lee las "
                 "casillas sombreadas en orden y deletrean una palabra "
-                "japonesa real. Cuatro niveles JLPT y Kanadoku, con puzles "
+                "japonesa real. Cuatro niveles JLPT, Kanadoku y el anual "
+                "Kanjidoku 2026, con puzles "
                 "de muestra gratis y guías de orden de trazos.",
         "og_alt": "Una cuadrícula de Kanjidoku con tres casillas sombreadas que deletrean 日本語.",
     },
@@ -60,14 +61,15 @@ META = {
         "title": "Kanjidoku — sudoku che ti lascia una parola",
         "desc": "Sudoku giocato con i kanji. Completa lo schema, leggi le "
                 "caselle ombreggiate in ordine e compongono una vera parola "
-                "giapponese. Quattro livelli JLPT e Kanadoku, con schemi di "
+                "giapponese. Quattro livelli JLPT, Kanadoku e l’annuale "
+                "Kanjidoku 2026, con schemi di "
                 "prova gratis e guide all'ordine dei tratti.",
         "og_alt": "Uno schema Kanjidoku con tre caselle ombreggiate che compongono 日本語.",
     },
     "ja": {
         "title": "Kanjidoku — 解いたあとに、言葉が残る数独",
         "desc": "漢字で解く数独。盤面を埋め、網かけのマスを番号順に読むと、"
-                "実在する日本語の言葉になります。JLPTの四つのレベルと Kanadoku。"
+                "実在する日本語の言葉になります。JLPTの四つのレベル、Kanadoku、年刊の Kanjidoku 2026。"
                 "無料の見本と筆順の資料もあります。",
         "og_alt": "三つの網かけマスが日本語を綴る Kanjidoku の盤面。",
     },
@@ -75,7 +77,8 @@ META = {
         "title": "Kanjidoku — le sudoku qui vous laisse un mot",
         "desc": "Le sudoku joué avec des kanji. Remplissez la grille, lisez les "
                 "cases grisées dans l’ordre\u00a0: elles forment un vrai mot "
-                "japonais. Quatre niveaux du JLPT et Kanadoku, avec des grilles "
+                "japonais. Quatre niveaux du JLPT, Kanadoku et "
+                "l’annuel Kanjidoku 2026, avec des grilles "
                 "d’essai gratuites et des guides d’ordre des traits.",
         "og_alt": "Une grille Kanjidoku dont trois cases grisées forment 日本語.",
     },
@@ -83,7 +86,8 @@ META = {
         "title": "Kanjidoku — Sudoku, das dir ein Wort hinterlässt",
         "desc": "Sudoku mit Kanji. Füll das Raster aus, lies die grauen Felder "
                 "der Reihe nach, und sie ergeben ein echtes japanisches Wort. "
-                "Vier JLPT-Stufen und Kanadoku, mit kostenlosen Leseproben und "
+                "Vier JLPT-Stufen, Kanadoku und das Jahrbuch Kanjidoku 2026, "
+                "mit kostenlosen Leseproben und "
                 "Anleitungen zur Strichreihenfolge.",
         "og_alt": "Ein Kanjidoku-Raster, dessen drei graue Felder 日本語 ergeben.",
     },
@@ -110,6 +114,7 @@ IMG = {
     "__COVER_V3__": "cover-v3.webp",
     "__COVER_V4__": "cover-v4.webp",
     "__COVER_V5__": "cover-v5.webp",
+    "__COVER_Y2026__": "cover-y2026.webp",
     "__PAGE_PUZZLE__": "page-puzzle.webp",
     "__PAGE_SOL__": "page-solutions.webp",
     "__PAGE_INDEX__": "page-index.webp",
@@ -127,6 +132,7 @@ SAMPLERS = {
     "n2": "kanjidoku-vol3-N2-sampler.pdf",
     "n1": "kanjidoku-vol4-N1-sampler.pdf",
     "kana": "kanadoku-sampler.pdf",
+    "y2026": "kanjidoku-2026-sampler.pdf",
 }
 SUPPLEMENTS = [
     "kanjidoku-vol1-N5.N4-strokes.pdf",
@@ -207,7 +213,7 @@ def buttons(body, script):
     """
     amazon = config(script, "AMAZON")
 
-    for key in ("vol1", "n3", "n2", "n1", "kana"):
+    for key in ("vol1", "n3", "n2", "n1", "kana", "y2026"):
         url = (amazon.get(key) or "").strip()
         asin = re.search(r"/dp/(\w+)", url).group(1) if url else None
         if url:
@@ -243,8 +249,8 @@ def buttons(body, script):
     body, n = re.subn(
         r'<button class="btn ghost dl"[^>]*data-key="(?P<key>\w+)"[^>]*>.*?</button>',
         to_link, body)
-    if n != 5:
-        raise SystemExit("sampler cards: rewrote %d, expected 5" % n)
+    if n != len(SAMPLERS):
+        raise SystemExit("sampler cards: rewrote %d, expected %d" % (n, len(SAMPLERS)))
     return body
 
 
@@ -434,8 +440,8 @@ def local_store(body, lang):
         return body
     body, n = re.subn(r'href="https://www\.amazon\.com/dp/(\w+)" data-asin=',
                       lambda m: 'href="https://%s/dp/%s" data-asin=' % (host, m.group(1)), body)
-    if n != 5:
-        raise SystemExit("local store links for %s: %d, expected 5" % (lang, n))
+    if n != len(SAMPLERS):
+        raise SystemExit("local store links for %s: %d, expected %d" % (lang, n, len(SAMPLERS)))
     return body
 
 

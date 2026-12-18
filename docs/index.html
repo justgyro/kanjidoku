@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kanjidoku — sudoku that leaves you with a word</title>
-<meta name="description" content="Sudoku played with kanji. Fill the grid, read the shaded cells in order, and they spell a real Japanese word. Four JLPT levels and Kanadoku, with free sample puzzles and stroke-order references.">
+<meta name="description" content="Sudoku played with kanji. Fill the grid, read the shaded cells in order, and they spell a real Japanese word. Four JLPT levels, Kanadoku and the yearly Kanjidoku 2026, with free sample puzzles and stroke-order references.">
 <link rel="canonical" href="https://kanjidoku.net/">
 <link rel="alternate" hreflang="en" href="https://kanjidoku.net/">
 <link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Kanjidoku">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Kanjidoku — sudoku that leaves you with a word">
-<meta property="og:description" content="Sudoku played with kanji. Fill the grid, read the shaded cells in order, and they spell a real Japanese word. Four JLPT levels and Kanadoku, with free sample puzzles and stroke-order references.">
+<meta property="og:description" content="Sudoku played with kanji. Fill the grid, read the shaded cells in order, and they spell a real Japanese word. Four JLPT levels, Kanadoku and the yearly Kanjidoku 2026, with free sample puzzles and stroke-order references.">
 <meta property="og:url" content="https://kanjidoku.net/">
 <meta property="og:image" content="https://kanjidoku.net/og/card-en.png">
 <meta property="og:image:width" content="1200">
@@ -171,6 +171,14 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .spec b{display:block; font-size:19px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
 .spec span{font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
 .actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+/* the yearly book spans every level, so its swatch carries all six colours */
+.lv i.all, .top .lv i.all{background:linear-gradient(180deg, var(--kana) 0 16.7%, var(--n5) 0 33.3%, var(--n4) 0 50%, var(--n3) 0 66.7%, var(--n2) 0 83.3%, var(--n1) 0)}
+.newline{display:inline-flex; align-items:center; gap:10px; margin-top:16px; text-decoration:none;
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif; font-size:13.5px; font-weight:500; color:var(--ink-soft)}
+.newline .tag{font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--paper); background:var(--ink); padding:3px 7px; border-radius:2px; flex:0 0 auto}
+.newline .txt{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--rule)}
+.newline:hover .txt{text-decoration-color:var(--ink); color:var(--ink)}
 .actions .reviews{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500;
   color:var(--muted); text-decoration:underline; text-underline-offset:3px;
   text-decoration-color:var(--rule); padding:6px 2px}
@@ -334,6 +342,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
         <span style="background:var(--n2)"></span>
         <span style="background:var(--n1)"></span>
       </div>
+      <a class="newline" href="#y2026"><span class="tag" data-i18n="new.tag">New</span> <span class="txt" data-i18n="new.text">Kanjidoku 2026: the year in kanji, out now</span></a>
     </div>
   </header>
 </div>
@@ -494,6 +503,33 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 
   </section>
 </div>
+<hr class="rule">
+
+<div class="wrap">
+  <section id="y2026">
+    <p class="label" data-i18n="y.label">New · The yearly book</p>
+    <h2 class="measure" data-i18n="y.h2">A year in a hundred puzzles.</h2>
+    <div class="book">
+      <div class="art">
+        <img class="cover" src="/img/cover-y2026.webp" width="620" height="803" loading="lazy" decoding="async" alt="The cover of Kanjidoku 2026, The Year in Kanji: 100 kanji sudoku puzzles.">
+      </div>
+      <div>
+        <span class="lv"><i class="all"></i> <span data-i18n="y.lv">Kanjidoku 2026 · Every level</span></span>
+        <h3 data-i18n="y.h3">The year in kanji</h3>
+        <p class="sub" data-i18n="y.sub">Eleven chapters, from New Year’s Day to the Kanji of the Year.</p>
+        <p class="pitch" data-i18n="y.pitch">The levelled books teach a level. This one tells a year. Its hundred hidden words run from 正月 and the Fire Horse, through the Winter Olympics in Milano Cortina, summer heat, yōkai and a cosy invented mystery, to 嵐, storm, the Kanji of the Year announced at Kiyomizu-dera on 14 December. Every solution carries a note on why its word belonged to 2026, and the last pages list every Kanji of the Year since 1995, then leave room for your own pick and your guess for 2027.</p>
+        <div class="spec">
+          <div><b>100</b><span data-i18n="lbl.puzzles">Puzzles</span></div>
+          <div><b>346</b><span data-i18n="lbl.kanji">Kanji</span></div>
+          <div><b>11</b><span data-i18n="y.chapters">Chapters</span></div>
+          <div><b>182</b><span data-i18n="lbl.pages">Pages</span></div>
+        </div>
+        <p class="caveat" data-i18n="y.caveat">The characters come from every level, N5 to N1 and nine on no JLPT list at all, and most grids reach N2 or N1 at their hardest. It suits a reader past their first hundred kanji. If you are just starting, begin with Volume One.</p>
+        <div class="actions" data-book="y2026"><a class="btn" href="https://www.amazon.com/dp/B0HW9CN6GF" data-asin="B0HW9CN6GF" target="_blank" rel="noopener" data-i18n="btn.buy">Buy on Amazon</a> <a class="btn ghost" href="/samples/kanjidoku-2026-sampler.pdf" data-i18n="btn.sample">Free sample puzzles</a> <a class="reviews" href="https://www.amazon.com/dp/B0HW9CN6GF" target="_blank" rel="noopener" data-i18n="btn.reviews">Read the reviews on Amazon.com</a></div>
+      </div>
+    </div>
+  </section>
+</div>
 
 <div class="wrap">
   <section>
@@ -533,6 +569,14 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
           <p data-i18n="s5.p">A 4×4 opener, a 5×5 jigsaw, a 6×6 and two full 9×9s: one all katakana, one mixing both scripts. It closes on こんにちは.</p>
         </div>
         <a class="btn ghost" href="/samples/kanadoku-sampler.pdf" data-i18n="btn.dl">Download PDF</a>
+      </div>
+      <div class="sample wide">
+        <div class="who">
+          <div class="top"><span class="lv"><i class="all"></i> <span data-i18n="s6.lv">2026</span></span></div>
+          <h3 data-i18n="s6.h3">Kanjidoku 2026 sampler</h3>
+          <p data-i18n="s6.p">A 6×6, an 8×8 and three full 9×9s from across the year: 花見, 丙午, 人工知能, 弁当 and 鬼退治.</p>
+        </div>
+        <a class="btn ghost" href="/samples/kanjidoku-2026-sampler.pdf" data-i18n="btn.dl">Download PDF</a>
       </div>
     </div>
     <p class="langnote" data-i18n="strokes.line">Stroke-order references are free too, one per volume: every character in the book drawn large, with the order to draw it in. <a class='inline' data-strokes href='#'>Get them here</a>.</p>
@@ -593,6 +637,8 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 
 const EN_MARKUP = {
   "strap": "Sudoku that leaves you with a word.",
+  "new.tag": "New",
+  "new.text": "Kanjidoku 2026: the year in kanji, out now",
   "hero.gloss": "<b>にほんご &nbsp;nihongo</b>the Japanese language",
   "hero.label": "The whole idea",
   "hero.h2": "Solve the puzzle. Keep the word.",
@@ -647,6 +693,14 @@ const EN_MARKUP = {
   "kana.pitch": "Not ready to take off the training wheels just yet? Kanadoku's got you covered. The same mechanic played with kana, for a reader who has not met a kanji yet. Start with hiragana, then move on to katakana. In the third part, move on to grids that mix both scripts; the value being the sound. Meaning kana with the same sound, like あ and ア, cannot share a row.",
   "lbl.kana": "Kana",
   "lbl.parts": "Parts",
+  "y.label": "New · The yearly book",
+  "y.h2": "A year in a hundred puzzles.",
+  "y.lv": "Kanjidoku 2026 · Every level",
+  "y.h3": "The year in kanji",
+  "y.sub": "Eleven chapters, from New Year’s Day to the Kanji of the Year.",
+  "y.pitch": "The levelled books teach a level. This one tells a year. Its hundred hidden words run from 正月 and the Fire Horse, through the Winter Olympics in Milano Cortina, summer heat, yōkai and a cosy invented mystery, to 嵐, storm, the Kanji of the Year announced at Kiyomizu-dera on 14 December. Every solution carries a note on why its word belonged to 2026, and the last pages list every Kanji of the Year since 1995, then leave room for your own pick and your guess for 2027.",
+  "y.chapters": "Chapters",
+  "y.caveat": "The characters come from every level, N5 to N1 and nine on no JLPT list at all, and most grids reach N2 or N1 at their hardest. It suits a reader past their first hundred kanji. If you are just starting, begin with Volume One.",
   "free.label": "Free",
   "free.h2": "Try five puzzles from any of them.",
   "free.lede": "Every sampler is twelve pages taken straight from the finished book: how to play, the hidden-word mechanic worked through on a real grid, five puzzles that climb from the smallest grid to a full 9×9, the solution and the note for each of those five, and a page of writing practice. Volume Four’s runs to eleven, since that book has no writing practice to sample. Print it and solve it. Nothing is asked of you in return.",
@@ -662,6 +716,9 @@ const EN_MARKUP = {
   "s5.lv": "Kana",
   "s5.h3": "Kanadoku sampler",
   "s5.p": "A 4×4 opener, a 5×5 jigsaw, a 6×6 and two full 9×9s: one all katakana, one mixing both scripts. It closes on こんにちは.",
+  "s6.lv": "2026",
+  "s6.h3": "Kanjidoku 2026 sampler",
+  "s6.p": "A 6×6, an 8×8 and three full 9×9s from across the year: 花見, 丙午, 人工知能, 弁当 and 鬼退治.",
   "strokes.line": "Stroke-order references are free too, one per volume: every character in the book drawn large, with the order to draw it in. <a class='inline' data-strokes href='#'>Get them here</a>.",
   "inside.label": "Inside",
   "inside.h2": "One puzzle to a page, and a proper back of the book.",
@@ -789,6 +846,19 @@ const STRINGS = {
     "footer.tag": "Rätselbücher, die dir etwas hinterlassen.",
     "btn.buy": "Bei Amazon kaufen",
     "btn.reviews": "Rezensionen auf Amazon.com lesen",
+    "new.tag": "Neu",
+    "new.text": "Kanjidoku 2026: das Jahr in Kanji, jetzt erhältlich",
+    "y.label": "Neu · Das Jahrbuch",
+    "y.h2": "Ein Jahr in hundert Rätseln.",
+    "y.lv": "Kanjidoku 2026 · Alle Stufen",
+    "y.h3": "Das Jahr in Kanji",
+    "y.sub": "Elf Kapitel, von Neujahr bis zum Kanji des Jahres.",
+    "y.pitch": "Die anderen Bände lehren eine Stufe. Dieser erzählt ein Jahr. Seine hundert versteckten Wörter reichen von 正月 und dem Feuerpferd über die Winterspiele in Milano Cortina, Sommerhitze, Yōkai und einen gemütlichen, erfundenen Kriminalfall bis zu 嵐, Sturm, dem Kanji des Jahres, verkündet am 14. Dezember im Kiyomizu-dera. Zu jeder Lösung gibt es eine Anmerkung, warum ihr Wort zu 2026 gehört, und die letzten Seiten zeigen jedes Kanji des Jahres seit 1995 und lassen dann Platz für deine eigene Wahl und deinen Tipp für 2027.",
+    "y.caveat": "Die Zeichen stammen aus allen Stufen, von N5 bis N1, dazu neun, die auf keiner JLPT-Liste stehen, und die meisten Raster erreichen an ihrer schwersten Stelle N2 oder N1. Das Buch passt zu allen, die ihre ersten hundert Kanji hinter sich haben. Wer gerade anfängt, beginnt besser mit Band 1.",
+    "y.chapters": "Kapitel",
+    "s6.lv": "2026",
+    "s6.h3": "Leseprobe Kanjidoku 2026",
+    "s6.p": "Ein 6×6, ein 8×8 und drei volle 9×9, quer durchs Jahr: 花見, 丙午, 人工知能, 弁当 und 鬼退治.",
     "btn.soon": "<i></i> Bald bei Amazon",
     "btn.sample": "Kostenlose Leseprobe",
     "btn.unavailable": "Leseprobe hier nicht verfügbar",
@@ -893,6 +963,19 @@ const STRINGS = {
     "footer.tag": "Libros de puzles que te dejan algo.",
     "btn.buy": "Comprar en Amazon",
     "btn.reviews": "Lee las reseñas en Amazon.com",
+    "new.tag": "Nuevo",
+    "new.text": "Kanjidoku 2026: el año en kanji, ya a la venta",
+    "y.label": "Nuevo · El libro del año",
+    "y.h2": "Un año en cien puzles.",
+    "y.lv": "Kanjidoku 2026 · Todos los niveles",
+    "y.h3": "El año en kanji",
+    "y.sub": "Once capítulos, desde Año Nuevo hasta el kanji del año.",
+    "y.pitch": "Los volúmenes de la serie enseñan un nivel. Este cuenta un año. Sus cien palabras ocultas van desde 正月 y el Caballo de Fuego, pasando por los Juegos de Invierno de Milano Cortina, el calor del verano, los yōkai y un pequeño misterio inventado, hasta 嵐, tormenta, el kanji del año anunciado en el Kiyomizu-dera el 14 de diciembre. Cada solución lleva una nota sobre por qué su palabra perteneció a 2026, y las últimas páginas recogen todos los kanji del año desde 1995 y luego te dejan espacio para tu propia elección y tu apuesta para 2027.",
+    "y.caveat": "Los caracteres vienen de todos los niveles, de N5 a N1, más nueve que no están en ninguna lista del JLPT, y la mayoría de las cuadrículas llegan a N2 o N1 en su punto más difícil. Es para quien ya ha pasado de sus primeros cien kanji. Si estás empezando, empieza por el Volumen Uno.",
+    "y.chapters": "Capítulos",
+    "s6.lv": "2026",
+    "s6.h3": "Muestra de Kanjidoku 2026",
+    "s6.p": "Un 6×6, un 8×8 y tres 9×9 completos, repartidos por todo el año: 花見, 丙午, 人工知能, 弁当 y 鬼退治.",
     "btn.soon": "<i></i> Próximamente en Amazon",
     "btn.sample": "Puzles de muestra gratis",
     "btn.unavailable": "Muestra no disponible aquí",
@@ -995,6 +1078,19 @@ const STRINGS = {
     "footer.tag": "Des livres de jeux qui vous laissent quelque chose.",
     "btn.buy": "Acheter sur Amazon",
     "btn.reviews": "Lire les avis sur Amazon.com",
+    "new.tag": "Nouveau",
+    "new.text": "Kanjidoku 2026 : l’année en kanji, disponible",
+    "y.label": "Nouveau · Le livre de l’année",
+    "y.h2": "Une année en cent grilles.",
+    "y.lv": "Kanjidoku 2026 · Tous les niveaux",
+    "y.h3": "L’année en kanji",
+    "y.sub": "Onze chapitres, du jour de l’An au kanji de l’année.",
+    "y.pitch": "Les tomes de la série enseignent un niveau. Celui-ci raconte une année. Ses cent mots cachés vont de 正月 et du Cheval de feu aux Jeux d’hiver de Milano Cortina, à la chaleur de l’été, aux yōkai et à une petite enquête inventée, jusqu’à 嵐, la tempête, le kanji de l’année annoncé au Kiyomizu-dera le 14 décembre. Chaque solution s’accompagne d’une note expliquant pourquoi son mot appartient à 2026, et les dernières pages listent tous les kanji de l’année depuis 1995, puis vous laissent la place pour votre propre choix et votre pronostic pour 2027.",
+    "y.caveat": "Les caractères viennent de tous les niveaux, du N5 au N1, plus neuf qui ne figurent sur aucune liste du JLPT, et la plupart des grilles atteignent le N2 ou le N1 à leur point le plus difficile. Il convient à qui a dépassé ses cent premiers kanji. Si vous débutez, commencez par le tome 1.",
+    "y.chapters": "Chapitres",
+    "s6.lv": "2026",
+    "s6.h3": "Extrait de Kanjidoku 2026",
+    "s6.p": "Un 6×6, un 8×8 et trois 9×9 complets, pris tout au long de l’année : 花見, 丙午, 人工知能, 弁当 et 鬼退治.",
     "btn.soon": "<i></i> Bientôt sur Amazon",
     "btn.sample": "Grilles d’essai gratuites",
     "btn.unavailable": "Extrait indisponible ici",
@@ -1099,6 +1195,19 @@ const STRINGS = {
     "footer.tag": "Libri di enigmi che ti lasciano qualcosa.",
     "btn.buy": "Compra su Amazon",
     "btn.reviews": "Leggi le recensioni su Amazon.com",
+    "new.tag": "Novità",
+    "new.text": "Kanjidoku 2026: l’anno in kanji, già disponibile",
+    "y.label": "Novità · Il libro dell’anno",
+    "y.h2": "Un anno in cento schemi.",
+    "y.lv": "Kanjidoku 2026 · Tutti i livelli",
+    "y.h3": "L’anno in kanji",
+    "y.sub": "Undici capitoli, da Capodanno al kanji dell’anno.",
+    "y.pitch": "I volumi della serie insegnano un livello. Questo racconta un anno. Le sue cento parole nascoste vanno da 正月 e dal Cavallo di fuoco, passando per le Olimpiadi invernali di Milano Cortina, il caldo dell’estate, gli yōkai e un piccolo giallo inventato, fino a 嵐, tempesta, il kanji dell’anno annunciato al Kiyomizu-dera il 14 dicembre. Ogni soluzione ha una nota che spiega perché la sua parola apparteneva al 2026, e le ultime pagine elencano tutti i kanji dell’anno dal 1995, poi ti lasciano spazio per la tua scelta e il tuo pronostico per il 2027.",
+    "y.caveat": "I caratteri vengono da tutti i livelli, da N5 a N1, più nove che non compaiono in nessuna lista del JLPT, e la maggior parte degli schemi arriva a N2 o N1 nel punto più difficile. È adatto a chi ha già superato i primi cento kanji. Se stai iniziando, parti dal Volume Uno.",
+    "y.chapters": "Capitoli",
+    "s6.lv": "2026",
+    "s6.h3": "Estratto di Kanjidoku 2026",
+    "s6.p": "Un 6×6, un 8×8 e tre 9×9 completi, presi da tutto l’anno: 花見, 丙午, 人工知能, 弁当 e 鬼退治.",
     "btn.soon": "<i></i> Presto su Amazon",
     "btn.sample": "Schemi di prova gratis",
     "btn.unavailable": "Estratto non disponibile qui",
@@ -1203,6 +1312,19 @@ const STRINGS = {
     "footer.tag": "何かが残るパズルブックを。",
     "btn.buy": "Amazonで買う",
     "btn.reviews": "Amazon.comでレビューを読む",
+    "new.tag": "新刊",
+    "new.text": "Kanjidoku 2026 ・ 漢字でたどる一年、発売中",
+    "y.label": "新刊 · 年刊版",
+    "y.h2": "百のパズルで、一年をたどる。",
+    "y.lv": "Kanjidoku 2026 · 全レベル",
+    "y.h3": "漢字でたどる一年",
+    "y.sub": "元日から今年の漢字まで、全十一章。",
+    "y.pitch": "レベル別の巻はひとつのレベルを教えます。この本が語るのは一年です。百の隠れた言葉は、正月と丙午から、ミラノ・コルティナの冬季五輪、夏の暑さ、妖怪、架空のちょっとした事件を経て、12月14日に清水寺で発表された今年の漢字「嵐」へと続きます。どの答えにも、その言葉がなぜ2026年のものなのかを説明するメモがついています。最後のページには1995年以降の今年の漢字がすべて並び、そのあとにあなた自身の一字と、2027年の予想を書く欄があります。",
+    "y.caveat": "収録字はN5からN1まですべてのレベルにわたり、JLPTのどのリストにもない字も九つあります。多くの盤面は、いちばん難しい字がN2かN1です。最初の百字を越えた方向けです。これから始める方は、第一巻からどうぞ。",
+    "y.chapters": "章",
+    "s6.lv": "2026",
+    "s6.h3": "Kanjidoku 2026 の見本",
+    "s6.p": "6×6、8×8、そして9×9が三つ。一年のあちこちから：花見、丙午、人工知能、弁当、鬼退治。",
     "btn.soon": "<i></i> Amazonで近日公開",
     "btn.sample": "無料の見本パズル",
     "btn.unavailable": "この画面では保存できません",

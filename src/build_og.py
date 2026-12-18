@@ -27,12 +27,12 @@ STRAP = {
     "ja": "解いたあとに、言葉が残る数独",
 }
 FOOT = {
-    "en": "Five books · JLPT N5 to N1 · free sample puzzles",
-    "de": "Fünf Bücher · JLPT N5 bis N1 · kostenlose Leseproben",
-    "es": "Cinco libros · JLPT N5 a N1 · puzles de muestra gratis",
-    "fr": "Cinq livres · JLPT N5 à N1 · grilles d’essai gratuites",
-    "it": "Cinque libri · JLPT N5 a N1 · schemi di prova gratis",
-    "ja": "全五冊 · JLPT N5〜N1 · 無料の見本",
+    "en": "Six books · JLPT N5 to N1 · free sample puzzles",
+    "de": "Sechs Bücher · JLPT N5 bis N1 · kostenlose Leseproben",
+    "es": "Seis libros · JLPT N5 a N1 · puzles de muestra gratis",
+    "fr": "Six livres · JLPT N5 à N1 · grilles d’essai gratuites",
+    "it": "Sei libri · JLPT N5 a N1 · schemi di prova gratis",
+    "ja": "全六冊 · JLPT N5〜N1 · 無料の見本",
 }
 
 CARD = """<!doctype html><html><head><meta charset="utf-8">
