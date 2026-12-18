@@ -134,6 +134,7 @@ SUPPLEMENTS = [
     "kanjidoku-vol3-N2-strokes.pdf",
     "kanjidoku-vol4-N1-strokes.pdf",
     "kanadoku-strokes-v2.pdf",
+    "kanjidoku-2026-strokes.pdf",
 ]
 
 
@@ -520,8 +521,8 @@ def supplement_rows(script):
             % (f["colour"], f["volume"], f["level"],
                re.search(r"chars:\s*(\d+)", obj.group(1)).group(1),
                pages, f["note"], mb, name, name))
-    if len(rows) != 5:
-        raise SystemExit("supplements: built %d rows, expected 5" % len(rows))
+    if len(rows) != len(SUPPLEMENTS):
+        raise SystemExit("supplements: built %d rows, expected %d" % (len(rows), len(SUPPLEMENTS)))
     return '<div class="files" id="files">\n' + "\n".join(rows) + "\n</div>"
 
 
