@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puzzle packs — Kanjidoku</title>
-<meta name="description" content="Themed kanji sudoku as PDF packs, to print at home or solve on a tablet. Each theme comes at a beginner and an intermediate level, with stroke orders for every kanji.">
+<meta name="description" content="Themed kanji sudoku as PDF packs, to print at home or solve on a tablet. Food, travel, the seasons and manga, from beginner to intermediate, with stroke orders for every kanji.">
 <link rel="canonical" href="https://kanjidoku.net/packs/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kanjidoku">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Puzzle packs — Kanjidoku">
-<meta property="og:description" content="Themed kanji sudoku as PDF packs, to print at home or solve on a tablet. Each theme comes at a beginner and an intermediate level, with stroke orders for every kanji.">
+<meta property="og:description" content="Themed kanji sudoku as PDF packs, to print at home or solve on a tablet. Food, travel, the seasons and manga, from beginner to intermediate, with stroke orders for every kanji.">
 <meta property="og:url" content="https://kanjidoku.net/packs/">
 <meta property="og:image" content="https://kanjidoku.net/og/card-packs.png">
 <meta property="og:image:width" content="1200">
@@ -171,11 +171,8 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .slim .lv{margin-right:auto}
 
 .caveat:empty{display:none}
-/* two pack covers, the second laid over the first */
-.book .art.twin{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-self:start}
-.book .art.twin img{grid-row:1}
-.book .art.twin img:first-child{grid-column:3/-1}
-.book .art.twin img:last-child{grid-column:1/7; margin-top:44px}
+/* four pack covers, one per theme */
+.book .art.quad{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-self:start}
 
 /* ---------- proof ---------- */
 .proof{background:var(--shade); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
@@ -267,6 +264,8 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
 .duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 
+.theme+.theme{margin-top:44px}
+
 /* two levels, side by side */
 .levels{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px; margin-top:30px}
 .pack{border-top:2px solid var(--ink); padding-top:22px; display:flex; flex-direction:column}
@@ -274,6 +273,15 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .pack .cover{max-width:300px}
 .pack .spec{margin-top:auto}
 .pack .spec div{padding-right:16px; margin-right:16px}
+/* a theme with a single pack: picture on the left, words on the right */
+.levels.solo{grid-template-columns:minmax(0,1fr)}
+.solo .pack{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto auto 1fr}
+.solo .pack .cover{grid-row:1/-1}
+.solo .pack>:not(.cover){grid-column:2}
+.solo .pack .spec{margin-top:18px}
+.solo .try{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto 1fr}
+.solo .try .sheet{grid-column:1; grid-row:1/-1}
+.solo .try>:not(.sheet){grid-column:2}
 .pair{display:flex; justify-content:space-between; align-items:center; gap:14px 28px; flex-wrap:wrap;
   margin-top:40px; padding:22px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
 .pair h3{margin:0 0 2px}
@@ -308,6 +316,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .theme .duo{max-width:420px}
   .levels{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
+  .solo .pack,.solo .try{display:block}
 }
 @media (max-width:520px){
   .answer{grid-template-columns:minmax(0,1fr)}
@@ -363,6 +372,56 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
         <p style="margin-top:16px"><a class="inline" href="/packs/food/#try">Try a free puzzle from each</a></p>
       </div>
     </div>
+    <div class="theme" id="travel">
+      <a class="duo" href="/packs/travel/" aria-label="The Trip, the travel packs">
+        <img src="/img/trip-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Trip, Beginner: 30 kanji sudoku about travelling in Japan.">
+        <img src="/img/trip-cover-intermediate.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Trip, Intermediate: 30 kanji sudoku about travelling in Japan.">
+      </a>
+      <div>
+        <span class="lv"><i style="background:var(--n5)"></i> Travel</span>
+        <h3>The Trip</h3>
+        <p class="lede">Five stops, from packing the bag to the last good view. The words are the ones on the signs: stations, streets, inns and sights. The two packs share no hidden words.</p>
+        <div class="actions">
+          <a class="btn" href="/packs/travel/#beginner">Beginner</a>
+          <a class="btn" href="/packs/travel/#intermediate">Intermediate</a>
+          <span class="pending"><i></i> Coming soon</span>
+        </div>
+        <p style="margin-top:16px"><a class="inline" href="/packs/travel/#try">Try a free puzzle from each</a></p>
+      </div>
+    </div>
+    <div class="theme" id="seasons">
+      <a class="duo" href="/packs/seasons/" aria-label="The Seasons, the seasons packs">
+        <img src="/img/seasons-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Seasons, Beginner: 30 kanji sudoku about the Japanese year and its festivals.">
+        <img src="/img/seasons-cover-intermediate.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Seasons, Intermediate: 30 kanji sudoku about the Japanese year and its festivals.">
+      </a>
+      <div>
+        <span class="lv"><i style="background:var(--n4)"></i> Seasons and festivals</span>
+        <h3>The Seasons</h3>
+        <p class="lede">The four seasons and one festival night, from the first spring wind to the first shrine visit of the year. The two packs share no hidden words.</p>
+        <div class="actions">
+          <a class="btn" href="/packs/seasons/#beginner">Beginner</a>
+          <a class="btn" href="/packs/seasons/#intermediate">Intermediate</a>
+          <span class="pending"><i></i> Coming soon</span>
+        </div>
+        <p style="margin-top:16px"><a class="inline" href="/packs/seasons/#try">Try a free puzzle from each</a></p>
+      </div>
+    </div>
+    <div class="theme" id="manga">
+      <a class="duo" href="/packs/manga/" aria-label="The Manga">
+        <img src="/img/manga-cover.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Manga: 30 kanji sudoku with words you will meet in manga.">
+        <img src="/img/manga-puzzle.webp" width="900" height="1165" loading="lazy" decoding="async" alt="A puzzle page from The Manga.">
+      </a>
+      <div>
+        <span class="lv"><i style="background:var(--n1)"></i> Manga</span>
+        <h3>The Manga</h3>
+        <p class="lede">Five genres: battle, romance, school, fantasy, and mystery and horror. It is one pack of 30 puzzles for N3 and up, with stroke orders for every kanji in it.</p>
+        <div class="actions">
+          <a class="btn" href="/packs/manga/">See the pack</a>
+          <span class="pending"><i></i> Coming soon</span>
+        </div>
+        <p style="margin-top:16px"><a class="inline" href="/packs/manga/#try">Try a free puzzle</a></p>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -372,7 +431,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
     <h2 class="measure">How a pack differs from a volume.</h2>
     <ul>
       <li><b>A theme, not a level list</b>The four volumes climb the JLPT step by step. A pack stays with one subject and gathers the words that belong to it.</li>
-      <li><b>All new puzzles</b>Every grid is new, and none of the hidden words is one you will find hidden in Volumes One to Four or Kanjidoku 2026.</li>
+      <li><b>All new puzzles</b>Every grid is new, and none of the hidden words is one you will find hidden in Volumes One to Four or Kanjidoku 2026. No word is hidden in two packs, either.</li>
       <li><b>Yours to print again</b>It is a file, so you can print a page twice, or print only the pages you want.</li>
     </ul>
     <p style="margin-top:30px">Looking for a printed book? <a class="inline" href="/">See the whole series</a>.</p>

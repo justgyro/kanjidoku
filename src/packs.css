@@ -19,6 +19,8 @@
 .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
 .duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 
+.theme+.theme{margin-top:44px}
+
 /* two levels, side by side */
 .levels{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px; margin-top:30px}
 .pack{border-top:2px solid var(--ink); padding-top:22px; display:flex; flex-direction:column}
@@ -26,6 +28,15 @@
 .pack .cover{max-width:300px}
 .pack .spec{margin-top:auto}
 .pack .spec div{padding-right:16px; margin-right:16px}
+/* a theme with a single pack: picture on the left, words on the right */
+.levels.solo{grid-template-columns:minmax(0,1fr)}
+.solo .pack{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto auto 1fr}
+.solo .pack .cover{grid-row:1/-1}
+.solo .pack>:not(.cover){grid-column:2}
+.solo .pack .spec{margin-top:18px}
+.solo .try{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto 1fr}
+.solo .try .sheet{grid-column:1; grid-row:1/-1}
+.solo .try>:not(.sheet){grid-column:2}
 .pair{display:flex; justify-content:space-between; align-items:center; gap:14px 28px; flex-wrap:wrap;
   margin-top:40px; padding:22px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
 .pair h3{margin:0 0 2px}
@@ -60,6 +71,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .theme .duo{max-width:420px}
   .levels{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
+  .solo .pack,.solo .try{display:block}
 }
 @media (max-width:520px){
   .answer{grid-template-columns:minmax(0,1fr)}

@@ -6,6 +6,7 @@ one per language and one for the stroke page, drawn with the site's own
 type and colours rather than mocked up.
 """
 import asyncio
+import json
 import io
 import os
 import sys
@@ -96,6 +97,16 @@ async def main():
                       "One theme at a time, ready to print",
                       "PDF · beginner and intermediate · stroke orders",
                       "file://" + os.path.join(HERE, "img", "menu-cover-beginner.webp"))))
+
+    with io.open(os.path.join(HERE, "packs-themes.json"), encoding="utf-8") as f:
+        themes = json.load(f)
+    for t in themes:
+        solo = len(t["packs"]) == 1
+        jobs.append(("card-packs-%s.png" % t["key"],
+                     card("", t["title"], t["strap"].rstrip("."),
+                          "PDF · %s · stroke orders" % ("JLPT N3 and up" if solo else "beginner and intermediate"),
+                          "file://" + os.path.join(HERE, "img", "%s-cover%s.webp"
+                                                   % (t["img"], "" if solo else "-beginner")))))
 
     async with async_playwright() as pw:
         b = await pw.chromium.launch(executable_path="/opt/pw-browsers/chromium")

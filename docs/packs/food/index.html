@@ -12,10 +12,10 @@
 <meta property="og:title" content="The Menu: Japanese food kanji sudoku — Kanjidoku">
 <meta property="og:description" content="Kanji sudoku about Japanese food and drink. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.">
 <meta property="og:url" content="https://kanjidoku.net/packs/food/">
-<meta property="og:image" content="https://kanjidoku.net/og/card-packs.png">
+<meta property="og:image" content="https://kanjidoku.net/og/card-packs-food.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The cover of The Menu, a pack of 30 kanji sudoku about Japanese food.">
+<meta property="og:image:alt" content="The cover of The Menu: 30 kanji sudoku about Japanese food and drink.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -171,11 +171,8 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .slim .lv{margin-right:auto}
 
 .caveat:empty{display:none}
-/* two pack covers, the second laid over the first */
-.book .art.twin{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-self:start}
-.book .art.twin img{grid-row:1}
-.book .art.twin img:first-child{grid-column:3/-1}
-.book .art.twin img:last-child{grid-column:1/7; margin-top:44px}
+/* four pack covers, one per theme */
+.book .art.quad{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-self:start}
 
 /* ---------- proof ---------- */
 .proof{background:var(--shade); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
@@ -267,6 +264,8 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
 .duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 
+.theme+.theme{margin-top:44px}
+
 /* two levels, side by side */
 .levels{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px; margin-top:30px}
 .pack{border-top:2px solid var(--ink); padding-top:22px; display:flex; flex-direction:column}
@@ -274,6 +273,15 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .pack .cover{max-width:300px}
 .pack .spec{margin-top:auto}
 .pack .spec div{padding-right:16px; margin-right:16px}
+/* a theme with a single pack: picture on the left, words on the right */
+.levels.solo{grid-template-columns:minmax(0,1fr)}
+.solo .pack{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto auto 1fr}
+.solo .pack .cover{grid-row:1/-1}
+.solo .pack>:not(.cover){grid-column:2}
+.solo .pack .spec{margin-top:18px}
+.solo .try{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto 1fr}
+.solo .try .sheet{grid-column:1; grid-row:1/-1}
+.solo .try>:not(.sheet){grid-column:2}
 .pair{display:flex; justify-content:space-between; align-items:center; gap:14px 28px; flex-wrap:wrap;
   margin-top:40px; padding:22px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
 .pair h3{margin:0 0 2px}
@@ -308,6 +316,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .theme .duo{max-width:420px}
   .levels{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
+  .solo .pack,.solo .try{display:block}
 }
 @media (max-width:520px){
   .answer{grid-template-columns:minmax(0,1fr)}

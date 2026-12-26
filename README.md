@@ -27,7 +27,7 @@ Requirements: Python 3 with `pillow` and `pymupdf`, and for the cards,
 | `es/` `it/` `ja/` | the same page, prerendered in each language |
 | `strokes/` | the stroke-order page, **at the URL printed in the books** |
 | `strokes/*.pdf` | the five supplements |
-| `packs/` `packs/food/` | the PDF puzzle packs, with a free puzzle from each |
+| `packs/` `packs/food/` `packs/travel/` `packs/seasons/` `packs/manga/` | the PDF puzzle packs, with a free puzzle from each |
 | `samples/*.pdf` | the five samplers |
 | `img/` `og/` | shared images and the link-preview cards |
 | `CNAME` `.nojekyll` `404.html` `robots.txt` `sitemap.xml` | |
@@ -37,6 +37,11 @@ Requirements: Python 3 with `pillow` and `pymupdf`, and for the cards,
 `src/packs.json` holds a shop link and a price for each pack. While a link is
 empty the pages say "Coming soon"; paste one in, rebuild, and it becomes a
 Buy button. The pack pages are English only.
+
+The themes are in `src/packs-themes.json`: one entry there makes a row on
+`/packs/` and a page of its own. It needs its images in `src/img/`, its free
+puzzles in `src/pdf/`, its keys in `src/packs.json` and a card from
+`build_og.py`.
 
 ## Turning it on
 

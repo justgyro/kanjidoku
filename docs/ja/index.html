@@ -213,11 +213,8 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .slim .lv{margin-right:auto}
 
 .caveat:empty{display:none}
-/* two pack covers, the second laid over the first */
-.book .art.twin{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-self:start}
-.book .art.twin img{grid-row:1}
-.book .art.twin img:first-child{grid-column:3/-1}
-.book .art.twin img:last-child{grid-column:1/7; margin-top:44px}
+/* four pack covers, one per theme */
+.book .art.quad{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-self:start}
 
 /* ---------- samples ---------- */
 .samples{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:26px}
@@ -545,15 +542,17 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
     <p class="label" data-i18n="packs.label">パズルパック · PDF</p>
     <h2 class="measure" data-i18n="packs.h2">ひとつのテーマを、印刷してすぐに。</h2>
     <div class="book">
-      <div class="art twin">
-        <img class="cover" src="/img/menu-cover-intermediate.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Menu, Intermediate, a PDF pack of 30 kanji sudoku.">
-        <img class="cover" src="/img/menu-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Menu, Beginner, a PDF pack of 30 kanji sudoku.">
+      <div class="art quad">
+        <img class="cover" src="/img/menu-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Menu, a PDF pack of kanji sudoku about Japanese food.">
+        <img class="cover" src="/img/trip-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Trip, a PDF pack of kanji sudoku about travelling in Japan.">
+        <img class="cover" src="/img/seasons-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Seasons, a PDF pack of kanji sudoku about the Japanese year.">
+        <img class="cover" src="/img/manga-cover.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Manga, a PDF pack of kanji sudoku with manga words.">
       </div>
       <div>
-        <span class="lv"><i style="background:var(--n2)"></i> <span data-i18n="packs.lv">食べ物と飲み物 · 二つのレベル</span></span>
-        <h3>The Menu</h3>
+        <span class="lv"><i style="background:var(--n2)"></i> <span data-i18n="packs.lv">四つのテーマ</span></span>
+        <h3 data-i18n="packs.h3">食べ物・旅・季節・漫画</h3>
         <p class="sub" data-i18n="packs.sub">初級・中級、各三十題。</p>
-        <p class="pitch" data-i18n="packs.pitch">全四巻とは別のシリーズです。一つのテーマだけを扱う短いPDFの本で、家で印刷しても、タブレットで解いても楽しめます。第一弾は食べ物。席を見つけるところからデザートまでの五つのコースで、収録したすべての漢字に筆順が付いています。パズルはすべて新作で、隠された言葉は、全四巻と Kanjidoku 2026 に隠された言葉とは重なりません。</p>
+        <p class="pitch" data-i18n="packs.pitch">全四巻とは別のシリーズです。一つのテーマだけを扱う短いPDFの本で、家で印刷しても、タブレットで解いても楽しめます。収録したすべての漢字に筆順が付いています。パズルはすべて新作で、隠された言葉は、全四巻と Kanjidoku 2026 に隠された言葉とは重なりません。</p>
         <p class="caveat" data-i18n="packs.note">パックと紹介ページは英語です。</p>
         <div class="actions"><a class="btn" href="/packs/" data-i18n="packs.btn">パズルパックを見る</a> <span class="pending" data-i18n="btn.coming"><i></i> 近日公開</span></div>
       </div>
@@ -733,9 +732,10 @@ const EN_MARKUP = {
   "y.caveat": "The characters come from every level, N5 to N1 and nine on no JLPT list at all, and most grids reach N2 or N1 at their hardest. It suits a reader past their first hundred kanji. If you are just starting, begin with Volume One.",
   "packs.label": "Puzzle packs · PDF",
   "packs.h2": "One theme at a time, ready to print.",
-  "packs.lv": "Food and drink · Two levels",
+  "packs.lv": "Four themes",
+  "packs.h3": "Food, travel, seasons and manga",
   "packs.sub": "Thirty puzzles in each pack, beginner or intermediate.",
-  "packs.pitch": "These are not part of the four volumes. A pack is a short PDF book on a single subject, to print at home or solve on a tablet. The first one is food: five courses, from finding a table to dessert, with stroke orders for every kanji in it. Every grid is new, and none of its hidden words is hidden in the four volumes or Kanjidoku 2026.",
+  "packs.pitch": "These are not part of the four volumes. A pack is a short PDF book on a single subject, to print at home or solve on a tablet. Each one comes with stroke orders for every kanji in it. Every grid is new, and none of the hidden words is hidden in the four volumes or Kanjidoku 2026.",
   "packs.note": "",
   "free.label": "Free",
   "free.h2": "Try five puzzles from any of them.",
@@ -795,10 +795,11 @@ const STRINGS = {
   de: {
     "packs.label": "Rätselpakete · PDF",
     "packs.h2": "Ein Thema nach dem anderen, bereit zum Drucken.",
-    "packs.lv": "Essen und Trinken · Zwei Stufen",
+    "packs.lv": "Vier Themen",
+    "packs.h3": "Essen, Reisen, Jahreszeiten und Manga",
     "packs.sub": "Dreißig Rätsel pro Paket, für Einsteiger oder Fortgeschrittene.",
-    "packs.pitch": "Diese Pakete gehören nicht zu den vier Bänden. Ein Paket ist ein kurzes PDF-Buch zu einem einzigen Thema, das du zu Hause ausdruckst oder auf dem Tablet löst. Das erste dreht sich ums Essen: fünf Gänge, von der Tischsuche bis zum Nachtisch, mit der Strichreihenfolge für jedes Kanji darin. Jedes Raster ist neu, und keines der verborgenen Wörter ist auch in den vier Bänden oder in Kanjidoku 2026 versteckt.",
-    "packs.note": "Die Pakete und ihre Seite sind auf Englisch.",
+    "packs.pitch": "Diese Pakete gehören nicht zu den vier Bänden. Ein Paket ist ein kurzes PDF-Buch zu einem einzigen Thema, das du zu Hause ausdruckst oder auf dem Tablet löst. Jedes enthält die Strichreihenfolge für alle seine Kanji. Jedes Raster ist neu, und keines der verborgenen Wörter ist auch in den vier Bänden oder in Kanjidoku 2026 versteckt.",
+    "packs.note": "Die Pakete und ihre Seiten sind auf Englisch.",
     "packs.btn": "Rätselpakete ansehen",
     "strap": "Sudoku, das dir ein Wort hinterlässt.",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>die japanische Sprache",
@@ -917,10 +918,11 @@ const STRINGS = {
   es: {
     "packs.label": "Packs de puzles · PDF",
     "packs.h2": "Un tema cada vez, listo para imprimir.",
-    "packs.lv": "Comida y bebida · Dos niveles",
+    "packs.lv": "Cuatro temas",
+    "packs.h3": "Comida, viajes, estaciones y manga",
     "packs.sub": "Treinta puzles en cada pack, principiante o intermedio.",
-    "packs.pitch": "No forman parte de los cuatro volúmenes. Un pack es un libro corto en PDF sobre un solo tema, para imprimir en casa o resolver en una tableta. El primero trata de la comida: cinco platos, desde encontrar mesa hasta el postre, con el orden de trazos de todos sus kanji. Todas las cuadrículas son nuevas, y ninguna de sus palabras ocultas lo es también en los cuatro volúmenes ni en Kanjidoku 2026.",
-    "packs.note": "Los packs y su página están en inglés.",
+    "packs.pitch": "No forman parte de los cuatro volúmenes. Un pack es un libro corto en PDF sobre un solo tema, para imprimir en casa o resolver en una tableta. Cada uno incluye el orden de trazos de todos sus kanji. Todas las cuadrículas son nuevas, y ninguna de sus palabras ocultas lo es también en los cuatro volúmenes ni en Kanjidoku 2026.",
+    "packs.note": "Los packs y sus páginas están en inglés.",
     "packs.btn": "Ver los packs de puzles",
     "strap": "Sudoku que te deja una palabra.",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>la lengua japonesa",
@@ -1041,10 +1043,11 @@ const STRINGS = {
   fr: {
     "packs.label": "Packs de grilles · PDF",
     "packs.h2": "Un thème à la fois, prêt à imprimer.",
-    "packs.lv": "Cuisine et boissons · Deux niveaux",
+    "packs.lv": "Quatre thèmes",
+    "packs.h3": "Cuisine, voyage, saisons et manga",
     "packs.sub": "Trente grilles par pack, débutant ou intermédiaire.",
-    "packs.pitch": "Ces packs ne font pas partie des quatre tomes. Un pack est un petit livre PDF consacré à un seul sujet, à imprimer chez vous ou à résoudre sur tablette. Le premier parle de cuisine\u00a0: cinq services, de la recherche d’une table au dessert, avec l’ordre des traits de chaque kanji. Toutes les grilles sont nouvelles, et aucun de leurs mots cachés ne se cache aussi dans les quatre tomes ni dans Kanjidoku 2026.",
-    "packs.note": "Les packs et leur page sont en anglais.",
+    "packs.pitch": "Ces packs ne font pas partie des quatre tomes. Un pack est un petit livre PDF consacré à un seul sujet, à imprimer chez vous ou à résoudre sur tablette. Chacun donne l’ordre des traits de tous ses kanji. Toutes les grilles sont nouvelles, et aucun de leurs mots cachés ne se cache aussi dans les quatre tomes ni dans Kanjidoku 2026.",
+    "packs.note": "Les packs et leurs pages sont en anglais.",
     "packs.btn": "Voir les packs de grilles",
     "strap": "Le sudoku qui vous laisse un mot.",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>la langue japonaise",
@@ -1163,10 +1166,11 @@ const STRINGS = {
   it: {
     "packs.label": "Pacchetti di schemi · PDF",
     "packs.h2": "Un tema alla volta, pronto da stampare.",
-    "packs.lv": "Cibo e bevande · Due livelli",
+    "packs.lv": "Quattro temi",
+    "packs.h3": "Cibo, viaggi, stagioni e manga",
     "packs.sub": "Trenta schemi per pacchetto, principiante o intermedio.",
-    "packs.pitch": "Non fanno parte dei quattro volumi. Un pacchetto è un breve libro in PDF su un solo argomento, da stampare a casa o risolvere sul tablet. Il primo è dedicato al cibo: cinque portate, dalla ricerca di un tavolo al dolce, con l’ordine dei tratti di ogni kanji. Tutti gli schemi sono nuovi, e nessuna delle parole nascoste lo è anche nei quattro volumi o in Kanjidoku 2026.",
-    "packs.note": "I pacchetti e la loro pagina sono in inglese.",
+    "packs.pitch": "Non fanno parte dei quattro volumi. Un pacchetto è un breve libro in PDF su un solo argomento, da stampare a casa o risolvere sul tablet. Ognuno contiene l’ordine dei tratti di tutti i suoi kanji. Tutti gli schemi sono nuovi, e nessuna delle parole nascoste lo è anche nei quattro volumi o in Kanjidoku 2026.",
+    "packs.note": "I pacchetti e le loro pagine sono in inglese.",
     "packs.btn": "Vedi i pacchetti di schemi",
     "strap": "Sudoku che ti lascia una parola.",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>la lingua giapponese",
@@ -1287,9 +1291,10 @@ const STRINGS = {
   ja: {
     "packs.label": "パズルパック · PDF",
     "packs.h2": "ひとつのテーマを、印刷してすぐに。",
-    "packs.lv": "食べ物と飲み物 · 二つのレベル",
+    "packs.lv": "四つのテーマ",
+    "packs.h3": "食べ物・旅・季節・漫画",
     "packs.sub": "初級・中級、各三十題。",
-    "packs.pitch": "全四巻とは別のシリーズです。一つのテーマだけを扱う短いPDFの本で、家で印刷しても、タブレットで解いても楽しめます。第一弾は食べ物。席を見つけるところからデザートまでの五つのコースで、収録したすべての漢字に筆順が付いています。パズルはすべて新作で、隠された言葉は、全四巻と Kanjidoku 2026 に隠された言葉とは重なりません。",
+    "packs.pitch": "全四巻とは別のシリーズです。一つのテーマだけを扱う短いPDFの本で、家で印刷しても、タブレットで解いても楽しめます。収録したすべての漢字に筆順が付いています。パズルはすべて新作で、隠された言葉は、全四巻と Kanjidoku 2026 に隠された言葉とは重なりません。",
     "packs.note": "パックと紹介ページは英語です。",
     "packs.btn": "パズルパックを見る",
     "strap": "解いたあとに、言葉が残る数独。",

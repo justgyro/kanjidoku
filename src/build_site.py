@@ -9,7 +9,7 @@ Output tree, which is what GitHub Pages serves:
     strokes/            the stroke-order page at the URL printed in the books
     strokes/*.pdf       the five supplements
     packs/              the PDF puzzle packs, one page per theme below it
-    packs/food/*.pdf    the free puzzle from each food pack
+    packs/*/            a page per theme, and the free puzzle from each pack
     samples/*.pdf       the six samplers
     img/*.webp          shared by every page
     og/*.png            link-preview cards
@@ -104,26 +104,15 @@ STROKES_META = {
 }
 
 # The puzzle-pack pages are English only, like /strokes. Shop links and prices
-# live in packs.json, so opening a pack for sale is one edit and a rebuild.
+# live in packs.json, so opening a pack for sale is one edit and a rebuild. The
+# themes themselves, words and all, are in packs-themes.json.
 PACKS_META = {
     "title": "Puzzle packs — Kanjidoku",
     "desc": "Themed kanji sudoku as PDF packs, to print at home or solve on "
-            "a tablet. Each theme comes at a beginner and an intermediate "
-            "level, with stroke orders for every kanji.",
+            "a tablet. Food, travel, the seasons and manga, from beginner to "
+            "intermediate, with stroke orders for every kanji.",
     "og_alt": "The cover of The Menu, a pack of 30 kanji sudoku about Japanese food.",
 }
-FOOD_META = {
-    "title": "The Menu: Japanese food kanji sudoku — Kanjidoku",
-    "desc": "Kanji sudoku about Japanese food and drink. Two PDF packs, "
-            "beginner and intermediate, with 30 puzzles each, stroke orders "
-            "and a free puzzle to try.",
-    "og_alt": PACKS_META["og_alt"],
-}
-PACK_SAMPLES = {
-    "packs/food": ["the-menu-beginner-free-puzzle.pdf",
-                   "the-menu-intermediate-free-puzzle.pdf"],
-}
-
 LABEL = {"en": "EN", "de": "DE", "es": "ES", "fr": "FR", "it": "IT", "ja": "日本語"}
 NAME = {"en": "English", "de": "Deutsch", "es": "Español", "fr": "Français",
         "it": "Italiano", "ja": "日本語"}
@@ -145,15 +134,10 @@ IMG = {
     "__ROW_THREE__": "row-three.webp",
     "__WORKED__": "strokes-worked.webp",
     "__BODYPAGE__": "strokes-page.webp",
-    "__MENU_B__": "menu-cover-beginner.webp",
-    "__MENU_I__": "menu-cover-intermediate.webp",
-    "__TRY_B__": "menu-puzzle-beginner.webp",
-    "__TRY_I__": "menu-puzzle-intermediate.webp",
-    "__ANS_B__": "menu-answer-beginner.webp",
-    "__ANS_I__": "menu-answer-intermediate.webp",
-    "__MENU_COURSE__": "menu-course.webp",
-    "__MENU_NINE__": "menu-nine.webp",
-    "__MENU_STROKES__": "menu-strokes.webp",
+    "__PACK_FOOD__": "menu-cover-beginner.webp",
+    "__PACK_TRAVEL__": "trip-cover-beginner.webp",
+    "__PACK_SEASONS__": "seasons-cover-beginner.webp",
+    "__PACK_MANGA__": "manga-cover.webp",
 }
 # the one image above the fold, which must not be lazy
 EAGER = {"__HERO_V1__"}
@@ -271,7 +255,7 @@ def buttons(body, script):
                     "actions " + key)
 
     # the packs are sold from their own pages, so this only leads there
-    soon = "" if packs_on_sale("food") else (
+    soon = "" if packs_on_sale() else (
         ' <span class="pending" data-i18n="btn.coming"><i></i> Coming soon</span>')
     body = once(body, '<div class="actions" data-packs></div>',
                 '<div class="actions"><a class="btn" href="/packs/" data-i18n="packs.btn">'
@@ -620,9 +604,14 @@ def packs_config():
     return json.loads(read("packs.json"))
 
 
-def packs_on_sale(theme):
+def packs_themes():
+    return json.loads(read("packs-themes.json"))
+
+
+def packs_on_sale(theme=""):
+    """Is any pack of this theme for sale? With no theme, is any pack at all?"""
     return any(v["url"].strip() for k, v in packs_config().items()
-               if k.startswith(theme + "_"))
+               if k != "_" and k.startswith(theme + "_" if theme else ""))
 
 
 def pack_buttons(markup):
@@ -646,18 +635,167 @@ def pack_buttons(markup):
                   lambda m: "" if packs_on_sale(m.group(1).lower()) else soon, markup)
 
 
+def pack_file(theme, pack, kind, ext="webp"):
+    """menu-cover-beginner.webp, or manga-cover.webp when a theme has one pack."""
+    level = "" if len(theme["packs"]) == 1 else "-" + pack["id"]
+    if kind == "free":
+        return "the-%s%s-free-puzzle.pdf" % (theme["img"], level)
+    return "%s-%s%s.%s" % (theme["img"], kind, level, ext)
+
+
+def pack_img(name, alt, cls=""):
+    w, h = size(name)
+    return ('<img%s src="/img/%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s">'
+            % (' class="%s"' % cls if cls else "", name, w, h, alt))
+
+
+LADDER = ("n5", "n2", "n1", "n4", "kana")
+
+
+def theme_row(t):
+    """One theme on the /packs/ page."""
+    url = "/packs/%s/" % t["key"]
+    packs, solo = t["packs"], len(t["packs"]) == 1
+    if solo:
+        # one cover would leave a hole beside it, so a page from inside joins it
+        art = [pack_img(pack_file(t, packs[0], "cover"),
+                        "The cover of %s: %s." % (t["title"], t["cover_line"])),
+               pack_img(pack_file(t, packs[0], "puzzle"),
+                        "A puzzle page from %s." % t["title"])]
+        buttons = '<a class="btn" href="%s">See the pack</a>' % url
+        aria, free = t["title"], "Try a free puzzle"
+    else:
+        art = [pack_img(pack_file(t, p, "cover"),
+                        "The cover of %s, %s: %s." % (t["title"], p["name"], t["cover_line"]))
+               for p in packs]
+        buttons = "\n          ".join('<a class="btn" href="%s#%s">%s</a>'
+                                      % (url, p["id"], p["name"]) for p in packs)
+        aria, free = "%s, the %s packs" % (t["title"], t["key"]), "Try a free puzzle from each"
+    return """    <div class="theme" id="%s">
+      <a class="duo" href="%s" aria-label="%s">
+        %s
+      </a>
+      <div>
+        <span class="lv"><i style="background:var(--%s)"></i> %s</span>
+        <h3>%s</h3>
+        <p class="lede">%s</p>
+        <div class="actions">
+          %s
+          __STATUS_%s__
+        </div>
+        <p style="margin-top:16px"><a class="inline" href="%s#try">%s</a></p>
+      </div>
+    </div>
+""" % (t["key"], url, aria, "\n        ".join(art), t["colour"], t["topic"], t["title"],
+       t["card"], buttons, t["key"].upper(), url, free)
+
+
+def theme_packs(t):
+    solo = len(t["packs"]) == 1
+    out = ['    <div class="levels%s">\n' % (" solo" if solo else "")]
+    for p in t["packs"]:
+        name = t["title"] if solo else "%s, %s" % (t["title"], p["name"])
+        out.append("""      <div class="pack" id="%s">
+        %s
+        <h3>%s</h3>
+        <p class="lede"><strong>%s</strong> %s</p>
+        <div class="spec">
+          <div><b>30</b><span>Puzzles</span></div>
+          <div><b>%d</b><span>Kanji</span></div>
+          <div><b>%d</b><span>Pages</span></div>
+        </div>
+        <div class="actions">__BUY_%s_%s__ <a class="btn ghost" href="#try">Try a puzzle</a></div>
+      </div>
+""" % (p["id"], pack_img(pack_file(t, p, "cover"), "The cover of %s." % name, "cover"),
+       p["name"], p["level"], p["about"], p["kanji"], p["pages"],
+       t["key"].upper(), p["id"].upper()))
+    out.append("    </div>\n")
+    if not solo:
+        out.append("""    <div class="pair" id="pair">
+      <div><h3>Both packs</h3><p>Sixty puzzles and sixty different words.</p></div>
+      <div class="actions">__BUY_%s_PAIR__</div>
+    </div>
+""" % t["key"].upper())
+    return "".join(out)
+
+
+def theme_tries(t):
+    solo = len(t["packs"]) == 1
+    out = ["""    <h2 class="measure">%s</h2>
+    <p class="measure lede">%s Put every kanji once in each row, column and heavy-outlined box, then read the shaded cells in number order. Later grids run up to 9×9.</p>
+    <div class="levels%s">
+""" % (("Not sure of your level? Try one.", "This is the opening puzzle of the pack.", " solo") if solo else
+       ("Not sure of your level? Try one of each.",
+        "These are the opening puzzles from the two packs.", ""))]
+    for p in t["packs"]:
+        sheet = pack_img(pack_file(t, p, "puzzle"),
+                         "The puzzle page %s: six kanji with readings and meanings above a six "
+                         "by six grid, JLPT %s." % (p["puzzle"].rstrip("?"), p["puzzle_level"]), "sheet")
+        out.append("""      <div class="try">
+        <h3>%s%s</h3>
+        %s
+        <div class="actions"><a class="btn ghost" href="/packs/%s/%s">Download PDF</a></div>
+        <details>
+          <summary>Show the answer</summary>
+          <div class="answer">
+            %s
+            <div>
+              <p class="word" lang="ja">%s</p>
+              <p><span lang="ja">%s</span> %s<br><strong>%s</strong></p>
+              <p>%s</p>
+            </div>
+          </div>
+        </details>
+      </div>
+""" % ("" if solo else p["name"] + ": ", p["puzzle"], sheet, t["key"], pack_file(t, p, "free"),
+       pack_img(pack_file(t, p, "answer"), "The solved grid."),
+       p["word"], p["kana"], p["romaji"], p["meaning"], p["note"]))
+    out.append("    </div>\n")
+    return "".join(out)
+
+
+def theme_page(t):
+    chapters = "".join('      <li><i style="background:var(--%s)"></i><b>%s</b><span>%s</span></li>\n'
+                       % (c, name, line) for c, (name, line) in zip(LADDER, t["chapters"]))
+    pages = "".join("      <figure>%s<figcaption>%s</figcaption></figure>\n"
+                    % (pack_img("%s-%s.webp" % (t["img"], kind), alt), caption)
+                    for kind, alt, caption in (
+        ("course", "The opening page of the first %s, %s, listing its six puzzles with their "
+                   "sizes and levels." % (t["unit"], t["chapters"][0][0]),
+         "Each %s lists its puzzles by size and level" % t["unit"]),
+        ("nine", "A puzzle page with nine kanji in the key above a nine by nine grid.",
+         "Grids run up to a full 9×9"),
+        ("strokes", "A stroke-order page with twelve kanji drawn large, each stroke numbered.",
+         "Stroke orders for every kanji, at the back")))
+    body = read("packs-theme-body.html")
+    for token, value in (("title", t["title"]), ("strap", t["strap"]), ("lead", t["lead"]),
+                         ("intro", t["intro"]), ("units", t["units"]),
+                         ("levels_label", "One pack" if len(t["packs"]) == 1 else "Two levels"),
+                         ("packs", theme_packs(t)), ("tries", theme_tries(t)),
+                         ("chapters", chapters), ("pages", pages)):
+        body = body.replace("{%s}" % token, value)
+    return body
+
+
 def build_packs():
     css = read("template.html").split("<style>", 1)[1].split("</style>", 1)[0]
     page_css = (core_css(css, "books", "proof", "language") + "\n\n" + read("packs.css"))
-    for rel, source, meta in (("packs/", "packs-body.html", PACKS_META),
-                              ("packs/food/", "packs-food-body.html", FOOD_META)):
-        markup = pack_buttons(images(read(source)))
-        left = re.findall(r"__[A-Z_]+__", markup)
+    themes = packs_themes()
+    index = read("packs-body.html").replace("{themes}", "".join(map(theme_row, themes)))
+    jobs = [("packs/", index, PACKS_META, "card-packs.png")]
+    for t in themes:
+        jobs.append(("packs/%s/" % t["key"], theme_page(t),
+                     {"title": t["page_title"], "desc": t["page_desc"],
+                      "og_alt": "The cover of %s: %s." % (t["title"], t["cover_line"])},
+                     "card-packs-%s.png" % t["key"]))
+    for rel, source, meta, og in jobs:
+        markup = pack_buttons(source)
+        left = re.findall(r"__[A-Z_]+__|\{[a-z_]+\}", markup)
         if left:
-            raise SystemExit("%s: unfilled %s" % (source, left))
+            raise SystemExit("%s: unfilled %s" % (rel, left))
         doc = document("en",
                        head("en", meta["title"], meta["desc"], ORIGIN + "/" + rel,
-                            "/og/card-packs.png", meta["og_alt"], alternates=False),
+                            "/og/" + og, meta["og_alt"], alternates=False),
                        page_css, markup, "/* nothing to run */")
         write(rel + "index.html", doc)
         print("  %-16s %6.1f KB" % (rel, len(doc.encode()) / 1024))
@@ -680,7 +818,7 @@ def build_extras():
         alts += ('\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s/"/>'
                  % ORIGIN)
         urls.append("  <url>\n    <loc>%s%s</loc>%s\n  </url>" % (ORIGIN, PATH[lang], alts))
-    for page in ("strokes/", "packs/", "packs/food/"):
+    for page in ["strokes/", "packs/"] + ["packs/%s/" % t["key"] for t in packs_themes()]:
         urls.append("  <url>\n    <loc>%s/%s</loc>\n  </url>" % (ORIGIN, page))
     write("sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -707,7 +845,8 @@ def build_extras():
         "</div>", "/* nothing to run */"))
 
     for folder, names in (("samples", SAMPLERS.values()), ("strokes", SUPPLEMENTS),
-                          *PACK_SAMPLES.items()):
+                          *(("packs/" + t["key"], [pack_file(t, p, "free") for p in t["packs"]])
+                            for t in packs_themes())):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)
         for name in names:
             shutil.copy2(os.path.join(HERE, "pdf", name),

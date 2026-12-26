@@ -1,0 +1,138 @@
+[
+  {
+    "key": "food", "title": "The Menu", "topic": "Food and drink", "colour": "n2", "img": "menu",
+    "page_title": "The Menu: Japanese food kanji sudoku — Kanjidoku",
+    "page_desc": "Kanji sudoku about Japanese food and drink. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.",
+    "strap": "Kanji sudoku about Japanese food and drink.",
+    "cover_line": "30 kanji sudoku about Japanese food and drink",
+    "card": "Five courses, from finding a table to dessert. Each pack has 30 puzzles and stroke orders for every kanji in it, and the two packs share no hidden words.",
+    "lead": "Every grid hides a word from the menu.",
+    "intro": "Solve the puzzle and you can read it. Both packs follow the same five courses, and no hidden word appears in both, so you can start with one and move on to the other.",
+    "unit": "course", "units": "courses",
+    "chapters": [
+      ["Taking a Seat", "Find a place that is open, sit down and order."],
+      ["Rice and Noodles", "The bowls and grains that fill you up."],
+      ["Sea and Fire", "Fish, and whatever goes over the flame."],
+      ["In the Kitchen", "What is on the shelf, and what you do with it."],
+      ["Sweets and Drinks", "Something small, and something to raise a glass with."]
+    ],
+    "packs": [
+      {
+        "id": "beginner", "name": "Beginner", "kanji": 136, "pages": 58,
+        "level": "Mostly JLPT N5 and N4.",
+        "about": "Twenty of the thirty grids use only kanji from the first two levels. The other ten are harder specials, two to a course and marked with their level.",
+        "puzzle": "A plain place to eat", "puzzle_level": "N4",
+        "word": "食堂", "kana": "しょくどう", "romaji": "shokudō", "meaning": "a canteen; a simple diner",
+        "note": "堂 is a hall, so a 食堂 is an eating hall: a canteen, or a simple diner with plastic dishes in the window."
+      },
+      {
+        "id": "intermediate", "name": "Intermediate", "kanji": 135, "pages": 58,
+        "level": "JLPT N3 and up.",
+        "about": "Menus use some rare kanji, so more than half of the grids include one that is N1 or on no JLPT list at all. The key on the page explains every character.",
+        "puzzle": "The set lunch", "puzzle_level": "N3",
+        "word": "定食", "kana": "ていしょく", "romaji": "teishoku", "meaning": "a set meal on a tray",
+        "note": "定 means fixed, so a 定食 is a fixed meal: a main dish with rice, soup and pickles, all on one tray."
+      }
+    ]
+  },
+  {
+    "key": "travel", "title": "The Trip", "topic": "Travel", "colour": "n5", "img": "trip",
+    "page_title": "The Trip: Japan travel kanji sudoku — Kanjidoku",
+    "page_desc": "Kanji sudoku about travelling in Japan. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.",
+    "strap": "Kanji sudoku about travelling in Japan.",
+    "cover_line": "30 kanji sudoku about travelling in Japan",
+    "card": "Five stops, from packing the bag to the last good view. The words are the ones on the signs: stations, streets, inns and sights. The two packs share no hidden words.",
+    "lead": "Every grid hides a word you will see on the way.",
+    "intro": "Solve the puzzle and you can read it. Both packs make the same five stops, and no hidden word appears in both, so you can start with one and move on to the other.",
+    "unit": "stop", "units": "stops",
+    "chapters": [
+      ["Setting Off", "What you need before you leave the house."],
+      ["On the Rails", "Tickets, platforms, and the first and last trains."],
+      ["Finding Your Way", "Streets, corners, and who to ask."],
+      ["A Night Away", "Somewhere to sleep, and the hot water."],
+      ["Seeing the Sights", "Gates, gardens and views worth the climb."]
+    ],
+    "packs": [
+      {
+        "id": "beginner", "name": "Beginner", "kanji": 134, "pages": 58,
+        "level": "Mostly JLPT N5 and N4.",
+        "about": "Twenty of the thirty grids use only kanji from the first two levels. The other ten are harder specials, two to a stop and marked with their level.",
+        "puzzle": "Where are you headed?", "puzzle_level": "N5",
+        "word": "行先", "kana": "ゆきさき", "romaji": "yukisaki", "meaning": "a destination",
+        "note": "行 is to go and 先 is ahead, so this is the place ahead of you. Look for it on the front of a bus."
+      },
+      {
+        "id": "intermediate", "name": "Intermediate", "kanji": 168, "pages": 60,
+        "level": "JLPT N3 and up.",
+        "about": "Nine of the grids are N3, thirteen are N2 and eight are N1. The key on the page explains every character.",
+        "puzzle": "The little red book", "puzzle_level": "N3",
+        "word": "旅券", "kana": "りょけん", "romaji": "ryoken", "meaning": "a passport",
+        "note": "This is the word printed on the cover. In conversation people say パスポート."
+      }
+    ]
+  },
+  {
+    "key": "seasons", "title": "The Seasons", "topic": "Seasons and festivals", "colour": "n4", "img": "seasons",
+    "page_title": "The Seasons: Japanese festivals kanji sudoku — Kanjidoku",
+    "page_desc": "Kanji sudoku about the Japanese year and its festivals. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.",
+    "strap": "Kanji sudoku about the Japanese year and its festivals.",
+    "cover_line": "30 kanji sudoku about the Japanese year and its festivals",
+    "card": "The four seasons and one festival night, from the first spring wind to the first shrine visit of the year. The two packs share no hidden words.",
+    "lead": "Every grid hides a word from the calendar.",
+    "intro": "Solve the puzzle and you can read it. Both packs go round the same five chapters, and no hidden word appears in both, so you can start with one and move on to the other.",
+    "unit": "chapter", "units": "chapters",
+    "chapters": [
+      ["Spring", "Wind, blossom and the start of the school year."],
+      ["Summer", "Blue skies, and a few old ways to feel cooler."],
+      ["Festival Night", "Stalls, drums and lanterns."],
+      ["Autumn", "The full moon, the leaves and the harvest."],
+      ["Winter and New Year", "Snow, a temple bell and a clean start."]
+    ],
+    "packs": [
+      {
+        "id": "beginner", "name": "Beginner", "kanji": 119, "pages": 57,
+        "level": "Mostly JLPT N5 and N4.",
+        "about": "Twenty of the thirty grids use only kanji from the first two levels. The other ten are harder specials, two to a chapter and marked with their level.",
+        "puzzle": "Coat on, coat off", "puzzle_level": "N4",
+        "word": "早春", "kana": "そうしゅん", "romaji": "sōshun", "meaning": "early spring",
+        "note": "早 is early. This is the part of spring when the calendar says one thing and the wind says another."
+      },
+      {
+        "id": "intermediate", "name": "Intermediate", "kanji": 154, "pages": 59,
+        "level": "JLPT N3 and up.",
+        "about": "Six of the grids are N3 and ten are N2. Festival words use some rare kanji, so the other fourteen include one that is N1 or on no JLPT list. The key on the page explains every character.",
+        "puzzle": "Hold on to your hat", "puzzle_level": "N3",
+        "word": "春一番", "kana": "はるいちばん", "romaji": "haruichiban", "meaning": "the first strong wind of spring",
+        "note": "一番 is number one. This is the first strong south wind between early February and the equinox, and the weather office announces it."
+      }
+    ]
+  },
+  {
+    "key": "manga", "title": "The Manga", "topic": "Manga", "colour": "n1", "img": "manga",
+    "page_title": "The Manga: kanji sudoku with manga words — Kanjidoku",
+    "page_desc": "Kanji sudoku with words you will meet in manga. A PDF pack for JLPT N3 and up, with 30 puzzles, stroke orders and a free puzzle to try.",
+    "strap": "Kanji sudoku with words you will meet in manga.",
+    "cover_line": "30 kanji sudoku with words you will meet in manga",
+    "card": "Five genres: battle, romance, school, fantasy, and mystery and horror. It is one pack of 30 puzzles for N3 and up, with stroke orders for every kanji in it.",
+    "lead": "Every grid hides a word from the page.",
+    "intro": "Solve the puzzle and you can read it. These are words that turn up across a whole genre, and the solutions explain how manga uses each one.",
+    "unit": "genre", "units": "genres",
+    "chapters": [
+      ["Battle", "Lose, train, make friends and try again."],
+      ["Romance", "Two people who cannot say what they mean."],
+      ["School", "Who you will meet there, and where."],
+      ["Fantasy", "Wake up in another world, with a sword."],
+      ["Mystery and Horror", "Somebody is hiding something."]
+    ],
+    "packs": [
+      {
+        "id": "pack", "name": "N3 and up", "kanji": 153, "pages": 59,
+        "level": "JLPT N3 to N1.",
+        "about": "Twelve of the grids are N3, eight are N2 and ten are N1. Each genre starts with its easiest puzzle, and the key on the page explains every character.",
+        "puzzle": "His name is on the cover", "puzzle_level": "N3",
+        "word": "主人公", "kana": "しゅじんこう", "romaji": "shujinkō", "meaning": "the main character",
+        "note": "It works for a heroine too. Everyone else in the story is a 脇役 (わきやく, wakiyaku), a supporting part, however popular they become."
+      }
+    ]
+  }
+]
