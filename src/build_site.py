@@ -134,10 +134,6 @@ IMG = {
     "__ROW_THREE__": "row-three.webp",
     "__WORKED__": "strokes-worked.webp",
     "__BODYPAGE__": "strokes-page.webp",
-    "__PACK_FOOD__": "menu-cover-beginner.webp",
-    "__PACK_TRAVEL__": "trip-cover-beginner.webp",
-    "__PACK_SEASONS__": "seasons-cover-beginner.webp",
-    "__PACK_MANGA__": "manga-cover.webp",
 }
 # the one image above the fold, which must not be lazy
 EAGER = {"__HERO_V1__"}

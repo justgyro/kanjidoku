@@ -170,9 +170,12 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .slim{display:flex; align-items:center; gap:16px; padding:26px 0; border-top:1px solid var(--rule); border-bottom:2px solid var(--ink); flex-wrap:wrap}
 .slim .lv{margin-right:auto}
 
-.caveat:empty{display:none}
-/* four pack covers, one per theme */
-.book .art.quad{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-self:start}
+/* the puzzle packs get one line that names no theme, so it never grows */
+.packline{display:flex; align-items:center; justify-content:space-between; gap:20px 40px; flex-wrap:wrap}
+.packline > div:first-child{flex:1 1 340px; max-width:600px}
+.packline h3{margin:0 0 6px}
+.packline p:last-child{margin:0}
+.packline .actions{margin:0}
 
 /* ---------- proof ---------- */
 .proof{background:var(--shade); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
