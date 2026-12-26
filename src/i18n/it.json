@@ -226,6 +226,6 @@
  "@404": "Prova con <a class=\"inline\" href=\"/\">i libri</a>, <a class=\"inline\" href=\"/packs/\">i pacchetti di schemi</a> o <a class=\"inline\" href=\"/strokes/\">le guide all’ordine dei tratti</a>.",
  "@language": "Lingua",
  "Buy the PDF": "Compra il PDF",
- "Where VAT applies, such as in the EU and the UK, it is added at checkout.": "Dove si applica l’IVA, come nell’UE e nel Regno Unito, viene aggiunta al momento del pagamento.",
- "Each pack is {}, or {} for both levels of a theme. Where VAT applies, such as in the EU and the UK, it is added at checkout.": "Ogni pacchetto costa {}, oppure {} per i due livelli di un tema. Dove si applica l’IVA, come nell’UE e nel Regno Unito, viene aggiunta al momento del pagamento."
+ "Prices include VAT where it applies.": "I prezzi includono l’IVA dove si applica.",
+ "Each pack is {}, or {} for both levels of a theme. Prices include VAT where it applies.": "Ogni pacchetto costa {}, oppure {} per i due livelli di un tema. I prezzi includono l’IVA dove si applica."
 }

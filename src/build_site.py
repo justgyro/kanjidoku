@@ -718,7 +718,7 @@ def pack_buttons(markup):
                   lambda m: "" if packs_on_sale(m.group(1).lower()) else soon, markup)
 
 
-VAT_NOTE = "Where VAT applies, such as in the EU and the UK, it is added at checkout."
+VAT_NOTE = "Prices include VAT where it applies."
 
 
 def price_note(everything=False):
