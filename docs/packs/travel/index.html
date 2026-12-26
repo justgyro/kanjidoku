@@ -6,6 +6,14 @@
 <title>The Trip: Japan travel kanji sudoku — Kanjidoku</title>
 <meta name="description" content="Kanji sudoku about travelling in Japan. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.">
 <link rel="canonical" href="https://kanjidoku.net/packs/travel/">
+<link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/travel/">
+<link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/travel/">
+<link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/travel/">
+<link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/travel/">
+<link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/travel/">
+<link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/travel/">
+<link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/travel/">
+<script>try{var c=localStorage.getItem("kanjidoku.choice"),p={"de":"/de/","es":"/es/","fr":"/fr/","it":"/it/","ja":"/ja/"}[c];if(p)location.replace(p+"packs/travel/"+location.search+location.hash)}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kanjidoku">
 <meta property="og:locale" content="en_US">
@@ -209,6 +217,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 /* ---------- language ---------- */
 .topbar{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
 .langs{display:flex; gap:3px; align-items:center}
+.langs a,
 .langs button{
   font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
   font-size:12px; font-weight:700; letter-spacing:.08em;
@@ -216,8 +225,12 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
   background:transparent; color:var(--muted); cursor:pointer;
   transition:color .12s ease, background .12s ease;
 }
+.langs a{text-decoration:none}
+.langs a:hover,
 .langs button:hover{color:var(--ink)}
+.langs a[aria-pressed="true"],
 .langs button[aria-pressed="true"]{color:var(--ink); background:var(--shade); border-color:var(--rule)}
+.langs a:focus-visible,
 .langs button:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 
 .langnote{
@@ -338,9 +351,17 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   <header class="masthead">
     <div class="topbar">
       <div class="imprint"><span class="dot"></span> Mind Quests</div>
-      <a class="back" href="/packs/"><span>&larr;</span> Puzzle packs</a>
+      <nav class="langs" id="langs" aria-label="Language">
+  <a href="/packs/travel/" data-lang="en" hreflang="en" title="English" aria-current="page" aria-pressed="true">EN</a>
+  <a href="/de/packs/travel/" data-lang="de" hreflang="de" title="Deutsch">DE</a>
+  <a href="/es/packs/travel/" data-lang="es" hreflang="es" title="Español">ES</a>
+  <a href="/fr/packs/travel/" data-lang="fr" hreflang="fr" title="Français">FR</a>
+  <a href="/it/packs/travel/" data-lang="it" hreflang="it" title="Italiano">IT</a>
+  <a href="/ja/packs/travel/" data-lang="ja" hreflang="ja" title="日本語">日本語</a>
+</nav>
     </div>
     <div>
+      <a class="back" href="/packs/"><span>&larr;</span> Puzzle packs</a>
       <h1>The Trip</h1>
       <p class="strap">Kanji sudoku about travelling in Japan.</p>
       <div class="ladder" aria-hidden="true">
@@ -360,6 +381,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
     <p class="label">Two levels</p>
     <h2 class="measure">Every grid hides a word you will see on the way.</h2>
     <p class="measure lede">Solve the puzzle and you can read it. Both packs make the same five stops, and no hidden word appears in both, so you can start with one and move on to the other.</p>
+    
     <div class="levels">
       <div class="pack" id="beginner">
         <img class="cover" src="/img/trip-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Trip, Beginner.">
@@ -476,7 +498,17 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   </footer>
 </div>
 <script>
-/* nothing to run */
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  ["pointerdown", "click"].forEach(function (type) {
+    a.addEventListener(type, function () {
+      try { localStorage.setItem("kanjidoku.choice", a.dataset.lang); } catch (e) {}
+    });
+  });
+});
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  const plain = a.getAttribute("href");
+  a.addEventListener("click", function () { a.href = plain + location.hash; });
+});
 </script>
 </body>
 </html>

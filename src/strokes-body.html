@@ -73,9 +73,10 @@ __CORE_CSS__
   <header class="masthead">
     <div class="topbar">
       <div class="imprint"><span class="dot"></span> Mind Quests</div>
-      <a class="back" id="home" href="#"><span>&larr;</span> Kanjidoku</a>
+      <!-- langs -->
     </div>
     <div>
+      <a class="back" href="/"><span>&larr;</span> Kanjidoku</a>
       <h1>Stroke order</h1>
       <p class="strap">Every character in the book, big enough to read.</p>
       <div class="ladder" aria-hidden="true">
@@ -136,6 +137,7 @@ __CORE_CSS__
     <h2 class="measure">One per volume. Free.</h2>
     <p class="measure" style="color:var(--ink-soft)">8.5 × 11, the same trim as the books, with margins safe on any home printer. Pick the volume you are working through.</p>
 
+    <!-- langnote -->
     <div class="files" id="files"></div>
 
     <div class="licence">
@@ -157,11 +159,6 @@ __CORE_CSS__
 </div>
 
 <script>
-/* ------------------------------------------------------------------
-   Where the main site lives. On kanjidoku.net this becomes "/".
------------------------------------------------------------------- */
-const HOME = "__HOME__";
-
 /* Each supplement. build_site.py reads this list, then writes the rows
    into the markup and takes each file's page count and size off the PDF
    itself, so nothing here can claim a number the file does not have. */
@@ -244,6 +241,4 @@ SUPPLEMENTS.forEach(function (s) {
   list.appendChild(row);
 });
 
-const home = document.getElementById("home");
-if (HOME) home.href = HOME; else home.remove();
 </script>

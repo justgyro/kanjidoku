@@ -6,6 +6,14 @@
 <title>Puzzle packs — Kanjidoku</title>
 <meta name="description" content="Themed kanji sudoku as PDF packs, to print at home or solve on a tablet. Food, travel, the seasons and manga, from beginner to intermediate, with stroke orders for every kanji.">
 <link rel="canonical" href="https://kanjidoku.net/packs/">
+<link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/">
+<link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/">
+<link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/">
+<link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/">
+<link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/">
+<link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/">
+<link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/">
+<script>try{var c=localStorage.getItem("kanjidoku.choice"),p={"de":"/de/","es":"/es/","fr":"/fr/","it":"/it/","ja":"/ja/"}[c];if(p)location.replace(p+"packs/"+location.search+location.hash)}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kanjidoku">
 <meta property="og:locale" content="en_US">
@@ -209,6 +217,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 /* ---------- language ---------- */
 .topbar{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
 .langs{display:flex; gap:3px; align-items:center}
+.langs a,
 .langs button{
   font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
   font-size:12px; font-weight:700; letter-spacing:.08em;
@@ -216,8 +225,12 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
   background:transparent; color:var(--muted); cursor:pointer;
   transition:color .12s ease, background .12s ease;
 }
+.langs a{text-decoration:none}
+.langs a:hover,
 .langs button:hover{color:var(--ink)}
+.langs a[aria-pressed="true"],
 .langs button[aria-pressed="true"]{color:var(--ink); background:var(--shade); border-color:var(--rule)}
+.langs a:focus-visible,
 .langs button:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 
 .langnote{
@@ -338,9 +351,17 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   <header class="masthead">
     <div class="topbar">
       <div class="imprint"><span class="dot"></span> Mind Quests</div>
-      <a class="back" href="/"><span>&larr;</span> Kanjidoku</a>
+      <nav class="langs" id="langs" aria-label="Language">
+  <a href="/packs/" data-lang="en" hreflang="en" title="English" aria-current="page" aria-pressed="true">EN</a>
+  <a href="/de/packs/" data-lang="de" hreflang="de" title="Deutsch">DE</a>
+  <a href="/es/packs/" data-lang="es" hreflang="es" title="Español">ES</a>
+  <a href="/fr/packs/" data-lang="fr" hreflang="fr" title="Français">FR</a>
+  <a href="/it/packs/" data-lang="it" hreflang="it" title="Italiano">IT</a>
+  <a href="/ja/packs/" data-lang="ja" hreflang="ja" title="日本語">日本語</a>
+</nav>
     </div>
     <div>
+      <a class="back" href="/"><span>&larr;</span> Kanjidoku</a>
       <h1>Puzzle packs</h1>
       <p class="strap">One theme at a time, ready to print.</p>
       <div class="ladder" aria-hidden="true">
@@ -360,6 +381,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
     <p class="label">Themes</p>
     <h2 class="measure">Pick a theme, then pick your level.</h2>
     <p class="measure lede">A pack is a short PDF book of kanji sudoku. You download it, then print it at home or solve it on a tablet. The rules are the ones from the printed books: fill the grid, read the shaded cells in order, and you have a real Japanese word.</p>
+    
 
     <div class="theme" id="food">
       <a class="duo" href="/packs/food/" aria-label="The Menu, the food packs">
@@ -454,7 +476,17 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   </footer>
 </div>
 <script>
-/* nothing to run */
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  ["pointerdown", "click"].forEach(function (type) {
+    a.addEventListener(type, function () {
+      try { localStorage.setItem("kanjidoku.choice", a.dataset.lang); } catch (e) {}
+    });
+  });
+});
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  const plain = a.getAttribute("href");
+  a.addEventListener("click", function () { a.href = plain + location.hash; });
+});
 </script>
 </body>
 </html>

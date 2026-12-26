@@ -63,20 +63,362 @@
   </url>
   <url>
     <loc>https://kanjidoku.net/strokes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/strokes/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/de/strokes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/strokes/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/es/strokes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/strokes/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/fr/strokes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/strokes/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/it/strokes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/strokes/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/ja/strokes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/strokes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/strokes/"/>
   </url>
   <url>
     <loc>https://kanjidoku.net/packs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/de/packs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/es/packs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/fr/packs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/it/packs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/ja/packs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/"/>
   </url>
   <url>
     <loc>https://kanjidoku.net/packs/food/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/food/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/de/packs/food/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/food/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/es/packs/food/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/food/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/fr/packs/food/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/food/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/it/packs/food/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/food/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/ja/packs/food/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/food/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/food/"/>
   </url>
   <url>
     <loc>https://kanjidoku.net/packs/travel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/travel/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/de/packs/travel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/travel/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/es/packs/travel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/travel/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/fr/packs/travel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/travel/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/it/packs/travel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/travel/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/ja/packs/travel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/travel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/travel/"/>
   </url>
   <url>
     <loc>https://kanjidoku.net/packs/seasons/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/seasons/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/de/packs/seasons/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/seasons/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/es/packs/seasons/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/seasons/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/fr/packs/seasons/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/seasons/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/it/packs/seasons/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/seasons/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/ja/packs/seasons/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/seasons/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/seasons/"/>
   </url>
   <url>
     <loc>https://kanjidoku.net/packs/manga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/manga/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/de/packs/manga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/manga/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/es/packs/manga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/manga/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/fr/packs/manga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/manga/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/it/packs/manga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/manga/"/>
+  </url>
+  <url>
+    <loc>https://kanjidoku.net/ja/packs/manga/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/manga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/manga/"/>
   </url>
 </urlset>

@@ -108,10 +108,50 @@ a.inline:hover{text-decoration-color:var(--ink)}
     <div><h1>Not here</h1>
     <p class="strap">That page does not exist.</p></div>
   </header>
-  <section><p class="measure">Try <a class="inline" href="/">the books</a>, or <a class="inline" href="/strokes/">the stroke-order downloads</a>.</p></section>
+  <section><p class="measure" id="try">Try <a class="inline" href="/">the books</a>, <a class="inline" href="/packs/">the puzzle packs</a>, or <a class="inline" href="/strokes/">the stroke-order downloads</a>.</p></section>
 </div>
 <script>
-/* nothing to run */
+const LOST = {
+ "en": [
+  "Not here",
+  "That page does not exist.",
+  "Try <a class=\"inline\" href=\"/\">the books</a>, <a class=\"inline\" href=\"/packs/\">the puzzle packs</a>, or <a class=\"inline\" href=\"/strokes/\">the stroke-order downloads</a>."
+ ],
+ "de": [
+  "Nicht hier",
+  "Diese Seite gibt es nicht.",
+  "Schau bei <a class=\"inline\" href=\"/de/\">den Büchern</a>, <a class=\"inline\" href=\"/de/packs/\">den Rätselpaketen</a> oder <a class=\"inline\" href=\"/de/strokes/\">den Heften zur Strichreihenfolge</a> vorbei."
+ ],
+ "es": [
+  "Aquí no está",
+  "Esa página no existe.",
+  "Prueba con <a class=\"inline\" href=\"/es/\">los libros</a>, <a class=\"inline\" href=\"/es/packs/\">los packs de puzles</a> o <a class=\"inline\" href=\"/es/strokes/\">las guías de orden de trazos</a>."
+ ],
+ "fr": [
+  "Rien ici",
+  "Cette page n’existe pas.",
+  "Essayez <a class=\"inline\" href=\"/fr/\">les livres</a>, <a class=\"inline\" href=\"/fr/packs/\">les packs de grilles</a> ou <a class=\"inline\" href=\"/fr/strokes/\">les guides d’ordre des traits</a>."
+ ],
+ "it": [
+  "Qui non c’è",
+  "Questa pagina non esiste.",
+  "Prova con <a class=\"inline\" href=\"/it/\">i libri</a>, <a class=\"inline\" href=\"/it/packs/\">i pacchetti di schemi</a> o <a class=\"inline\" href=\"/it/strokes/\">le guide all’ordine dei tratti</a>."
+ ],
+ "ja": [
+  "見つかりません",
+  "このページは存在しません。",
+  "<a class=\"inline\" href=\"/ja/\">本の一覧</a>、<a class=\"inline\" href=\"/ja/packs/\">パズルパック</a>、<a class=\"inline\" href=\"/ja/strokes/\">筆順の資料</a>をご覧ください。"
+ ]
+};
+let code = (location.pathname.match(/^\/(\w\w)(?:\/|$)/) || [])[1];
+try { if (!LOST[code]) code = localStorage.getItem("kanjidoku.choice"); } catch (e) {}
+if (LOST[code] && code !== "en") {
+  document.documentElement.lang = code;
+  document.documentElement.dataset.lang = code;
+  document.querySelector("h1").textContent = LOST[code][0];
+  document.querySelector(".strap").textContent = LOST[code][1];
+  document.getElementById("try").innerHTML = LOST[code][2];
+}
 </script>
 </body>
 </html>

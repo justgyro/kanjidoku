@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="it" data-lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordine dei tratti — Kanjidoku</title>
+<meta name="description" content="Guide gratuite all’ordine dei tratti per ogni carattere dei libri Kanjidoku e ogni kana di Kanadoku. Un PDF per volume, da stampare e condividere liberamente.">
+<link rel="canonical" href="https://kanjidoku.net/it/strokes/">
+<link rel="alternate" hreflang="en" href="https://kanjidoku.net/strokes/">
+<link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/strokes/">
+<link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/strokes/">
+<link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/strokes/">
+<link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/strokes/">
+<link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/strokes/">
+<link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/strokes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kanjidoku">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Ordine dei tratti — Kanjidoku">
+<meta property="og:description" content="Guide gratuite all’ordine dei tratti per ogni carattere dei libri Kanjidoku e ogni kana di Kanadoku. Un PDF per volume, da stampare e condividere liberamente.">
+<meta property="og:url" content="https://kanjidoku.net/it/strokes/">
+<meta property="og:image" content="https://kanjidoku.net/og/card-strokes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tre caratteri disegnati in grande con ogni tratto numerato.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141519" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --paper:#fcfbf8;
+  --raise:#ffffff;
+  --ink:#111111;
+  --ink-soft:#4a4842;
+  --muted:#77746b;
+  --rule:#dedbd3;
+  --rule-soft:#eceae4;
+  --shade:#f1efe9;
+  --n5:#3573bc; --n4:#45a099; --n3:#88c029; --n2:#fa9716; --n1:#eb2b92; --kana:#9d4bd7;
+  --n5-ink:#2a5b94; --n4-ink:#367c77; --n3-ink:#5c8320; --n2-ink:#b26708; --n1-ink:#cf1478;
+  --focus:#3573bc;
+  --shadow:0 1px 2px rgba(17,17,17,.05), 0 8px 24px -14px rgba(17,17,17,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141519; --raise:#1b1d22; --ink:#eeece6; --ink-soft:#bcb9b1; --muted:#8d8a82;
+    --rule:#33353c; --rule-soft:#25272d; --shade:#22242a;
+    --n5:#558dcf; --n4:#5ebab3; --n3:#a1d745; --n2:#fbad48; --n1:#ef5aaa; --kana:#aa5ce8;
+    --n5-ink:#8fb6e2; --n4-ink:#8ad1cb; --n3-ink:#b9e274; --n2-ink:#fcc47a; --n1-ink:#f487c1;
+    --focus:#8fb6e2;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141519; --raise:#1b1d22; --ink:#eeece6; --ink-soft:#bcb9b1; --muted:#8d8a82;
+  --rule:#33353c; --rule-soft:#25272d; --shade:#22242a;
+  --n5:#558dcf; --n4:#5ebab3; --n3:#a1d745; --n2:#fbad48; --n1:#ef5aaa; --kana:#aa5ce8;
+  --n5-ink:#8fb6e2; --n4-ink:#8ad1cb; --n3-ink:#b9e274; --n2-ink:#fcc47a; --n1-ink:#f487c1;
+  --focus:#8fb6e2;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -16px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  font-size:17px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.jp,.disp,h1,h2,h3,.label,.btn,.spec{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+
+.wrap{max-width:1000px; margin:0 auto; padding:0 28px}
+.measure{max-width:63ch}
+hr.rule{border:0; border-top:1px solid var(--rule); margin:0}
+section{padding:56px 0}
+
+.label{
+  font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 18px;
+}
+h1{font-size:clamp(40px,7.5vw,68px); font-weight:900; letter-spacing:-.02em; line-height:1.02; margin:0; text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px); font-weight:700; letter-spacing:-.015em; line-height:1.15; margin:0 0 14px; text-wrap:balance}
+h3{font-size:19px; font-weight:700; letter-spacing:-.01em; margin:0 0 6px}
+p{margin:0 0 16px}
+p:last-child{margin-bottom:0}
+strong{font-weight:600}
+a{color:inherit}
+a.inline{
+  color:inherit; text-decoration:underline; text-underline-offset:2px;
+  text-decoration-thickness:1px; text-decoration-color:var(--rule);
+}
+a.inline:hover{text-decoration-color:var(--ink)}
+
+/* ---------- masthead ---------- */
+.masthead{padding:34px 0 30px; display:flex; flex-direction:column; gap:22px}
+.imprint{display:flex; align-items:baseline; gap:10px; font-family:"Zen Kaku Gothic New",sans-serif;
+  font-size:11.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+.imprint .dot{width:5px;height:5px;border-radius:50%;background:var(--n2);display:inline-block;transform:translateY(-2px)}
+.title-row{display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap}
+.strap{font-size:19px; font-style:italic; color:var(--ink-soft); margin:0}
+.ladder{display:flex; gap:4px; margin-top:4px}
+.ladder span{height:5px; width:44px; border-radius:2px}
+
+/* ---------- books ---------- */
+.book{
+  display:grid; grid-template-columns:210px minmax(0,1fr); gap:34px;
+  padding:38px 0; border-top:1px solid var(--rule);
+}
+.book:first-of-type{border-top:2px solid var(--ink)}
+.book .art{position:relative}
+.book .art img{display:block; width:100%; height:auto; border:1px solid var(--rule)}
+.book .spineband{height:6px; width:100%; margin-bottom:12px; border-radius:2px}
+.book .art img.cover{box-shadow:var(--shadow); background:#fff}
+.lv{display:inline-flex; align-items:center; gap:7px; font-family:"Zen Kaku Gothic New",sans-serif;
+  font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.lv i{width:9px;height:9px;border-radius:2px;display:inline-block;font-style:normal}
+.book h3{font-size:26px; letter-spacing:-.015em; margin:8px 0 2px}
+.book .sub{font-size:15px; color:var(--muted); margin:0 0 14px}
+.book .pitch{font-size:16.5px; color:var(--ink-soft); max-width:56ch}
+.caveat{
+  font-size:14.5px; line-height:1.5; color:var(--muted); max-width:56ch;
+  border-left:2px solid var(--rule); padding-left:14px; margin:0 0 20px;
+}
+.spec{
+  display:flex; flex-wrap:wrap; gap:0; margin:18px 0 20px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft);
+}
+.spec div{padding:11px 22px 11px 0; margin-right:22px; border-right:1px solid var(--rule-soft)}
+.spec div:last-child{border-right:0; margin-right:0; padding-right:0}
+.spec b{display:block; font-size:19px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.spec span{font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+/* the yearly book spans every level, so its swatch carries all six colours */
+.lv i.all, .top .lv i.all{background:linear-gradient(180deg, var(--kana) 0 16.7%, var(--n5) 0 33.3%, var(--n4) 0 50%, var(--n3) 0 66.7%, var(--n2) 0 83.3%, var(--n1) 0)}
+.newline{display:inline-flex; align-items:center; gap:10px; margin-top:16px; text-decoration:none;
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif; font-size:13.5px; font-weight:500; color:var(--ink-soft)}
+.newline .tag{font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--paper); background:var(--ink); padding:3px 7px; border-radius:2px; flex:0 0 auto}
+.newline .txt{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--rule)}
+.newline:hover .txt{text-decoration-color:var(--ink); color:var(--ink)}
+.actions .reviews{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500;
+  color:var(--muted); text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:var(--rule); padding:6px 2px}
+.actions .reviews:hover{color:var(--ink); text-decoration-color:var(--ink)}
+/* the reviews live on amazon.com, so the link only matters where Buy goes elsewhere */
+:root:not([data-lang="it"]):not([data-lang="de"]):not([data-lang="fr"]):not([data-lang="ja"]) .actions .reviews{display:none}
+
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:14px; font-weight:700; letter-spacing:.01em;
+  padding:11px 18px; border-radius:3px; border:1.5px solid var(--ink);
+  background:var(--ink); color:var(--paper); cursor:pointer; text-decoration:none;
+  transition:transform .12s ease, background .12s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:var(--shade)}
+.btn:focus-visible, a:focus-visible{outline:2px solid var(--focus); outline-offset:3px}
+.btn[disabled]{opacity:1; cursor:default; border-color:var(--rule); background:transparent; color:var(--muted); font-weight:500}
+.btn[disabled]:hover{transform:none}
+.pending{
+  display:inline-flex; align-items:center; gap:8px; font-family:"Zen Kaku Gothic New",sans-serif;
+  font-size:13px; font-weight:500; color:var(--muted); padding:11px 0;
+}
+.pending i{width:7px;height:7px;border-radius:50%;background:var(--rule);display:inline-block;font-style:normal}
+
+.book.pending-book{grid-template-columns:210px minmax(0,1fr)}
+.book.pending-book .art{display:grid; place-items:center; border:1px dashed var(--rule); background:var(--shade); aspect-ratio:1; border-radius:2px}
+.book.pending-book .art .kana{font-family:"Zen Kaku Gothic New",sans-serif; font-size:56px; font-weight:500; color:var(--muted); letter-spacing:.08em}
+
+.slim{display:flex; align-items:center; gap:16px; padding:26px 0; border-top:1px solid var(--rule); border-bottom:2px solid var(--ink); flex-wrap:wrap}
+.slim .lv{margin-right:auto}
+
+/* the puzzle packs get one line and one sample cover, so it never grows */
+.packline{display:flex; align-items:center; justify-content:space-between; gap:20px 40px; flex-wrap:wrap}
+.packline .peek{flex:0 0 132px}
+.packline .peek img{display:block; width:100%; height:auto}
+.packline .say{flex:1 1 300px; max-width:520px; margin-right:auto}
+@media (max-width:480px){.packline .peek{flex-basis:96px} .packline .say{flex-basis:170px}}
+.packline h3{margin:0 0 6px}
+.packline p:last-child{margin:0}
+.packline .actions{margin:0}
+
+/* ---------- proof ---------- */
+.proof{background:var(--shade); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.proof ul{list-style:none; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:0 40px}
+.proof li{padding:14px 0; border-top:1px solid var(--rule); font-size:16px; color:var(--ink-soft)}
+.proof li b{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; color:var(--ink); font-size:15px; display:block; margin-bottom:2px}
+.human{
+  margin-top:44px; padding:26px 0 0; border-top:2px solid var(--ink);
+  max-width:70ch; display:grid; gap:14px;
+}
+.human p:not(.label){font-size:18px; line-height:1.58; color:var(--ink-soft); margin:0}
+.human strong{color:var(--ink); font-weight:600}
+
+footer{padding:44px 0 60px; color:var(--muted); font-size:14px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-end}
+footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; letter-spacing:.2em; text-transform:uppercase; font-size:11.5px; color:var(--ink)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr; gap:34px; padding:34px 0 44px}
+  .steps{grid-template-columns:1fr; gap:24px}
+  .book,.book.pending-book{grid-template-columns:1fr; gap:22px}
+  .book .art{max-width:230px}
+  .samples{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sample.wide{flex-direction:column; align-items:flex-start; gap:14px}
+  .inside{grid-template-columns:1fr 1fr}
+  .proof ul{grid-template-columns:1fr}
+  section{padding:44px 0}
+}
+/* ---------- language ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+.langs{display:flex; gap:3px; align-items:center}
+.langs a,
+.langs button{
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  font-size:12px; font-weight:700; letter-spacing:.08em;
+  padding:6px 10px; border:1px solid transparent; border-radius:3px;
+  background:transparent; color:var(--muted); cursor:pointer;
+  transition:color .12s ease, background .12s ease;
+}
+.langs a{text-decoration:none}
+.langs a:hover,
+.langs button:hover{color:var(--ink)}
+.langs a[aria-pressed="true"],
+.langs button[aria-pressed="true"]{color:var(--ink); background:var(--shade); border-color:var(--rule)}
+.langs a:focus-visible,
+.langs button:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+
+.langnote{
+  max-width:63ch; margin:18px 0 0; font-size:14.5px; line-height:1.5; color:var(--muted);
+  border-left:2px solid var(--rule); padding-left:14px;
+}
+.langnote:empty{display:none}
+
+/* Japanese: a gothic body face, looser leading, no italics, a narrower measure */
+:root[data-lang="ja"] body{
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  line-height:1.85;
+}
+:root[data-lang="ja"] h1,
+:root[data-lang="ja"] h2,
+:root[data-lang="ja"] h3{letter-spacing:.005em; line-height:1.3}
+:root[data-lang="ja"] h1{line-height:1.02}
+:root[data-lang="ja"] .strap,
+:root[data-lang="ja"] em,
+:root[data-lang="ja"] .shot figcaption .foot{font-style:normal}
+:root[data-lang="ja"] em{font-weight:700}
+:root[data-lang="ja"] .shot figcaption .foot{font-family:inherit}
+:root[data-lang="ja"] .measure,
+:root[data-lang="ja"] .langnote{max-width:40em}
+:root[data-lang="ja"] .book .pitch,
+:root[data-lang="ja"] .caveat{max-width:36em}
+:root[data-lang="ja"] .hero-lede{line-height:1.7}
+:root[data-lang="ja"] .spec span,
+:root[data-lang="ja"] .lv,
+:root[data-lang="ja"] .label{letter-spacing:.06em}
+
+/* ---------- stroke-order page ---------- */
+.back{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none; padding:6px 0;
+}
+.back:hover{color:var(--ink)}
+.back span{font-size:15px; line-height:1}
+
+.figrow{margin:30px 0 0; border-top:1px solid var(--rule); padding-top:20px}
+.figrow img{display:block; width:100%; height:auto}
+.figrow figcaption{
+  font-family:"Zen Kaku Gothic New",sans-serif; font-size:12px; font-weight:500;
+  letter-spacing:.06em; color:var(--muted); margin-top:12px;
+}
+.figrow figure{margin:0}
+
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:26px}
+.pair img{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
+.pair figcaption{
+  font-family:"Zen Kaku Gothic New",sans-serif; font-size:12px; font-weight:500;
+  letter-spacing:.06em; color:var(--muted); margin-top:10px;
+}
+.pair figure{margin:0}
+
+/* the download list */
+.files{margin-top:26px; border-top:2px solid var(--ink)}
+.file{
+  display:grid; grid-template-columns:minmax(0,1.15fr) auto auto;
+  gap:18px 28px; align-items:center;
+  padding:20px 0; border-bottom:1px solid var(--rule);
+}
+.file .who{min-width:0}
+.file h3{font-size:20px; margin:6px 0 2px; letter-spacing:-.01em}
+.file .meta{
+  font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; color:var(--muted);
+  font-variant-numeric:tabular-nums; margin:0;
+}
+.file .note{font-size:14.5px; color:var(--ink-soft); margin:8px 0 0; max-width:46ch}
+.file .size{
+  font-family:"Zen Kaku Gothic New",sans-serif; font-size:12px; font-weight:500;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.file .btn{white-space:nowrap}
+.file.soon{opacity:1}
+.file.soon .who h3{color:var(--muted)}
+
+.licence{
+  margin-top:44px; padding-top:26px; border-top:2px solid var(--ink);
+  max-width:66ch; display:grid; gap:14px;
+}
+.licence p:not(.label){font-size:17px; line-height:1.6; color:var(--ink-soft); margin:0}
+.licence .small{font-size:14px; color:var(--muted)}
+
+@media (max-width:860px){
+  .pair{grid-template-columns:1fr}
+  .file{grid-template-columns:1fr; gap:14px}
+  .file .size{order:3}
+  .file .btn{order:2; justify-self:start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="topbar">
+      <div class="imprint"><span class="dot"></span> Mind Quests</div>
+      <nav class="langs" id="langs" aria-label="Language">
+  <a href="/strokes/" data-lang="en" hreflang="en" title="English">EN</a>
+  <a href="/de/strokes/" data-lang="de" hreflang="de" title="Deutsch">DE</a>
+  <a href="/es/strokes/" data-lang="es" hreflang="es" title="Español">ES</a>
+  <a href="/fr/strokes/" data-lang="fr" hreflang="fr" title="Français">FR</a>
+  <a href="/it/strokes/" data-lang="it" hreflang="it" title="Italiano" aria-current="page" aria-pressed="true">IT</a>
+  <a href="/ja/strokes/" data-lang="ja" hreflang="ja" title="日本語">日本語</a>
+</nav>
+    </div>
+    <div>
+      <a class="back" href="/it/"><span>&larr;</span> Kanjidoku</a>
+      <h1>Ordine dei tratti</h1>
+      <p class="strap">Ogni carattere del libro, abbastanza grande da leggerlo.</p>
+      <div class="ladder" aria-hidden="true">
+        <span style="background:var(--kana)"></span>
+        <span style="background:var(--n5)"></span>
+        <span style="background:var(--n4)"></span>
+        <span style="background:var(--n3)"></span>
+        <span style="background:var(--n2)"></span>
+        <span style="background:var(--n1)"></span>
+      </div>
+    </div>
+  </header>
+</div>
+<hr class="rule">
+
+<div class="wrap">
+  <section>
+    <p class="label">Perché esiste</p>
+    <h2 class="measure">Tolto dai libri, per essere abbastanza grande da servire.</h2>
+    <p class="measure" style="color:var(--ink-soft)">Prima erano le stesse pagine di esercizio a riportare l’ordine dei tratti: un modello grigio in un quadratino, con un numero all’inizio di ogni tratto. Sulla carta quei numeri erano alti circa un millimetro, grigio chiaro su crema, e nessuno li leggeva.</p>
+    <p class="measure" style="color:var(--ink-soft)">Ingrandirli dentro il libro non era comunque la soluzione, perché in un carattere denso i numeri si accalcano tra loro. Così l’ordine dei tratti è uscito del tutto dai libri e ha avuto un documento tutto suo. Le caselle di esercizio ora contengono un modello pulito da ricalcare. I numeri stanno qui, a 128 pt, dove si leggono tutti.</p>
+
+    <div class="figrow">
+      <figure>
+        <img src="/img/row-three.webp" width="1000" height="393" loading="lazy" decoding="async" alt="Tre voci del supplemento: 学, 人 e 大, disegnati in grande con ogni tratto numerato, e sotto il livello, il numero di tratti, le letture e il significato.">
+        <figcaption>Tre voci nelle proporzioni reali. Modello, forma stampata, livello, numero di tratti, letture con romaji, significato.</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+<hr class="rule">
+
+<div class="wrap">
+  <section>
+    <p class="label">Che cosa contiene</p>
+    <h2 class="measure">Un’opera di consultazione, non un quaderno di esercizi.</h2>
+    <p class="measure" style="color:var(--ink-soft)">Non ci sono caselle da ricalcare. I libri le hanno già, e ripeterle qui raddoppierebbe le pagine per niente. Quello che si aggiunge è ogni carattere del volume, disegnato una volta, in grande, con l’ordine in cui si traccia, così puoi cercare tutto quello che hai incontrato.</p>
+    <p class="measure" style="color:var(--ink-soft)">Lo aprono tre pagine: come leggere i diagrammi e le due regole che valgono per la maggior parte dei caratteri; poi 言, costruito un tratto alla volta; e infine quello che nessuno dice abbastanza presto ai principianti: la forma stampata e quella scritta non sono proprio uguali. A cambiare è la forma di un tratto, mai l’ordine, quindi i numeri valgono in entrambi i casi.</p>
+    <p class="measure" style="color:var(--ink-soft)">Poi vengono i caratteri, nove per pagina, prima il livello più facile e, all’interno di un livello, in base a quante volte compaiono in quel libro.</p>
+
+    <div class="pair">
+      <figure>
+        <img src="/img/strokes-worked.webp" width="760" height="984" loading="lazy" decoding="async" alt="La pagina di esempio: 言 costruito un tratto alla volta in sette riquadri, poi le forme stampata e scritta a confronto.">
+        <figcaption>Pagina tre: un carattere, sette tratti</figcaption>
+      </figure>
+      <figure>
+        <img src="/img/strokes-page.webp" width="760" height="984" loading="lazy" decoding="async" alt="Una pagina del supplemento: nove caratteri su tre colonne, disegnati in grande con i tratti numerati.">
+        <figcaption>Una pagina interna: nove caratteri, tre colonne</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+<hr class="rule">
+
+<div class="wrap">
+  <section>
+    <p class="label">Scarica</p>
+    <h2 class="measure">Uno per volume. Gratis.</h2>
+    <p class="measure" style="color:var(--ink-soft)">8,5 × 11 pollici, lo stesso formato dei libri, con margini adatti a qualsiasi stampante di casa. Scegli il volume su cui stai lavorando.</p>
+
+    <p class="langnote">I documenti sono in inglese: spiegazioni e significati sono scritti in inglese.</p>
+    <div class="files" id="files">
+  <div class="file">
+    <div class="who">
+      <span class="lv"><i style="background:var(--n5)"></i> Volume Uno · JLPT N5 e N4</span>
+      <h3>246 caratteri</h3>
+      <p class="meta">32 pagine · 8,5 × 11 pollici</p>
+      <p class="note">I caratteri seguono lo stesso ordine degli esercizi di scrittura in fondo al libro, così puoi tenere i due uno accanto all’altro.</p>
+    </div>
+    <div class="size">0,6 MB</div>
+    <a class="btn" href="/strokes/kanjidoku-vol1-N5.N4-strokes.pdf" data-file="kanjidoku-vol1-N5.N4-strokes.pdf">Scarica il PDF</a>
+  </div>
+  <div class="file">
+    <div class="who">
+      <span class="lv"><i style="background:var(--n3)"></i> Volume Due · JLPT N3</span>
+      <h3>497 caratteri</h3>
+      <p class="meta">60 pagine · 8,5 × 11 pollici</p>
+      <p class="note">Tutti i caratteri del libro, compresi quelli più facili ripresi dal Volume Uno, che la sezione di esercizio non ripassa.</p>
+    </div>
+    <div class="size">1,1 MB</div>
+    <a class="btn" href="/strokes/kanjidoku-vol2-N3-strokes.pdf" data-file="kanjidoku-vol2-N3-strokes.pdf">Scarica il PDF</a>
+  </div>
+  <div class="file">
+    <div class="who">
+      <span class="lv"><i style="background:var(--n2)"></i> Volume Tre · JLPT N2</span>
+      <h3>562 caratteri</h3>
+      <p class="meta">67 pagine · 8,5 × 11 pollici</p>
+      <p class="note">Tutti i caratteri del libro, compresi quelli dei livelli precedenti presi in prestito quando un tema li richiedeva.</p>
+    </div>
+    <div class="size">1,2 MB</div>
+    <a class="btn" href="/strokes/kanjidoku-vol3-N2-strokes.pdf" data-file="kanjidoku-vol3-N2-strokes.pdf">Scarica il PDF</a>
+  </div>
+  <div class="file">
+    <div class="who">
+      <span class="lv"><i style="background:var(--n1)"></i> Volume Quattro · JLPT N1</span>
+      <h3>705 caratteri</h3>
+      <p class="meta">83 pagine · 8,5 × 11 pollici</p>
+      <p class="note">Il Volume Quattro non ha pagine di esercizio di scrittura: le ha usate per dieci schemi in più. I suoi ordini dei tratti stanno qui, ed è il volume per cui contano di più.</p>
+    </div>
+    <div class="size">1,5 MB</div>
+    <a class="btn" href="/strokes/kanjidoku-vol4-N1-strokes.pdf" data-file="kanjidoku-vol4-N1-strokes.pdf">Scarica il PDF</a>
+  </div>
+  <div class="file">
+    <div class="who">
+      <span class="lv"><i style="background:var(--kana)"></i> Kanadoku · Hiragana e katakana</span>
+      <h3>92 caratteri</h3>
+      <p class="meta">16 pagine · 8,5 × 11 pollici</p>
+      <p class="note">Tutti i kana dei due sillabari, con i segni che cambiano un suono e la barra di allungamento. Le pagine di esercizio di Kanadoku hanno rinunciato ai modelli numerati, perché a 40 pt nessuno riusciva a leggere i numeri.</p>
+    </div>
+    <div class="size">0,6 MB</div>
+    <a class="btn" href="/strokes/kanadoku-strokes-v2.pdf" data-file="kanadoku-strokes-v2.pdf">Scarica il PDF</a>
+  </div>
+  <div class="file">
+    <div class="who">
+      <span class="lv"><i style="background:linear-gradient(180deg, var(--kana) 0 16.7%, var(--n5) 0 33.3%, var(--n4) 0 50%, var(--n3) 0 66.7%, var(--n2) 0 83.3%, var(--n1) 0)"></i> Kanjidoku 2026 · L’anno in kanji</span>
+      <h3>346 caratteri</h3>
+      <p class="meta">43 pagine · 8,5 × 11 pollici</p>
+      <p class="note">Tutti i caratteri del libro annuale, di ogni livello, nello stesso ordine dei suoi esercizi di scrittura. I nove che non compaiono in nessuna lista del JLPT portano la dicitura «Beyond JLPT».</p>
+    </div>
+    <div class="size">0,8 MB</div>
+    <a class="btn" href="/strokes/kanjidoku-2026-strokes.pdf" data-file="kanjidoku-2026-strokes.pdf">Scarica il PDF</a>
+  </div>
+</div>
+
+    <div class="licence">
+      <p class="label" style="margin:0">Come usarli</p>
+      <p><strong>Si possono stampare e condividere liberamente, interi e senza modifiche, anche dagli insegnanti con la classe.</strong> Non si possono vendere. Se possono essere utili a qualcuno, passali.</p>
+      <p class="small">I modelli usano il font KanjiStrokeOrders, con licenza BSD-3. Il numero di tratti viene da KANJIDIC.</p>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <div>
+      <div class="mark">Mind Quests</div>
+      <p style="margin:8px 0 0">Libri di enigmi che ti lasciano qualcosa.</p>
+    </div>
+    <p style="margin:0">Kanjidoku © 2026 Mind Quests</p>
+  </footer>
+</div>
+<script>
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  ["pointerdown", "click"].forEach(function (type) {
+    a.addEventListener(type, function () {
+      try { localStorage.setItem("kanjidoku.choice", a.dataset.lang); } catch (e) {}
+    });
+  });
+});
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  const plain = a.getAttribute("href");
+  a.addEventListener("click", function () { a.href = plain + location.hash; });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packs de grilles — Kanjidoku</title>
+<meta name="description" content="Des sudokus en kanji par thème, en packs PDF à imprimer chez vous ou à résoudre sur tablette. Cuisine, voyage, saisons et manga, de débutant à intermédiaire, avec l’ordre des traits de tous les kanji.">
+<link rel="canonical" href="https://kanjidoku.net/fr/packs/">
+<link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/">
+<link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/">
+<link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/">
+<link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/">
+<link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/">
+<link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/">
+<link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kanjidoku">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Packs de grilles — Kanjidoku">
+<meta property="og:description" content="Des sudokus en kanji par thème, en packs PDF à imprimer chez vous ou à résoudre sur tablette. Cuisine, voyage, saisons et manga, de débutant à intermédiaire, avec l’ordre des traits de tous les kanji.">
+<meta property="og:url" content="https://kanjidoku.net/fr/packs/">
+<meta property="og:image" content="https://kanjidoku.net/og/card-packs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La couverture de The Menu, un pack de 30 sudokus en kanji sur la cuisine japonaise.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141519" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --paper:#fcfbf8;
+  --raise:#ffffff;
+  --ink:#111111;
+  --ink-soft:#4a4842;
+  --muted:#77746b;
+  --rule:#dedbd3;
+  --rule-soft:#eceae4;
+  --shade:#f1efe9;
+  --n5:#3573bc; --n4:#45a099; --n3:#88c029; --n2:#fa9716; --n1:#eb2b92; --kana:#9d4bd7;
+  --n5-ink:#2a5b94; --n4-ink:#367c77; --n3-ink:#5c8320; --n2-ink:#b26708; --n1-ink:#cf1478;
+  --focus:#3573bc;
+  --shadow:0 1px 2px rgba(17,17,17,.05), 0 8px 24px -14px rgba(17,17,17,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141519; --raise:#1b1d22; --ink:#eeece6; --ink-soft:#bcb9b1; --muted:#8d8a82;
+    --rule:#33353c; --rule-soft:#25272d; --shade:#22242a;
+    --n5:#558dcf; --n4:#5ebab3; --n3:#a1d745; --n2:#fbad48; --n1:#ef5aaa; --kana:#aa5ce8;
+    --n5-ink:#8fb6e2; --n4-ink:#8ad1cb; --n3-ink:#b9e274; --n2-ink:#fcc47a; --n1-ink:#f487c1;
+    --focus:#8fb6e2;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141519; --raise:#1b1d22; --ink:#eeece6; --ink-soft:#bcb9b1; --muted:#8d8a82;
+  --rule:#33353c; --rule-soft:#25272d; --shade:#22242a;
+  --n5:#558dcf; --n4:#5ebab3; --n3:#a1d745; --n2:#fbad48; --n1:#ef5aaa; --kana:#aa5ce8;
+  --n5-ink:#8fb6e2; --n4-ink:#8ad1cb; --n3-ink:#b9e274; --n2-ink:#fcc47a; --n1-ink:#f487c1;
+  --focus:#8fb6e2;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -16px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  font-size:17px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.jp,.disp,h1,h2,h3,.label,.btn,.spec{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+
+.wrap{max-width:1000px; margin:0 auto; padding:0 28px}
+.measure{max-width:63ch}
+hr.rule{border:0; border-top:1px solid var(--rule); margin:0}
+section{padding:56px 0}
+
+.label{
+  font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 18px;
+}
+h1{font-size:clamp(40px,7.5vw,68px); font-weight:900; letter-spacing:-.02em; line-height:1.02; margin:0; text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px); font-weight:700; letter-spacing:-.015em; line-height:1.15; margin:0 0 14px; text-wrap:balance}
+h3{font-size:19px; font-weight:700; letter-spacing:-.01em; margin:0 0 6px}
+p{margin:0 0 16px}
+p:last-child{margin-bottom:0}
+strong{font-weight:600}
+a{color:inherit}
+a.inline{
+  color:inherit; text-decoration:underline; text-underline-offset:2px;
+  text-decoration-thickness:1px; text-decoration-color:var(--rule);
+}
+a.inline:hover{text-decoration-color:var(--ink)}
+
+/* ---------- masthead ---------- */
+.masthead{padding:34px 0 30px; display:flex; flex-direction:column; gap:22px}
+.imprint{display:flex; align-items:baseline; gap:10px; font-family:"Zen Kaku Gothic New",sans-serif;
+  font-size:11.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+.imprint .dot{width:5px;height:5px;border-radius:50%;background:var(--n2);display:inline-block;transform:translateY(-2px)}
+.title-row{display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap}
+.strap{font-size:19px; font-style:italic; color:var(--ink-soft); margin:0}
+.ladder{display:flex; gap:4px; margin-top:4px}
+.ladder span{height:5px; width:44px; border-radius:2px}
+
+/* ---------- books ---------- */
+.book{
+  display:grid; grid-template-columns:210px minmax(0,1fr); gap:34px;
+  padding:38px 0; border-top:1px solid var(--rule);
+}
+.book:first-of-type{border-top:2px solid var(--ink)}
+.book .art{position:relative}
+.book .art img{display:block; width:100%; height:auto; border:1px solid var(--rule)}
+.book .spineband{height:6px; width:100%; margin-bottom:12px; border-radius:2px}
+.book .art img.cover{box-shadow:var(--shadow); background:#fff}
+.lv{display:inline-flex; align-items:center; gap:7px; font-family:"Zen Kaku Gothic New",sans-serif;
+  font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.lv i{width:9px;height:9px;border-radius:2px;display:inline-block;font-style:normal}
+.book h3{font-size:26px; letter-spacing:-.015em; margin:8px 0 2px}
+.book .sub{font-size:15px; color:var(--muted); margin:0 0 14px}
+.book .pitch{font-size:16.5px; color:var(--ink-soft); max-width:56ch}
+.caveat{
+  font-size:14.5px; line-height:1.5; color:var(--muted); max-width:56ch;
+  border-left:2px solid var(--rule); padding-left:14px; margin:0 0 20px;
+}
+.spec{
+  display:flex; flex-wrap:wrap; gap:0; margin:18px 0 20px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft);
+}
+.spec div{padding:11px 22px 11px 0; margin-right:22px; border-right:1px solid var(--rule-soft)}
+.spec div:last-child{border-right:0; margin-right:0; padding-right:0}
+.spec b{display:block; font-size:19px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.spec span{font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+/* the yearly book spans every level, so its swatch carries all six colours */
+.lv i.all, .top .lv i.all{background:linear-gradient(180deg, var(--kana) 0 16.7%, var(--n5) 0 33.3%, var(--n4) 0 50%, var(--n3) 0 66.7%, var(--n2) 0 83.3%, var(--n1) 0)}
+.newline{display:inline-flex; align-items:center; gap:10px; margin-top:16px; text-decoration:none;
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif; font-size:13.5px; font-weight:500; color:var(--ink-soft)}
+.newline .tag{font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--paper); background:var(--ink); padding:3px 7px; border-radius:2px; flex:0 0 auto}
+.newline .txt{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--rule)}
+.newline:hover .txt{text-decoration-color:var(--ink); color:var(--ink)}
+.actions .reviews{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500;
+  color:var(--muted); text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:var(--rule); padding:6px 2px}
+.actions .reviews:hover{color:var(--ink); text-decoration-color:var(--ink)}
+/* the reviews live on amazon.com, so the link only matters where Buy goes elsewhere */
+:root:not([data-lang="it"]):not([data-lang="de"]):not([data-lang="fr"]):not([data-lang="ja"]) .actions .reviews{display:none}
+
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:14px; font-weight:700; letter-spacing:.01em;
+  padding:11px 18px; border-radius:3px; border:1.5px solid var(--ink);
+  background:var(--ink); color:var(--paper); cursor:pointer; text-decoration:none;
+  transition:transform .12s ease, background .12s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:var(--shade)}
+.btn:focus-visible, a:focus-visible{outline:2px solid var(--focus); outline-offset:3px}
+.btn[disabled]{opacity:1; cursor:default; border-color:var(--rule); background:transparent; color:var(--muted); font-weight:500}
+.btn[disabled]:hover{transform:none}
+.pending{
+  display:inline-flex; align-items:center; gap:8px; font-family:"Zen Kaku Gothic New",sans-serif;
+  font-size:13px; font-weight:500; color:var(--muted); padding:11px 0;
+}
+.pending i{width:7px;height:7px;border-radius:50%;background:var(--rule);display:inline-block;font-style:normal}
+
+.book.pending-book{grid-template-columns:210px minmax(0,1fr)}
+.book.pending-book .art{display:grid; place-items:center; border:1px dashed var(--rule); background:var(--shade); aspect-ratio:1; border-radius:2px}
+.book.pending-book .art .kana{font-family:"Zen Kaku Gothic New",sans-serif; font-size:56px; font-weight:500; color:var(--muted); letter-spacing:.08em}
+
+.slim{display:flex; align-items:center; gap:16px; padding:26px 0; border-top:1px solid var(--rule); border-bottom:2px solid var(--ink); flex-wrap:wrap}
+.slim .lv{margin-right:auto}
+
+/* the puzzle packs get one line and one sample cover, so it never grows */
+.packline{display:flex; align-items:center; justify-content:space-between; gap:20px 40px; flex-wrap:wrap}
+.packline .peek{flex:0 0 132px}
+.packline .peek img{display:block; width:100%; height:auto}
+.packline .say{flex:1 1 300px; max-width:520px; margin-right:auto}
+@media (max-width:480px){.packline .peek{flex-basis:96px} .packline .say{flex-basis:170px}}
+.packline h3{margin:0 0 6px}
+.packline p:last-child{margin:0}
+.packline .actions{margin:0}
+
+/* ---------- proof ---------- */
+.proof{background:var(--shade); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.proof ul{list-style:none; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:0 40px}
+.proof li{padding:14px 0; border-top:1px solid var(--rule); font-size:16px; color:var(--ink-soft)}
+.proof li b{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; color:var(--ink); font-size:15px; display:block; margin-bottom:2px}
+.human{
+  margin-top:44px; padding:26px 0 0; border-top:2px solid var(--ink);
+  max-width:70ch; display:grid; gap:14px;
+}
+.human p:not(.label){font-size:18px; line-height:1.58; color:var(--ink-soft); margin:0}
+.human strong{color:var(--ink); font-weight:600}
+
+footer{padding:44px 0 60px; color:var(--muted); font-size:14px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-end}
+footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; letter-spacing:.2em; text-transform:uppercase; font-size:11.5px; color:var(--ink)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr; gap:34px; padding:34px 0 44px}
+  .steps{grid-template-columns:1fr; gap:24px}
+  .book,.book.pending-book{grid-template-columns:1fr; gap:22px}
+  .book .art{max-width:230px}
+  .samples{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sample.wide{flex-direction:column; align-items:flex-start; gap:14px}
+  .inside{grid-template-columns:1fr 1fr}
+  .proof ul{grid-template-columns:1fr}
+  section{padding:44px 0}
+}
+/* ---------- language ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+.langs{display:flex; gap:3px; align-items:center}
+.langs a,
+.langs button{
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  font-size:12px; font-weight:700; letter-spacing:.08em;
+  padding:6px 10px; border:1px solid transparent; border-radius:3px;
+  background:transparent; color:var(--muted); cursor:pointer;
+  transition:color .12s ease, background .12s ease;
+}
+.langs a{text-decoration:none}
+.langs a:hover,
+.langs button:hover{color:var(--ink)}
+.langs a[aria-pressed="true"],
+.langs button[aria-pressed="true"]{color:var(--ink); background:var(--shade); border-color:var(--rule)}
+.langs a:focus-visible,
+.langs button:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+
+.langnote{
+  max-width:63ch; margin:18px 0 0; font-size:14.5px; line-height:1.5; color:var(--muted);
+  border-left:2px solid var(--rule); padding-left:14px;
+}
+.langnote:empty{display:none}
+
+/* Japanese: a gothic body face, looser leading, no italics, a narrower measure */
+:root[data-lang="ja"] body{
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  line-height:1.85;
+}
+:root[data-lang="ja"] h1,
+:root[data-lang="ja"] h2,
+:root[data-lang="ja"] h3{letter-spacing:.005em; line-height:1.3}
+:root[data-lang="ja"] h1{line-height:1.02}
+:root[data-lang="ja"] .strap,
+:root[data-lang="ja"] em,
+:root[data-lang="ja"] .shot figcaption .foot{font-style:normal}
+:root[data-lang="ja"] em{font-weight:700}
+:root[data-lang="ja"] .shot figcaption .foot{font-family:inherit}
+:root[data-lang="ja"] .measure,
+:root[data-lang="ja"] .langnote{max-width:40em}
+:root[data-lang="ja"] .book .pitch,
+:root[data-lang="ja"] .caveat{max-width:36em}
+:root[data-lang="ja"] .hero-lede{line-height:1.7}
+:root[data-lang="ja"] .spec span,
+:root[data-lang="ja"] .lv,
+:root[data-lang="ja"] .label{letter-spacing:.06em}
+
+/* ---------- puzzle packs ---------- */
+.back{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none; padding:6px 0;
+}
+.back:hover{color:var(--ink)}
+.back span{font-size:15px; line-height:1}
+.masthead .strap{margin-top:8px}
+.masthead .ladder{margin-top:12px}
+.lede{color:var(--ink-soft)}
+.price{font-family:"Zen Kaku Gothic New",sans-serif; font-size:19px; font-weight:700; margin-right:6px}
+
+/* one theme: its two covers, then its two levels */
+.theme{display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:40px; align-items:center;
+  margin-top:30px; padding-top:34px; border-top:2px solid var(--ink)}
+.theme h3{font-size:30px; margin:8px 0 10px}
+.duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
+
+.theme+.theme{margin-top:44px}
+
+/* two levels, side by side */
+.levels{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px; margin-top:30px}
+.pack{border-top:2px solid var(--ink); padding-top:22px; display:flex; flex-direction:column}
+.pack h3{font-size:26px; margin:20px 0 8px}
+.pack .cover{max-width:300px}
+.pack .spec{margin-top:auto}
+.pack .spec div{padding-right:16px; margin-right:16px}
+/* a theme with a single pack: picture on the left, words on the right */
+.levels.solo{grid-template-columns:minmax(0,1fr)}
+.solo .pack{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto auto 1fr}
+.solo .pack .cover{grid-row:1/-1}
+.solo .pack>:not(.cover){grid-column:2}
+.solo .pack .spec{margin-top:18px}
+.solo .try{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto 1fr}
+.solo .try .sheet{grid-column:1; grid-row:1/-1}
+.solo .try>:not(.sheet){grid-column:2}
+.pair{display:flex; justify-content:space-between; align-items:center; gap:14px 28px; flex-wrap:wrap;
+  margin-top:40px; padding:22px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.pair h3{margin:0 0 2px}
+.pair p{color:var(--ink-soft); margin:0}
+
+/* the free puzzles */
+.try h3{font-size:20px; margin:0 0 14px}
+.try img.sheet{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
+.try .actions{margin:18px 0 0}
+details{margin-top:16px; border-top:1px solid var(--rule); padding-top:4px}
+summary{cursor:pointer; font-family:"Zen Kaku Gothic New",sans-serif; font-size:14px; font-weight:700; padding:12px 0}
+summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.answer{display:grid; grid-template-columns:minmax(0,200px) minmax(0,1fr); gap:22px; padding:8px 0 4px}
+.answer img{display:block; width:100%; height:auto; background:#fff}
+.answer .word{font-family:"Zen Kaku Gothic New",sans-serif; font-size:32px; font-weight:700; line-height:1.2; margin:0}
+.answer p{font-size:15px; line-height:1.5; margin:0 0 8px; color:var(--ink-soft)}
+
+/* the five courses */
+.courses{list-style:none; margin:26px 0 0; padding:0; border-top:2px solid var(--ink)}
+.courses li{display:grid; grid-template-columns:14px minmax(0,220px) minmax(0,1fr); gap:6px 18px; align-items:baseline;
+  padding:15px 0; border-bottom:1px solid var(--rule)}
+.courses i{width:12px; height:12px; border-radius:2px}
+.courses b{font-family:"Zen Kaku Gothic New",sans-serif; font-size:18px}
+.courses span{color:var(--ink-soft)}
+.pages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:34px}
+.pages figure{margin:0}
+.pages img{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
+.pages figcaption{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500; color:var(--muted); margin-top:10px}
+
+@media (max-width:860px){
+  .theme{grid-template-columns:minmax(0,1fr); gap:26px}
+  .theme .duo{max-width:420px}
+  .levels{grid-template-columns:minmax(0,1fr)}
+  .pack .cover{max-width:230px}
+  .solo .pack,.solo .try{display:block}
+}
+@media (max-width:520px){
+  .answer{grid-template-columns:minmax(0,1fr)}
+  .answer img{max-width:220px}
+  .courses li{grid-template-columns:14px minmax(0,1fr)}
+  .courses span{grid-column:2}
+  .pages{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="topbar">
+      <div class="imprint"><span class="dot"></span> Mind Quests</div>
+      <nav class="langs" id="langs" aria-label="Language">
+  <a href="/packs/" data-lang="en" hreflang="en" title="English">EN</a>
+  <a href="/de/packs/" data-lang="de" hreflang="de" title="Deutsch">DE</a>
+  <a href="/es/packs/" data-lang="es" hreflang="es" title="Español">ES</a>
+  <a href="/fr/packs/" data-lang="fr" hreflang="fr" title="Français" aria-current="page" aria-pressed="true">FR</a>
+  <a href="/it/packs/" data-lang="it" hreflang="it" title="Italiano">IT</a>
+  <a href="/ja/packs/" data-lang="ja" hreflang="ja" title="日本語">日本語</a>
+</nav>
+    </div>
+    <div>
+      <a class="back" href="/fr/"><span>&larr;</span> Kanjidoku</a>
+      <h1>Packs de grilles</h1>
+      <p class="strap">Un thème à la fois, prêt à imprimer.</p>
+      <div class="ladder" aria-hidden="true">
+        <span style="background:var(--n5)"></span>
+        <span style="background:var(--n2)"></span>
+        <span style="background:var(--n1)"></span>
+        <span style="background:var(--n4)"></span>
+        <span style="background:var(--kana)"></span>
+      </div>
+    </div>
+  </header>
+</div>
+<hr class="rule">
+
+<div class="wrap">
+  <section>
+    <p class="label">Thèmes</p>
+    <h2 class="measure">Choisissez un thème, puis votre niveau.</h2>
+    <p class="measure lede">Un pack est un petit livre PDF de sudokus en kanji. Vous le téléchargez, puis vous l’imprimez chez vous ou vous le résolvez sur tablette. Les règles sont celles des livres imprimés : remplissez la grille, lisez les cases colorées dans l’ordre, et vous obtenez un vrai mot japonais.</p>
+    <p class="langnote">Les packs eux-mêmes sont en anglais : les titres, les sens et les notes y sont donnés en anglais.</p>
+
+    <div class="theme" id="food">
+      <a class="duo" href="/fr/packs/food/" aria-label="The Menu, les packs sur la cuisine">
+        <img src="/img/menu-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Menu, Débutant : 30 sudokus en kanji sur la cuisine et les boissons du Japon.">
+        <img src="/img/menu-cover-intermediate.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Menu, Intermédiaire : 30 sudokus en kanji sur la cuisine et les boissons du Japon.">
+      </a>
+      <div>
+        <span class="lv"><i style="background:var(--n2)"></i> Cuisine et boissons</span>
+        <h3>The Menu</h3>
+        <p class="lede">Cinq services, de la recherche d’une table au dessert. Chaque pack contient 30 grilles et l’ordre des traits de tous ses kanji, et les deux packs n’ont aucun mot caché en commun.</p>
+        <div class="actions">
+          <a class="btn" href="/fr/packs/food/#beginner">Débutant</a>
+          <a class="btn" href="/fr/packs/food/#intermediate">Intermédiaire</a>
+          <span class="pending"><i></i> Bientôt</span>
+        </div>
+        <p style="margin-top:16px"><a class="inline" href="/fr/packs/food/#try">Essayer gratuitement une grille de chaque</a></p>
+      </div>
+    </div>
+    <div class="theme" id="travel">
+      <a class="duo" href="/fr/packs/travel/" aria-label="The Trip, les packs sur le voyage">
+        <img src="/img/trip-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Trip, Débutant : 30 sudokus en kanji sur le voyage au Japon.">
+        <img src="/img/trip-cover-intermediate.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Trip, Intermédiaire : 30 sudokus en kanji sur le voyage au Japon.">
+      </a>
+      <div>
+        <span class="lv"><i style="background:var(--n5)"></i> Voyage</span>
+        <h3>The Trip</h3>
+        <p class="lede">Cinq étapes, de la valise au dernier beau panorama. Les mots sont ceux des panneaux : gares, rues, auberges et sites à visiter. Les deux packs n’ont aucun mot caché en commun.</p>
+        <div class="actions">
+          <a class="btn" href="/fr/packs/travel/#beginner">Débutant</a>
+          <a class="btn" href="/fr/packs/travel/#intermediate">Intermédiaire</a>
+          <span class="pending"><i></i> Bientôt</span>
+        </div>
+        <p style="margin-top:16px"><a class="inline" href="/fr/packs/travel/#try">Essayer gratuitement une grille de chaque</a></p>
+      </div>
+    </div>
+    <div class="theme" id="seasons">
+      <a class="duo" href="/fr/packs/seasons/" aria-label="The Seasons, les packs sur les saisons">
+        <img src="/img/seasons-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Seasons, Débutant : 30 sudokus en kanji sur l’année japonaise et ses fêtes.">
+        <img src="/img/seasons-cover-intermediate.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Seasons, Intermédiaire : 30 sudokus en kanji sur l’année japonaise et ses fêtes.">
+      </a>
+      <div>
+        <span class="lv"><i style="background:var(--n4)"></i> Saisons et fêtes</span>
+        <h3>The Seasons</h3>
+        <p class="lede">Les quatre saisons et une nuit de fête, du premier vent de printemps à la première visite au sanctuaire de l’année. Les deux packs n’ont aucun mot caché en commun.</p>
+        <div class="actions">
+          <a class="btn" href="/fr/packs/seasons/#beginner">Débutant</a>
+          <a class="btn" href="/fr/packs/seasons/#intermediate">Intermédiaire</a>
+          <span class="pending"><i></i> Bientôt</span>
+        </div>
+        <p style="margin-top:16px"><a class="inline" href="/fr/packs/seasons/#try">Essayer gratuitement une grille de chaque</a></p>
+      </div>
+    </div>
+    <div class="theme" id="manga">
+      <a class="duo" href="/fr/packs/manga/" aria-label="The Manga">
+        <img src="/img/manga-cover.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Manga : 30 sudokus en kanji avec des mots que vous croiserez dans les mangas.">
+        <img src="/img/manga-puzzle.webp" width="900" height="1165" loading="lazy" decoding="async" alt="Une page de jeu de The Manga.">
+      </a>
+      <div>
+        <span class="lv"><i style="background:var(--n1)"></i> Manga</span>
+        <h3>The Manga</h3>
+        <p class="lede">Cinq genres : combat, romance, école, fantasy, et mystère et horreur. C’est un seul pack de 30 grilles à partir du N3, avec l’ordre des traits de tous ses kanji.</p>
+        <div class="actions">
+          <a class="btn" href="/fr/packs/manga/">Voir le pack</a>
+          <span class="pending"><i></i> Bientôt</span>
+        </div>
+        <p style="margin-top:16px"><a class="inline" href="/fr/packs/manga/#try">Essayer une grille gratuite</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="proof">
+  <div class="wrap">
+    <p class="label">Packs et livres</p>
+    <h2 class="measure">Ce qui distingue un pack d’un tome.</h2>
+    <ul>
+      <li><b>Un thème, pas une liste par niveau</b>Les quatre tomes gravissent le JLPT marche après marche. Un pack reste sur un seul sujet et rassemble les mots qui s’y rapportent.</li>
+      <li><b>Rien que des grilles inédites</b>Toutes les grilles sont nouvelles, et aucun des mots cachés n’est aussi caché dans les tomes 1 à 4 ni dans Kanjidoku 2026. Aucun mot ne se répète d’un pack à l’autre non plus.</li>
+      <li><b>À réimprimer à volonté</b>C’est un fichier : vous pouvez imprimer une page deux fois, ou seulement les pages que vous voulez.</li>
+    </ul>
+    <p style="margin-top:30px">Vous cherchez un livre imprimé ? <a class="inline" href="/fr/">Voir toute la série</a>.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <div>
+      <div class="mark">Mind Quests</div>
+      <p style="margin:8px 0 0">Des livres de jeux qui vous laissent quelque chose.</p>
+    </div>
+    <p style="margin:0">Kanjidoku © 2026 Mind Quests</p>
+  </footer>
+</div>
+<script>
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  ["pointerdown", "click"].forEach(function (type) {
+    a.addEventListener(type, function () {
+      try { localStorage.setItem("kanjidoku.choice", a.dataset.lang); } catch (e) {}
+    });
+  });
+});
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  const plain = a.getAttribute("href");
+  a.addEventListener("click", function () { a.href = plain + location.hash; });
+});
+</script>
+</body>
+</html>

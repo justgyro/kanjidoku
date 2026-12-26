@@ -30,6 +30,7 @@ import shutil
 from PIL import Image
 
 from i18n_extract import extract
+from translate import Translator
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "docs")
@@ -103,9 +104,10 @@ STROKES_META = {
     "og_alt": "Three characters drawn large with every stroke numbered.",
 }
 
-# The puzzle-pack pages are English only, like /strokes. Shop links and prices
-# live in packs.json, so opening a pack for sale is one edit and a rebuild. The
-# themes themselves, words and all, are in packs-themes.json.
+# Shop links and prices live in packs.json, so opening a pack for sale is one
+# edit and a rebuild. The themes themselves, words and all, are in
+# packs-themes.json. Like the stroke page, these are written in English here
+# and translated by translate.py from src/i18n/.
 PACKS_META = {
     "title": "Puzzle packs — Kanjidoku",
     "desc": "Themed kanji sudoku as PDF packs, to print at home or solve on "
@@ -255,7 +257,7 @@ def buttons(body, script):
     soon = "" if packs_on_sale() else (
         ' <span class="pending" data-i18n="btn.coming"><i></i> Coming soon</span>')
     body = once(body, '<div class="actions" data-packs></div>',
-                '<div class="actions"><a class="btn" href="/packs/" data-i18n="packs.btn">'
+                '<div class="actions"><a class="btn" href="/packs/" data-page="packs/" data-i18n="packs.btn">'
                 "See the puzzle packs</a>%s</div>" % soon, "packs actions")
 
     # the sampler cards lower down: a button that JS upgraded becomes a link
@@ -274,7 +276,8 @@ def buttons(body, script):
     return body
 
 
-def head(lang, title, desc, url, og_image, og_alt, alternates=True):
+def head(lang, title, desc, url, og_image, og_alt, rel=""):
+    """`rel` is the page's path below its language; None means it has no siblings."""
     ln = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -282,11 +285,13 @@ def head(lang, title, desc, url, og_image, og_alt, alternates=True):
         '<meta name="description" content="%s">' % desc,
         '<link rel="canonical" href="%s">' % url,
     ]
-    if alternates:
+    if rel is not None:
         for code in LANGS:
             ln.append('<link rel="alternate" hreflang="%s" href="%s%s">'
-                      % (code, ORIGIN, PATH[code]))
-        ln.append('<link rel="alternate" hreflang="x-default" href="%s/">' % ORIGIN)
+                      % (code, ORIGIN, PATH[code] + rel))
+        ln.append('<link rel="alternate" hreflang="x-default" href="%s/%s">' % (ORIGIN, rel))
+        if lang == "en":
+            ln.append(remembered(rel))
     ln += [
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Kanjidoku">',
@@ -313,6 +318,95 @@ def head(lang, title, desc, url, og_image, og_alt, alternates=True):
     return "\n".join(ln)
 
 
+CHOICE = "kanjidoku.choice"
+
+
+def remembered(rel):
+    """On the English pages only: send a reader who picked another language to it.
+
+    Links between pages already carry the language, so this is for arriving
+    from outside, by a pin or the address printed in a book. It acts only on
+    a language picked in the switcher, never on a guess, and runs in the head
+    so the English page does not flash first.
+    """
+    return ('<script>try{var c=localStorage.getItem("%s"),p=%s[c];'
+            'if(p)location.replace(p+"%s"+location.search+location.hash)}catch(e){}</script>'
+            % (CHOICE, json.dumps({k: v for k, v in PATH.items() if k != "en"},
+                                  separators=(",", ":")), rel))
+
+
+# pointerdown as well as click, so opening a language in a new tab counts too
+REMEMBER_JS = """document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  ["pointerdown", "click"].forEach(function (type) {
+    a.addEventListener(type, function () {
+      try { localStorage.setItem("%s", a.dataset.lang); } catch (e) {}
+    });
+  });
+});""" % CHOICE
+
+# the switcher keeps the reader's place on the smaller pages, which reload
+SUBPAGE_JS = REMEMBER_JS + """
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  const plain = a.getAttribute("href");
+  a.addEventListener("click", function () { a.href = plain + location.hash; });
+});"""
+
+
+def switcher(lang, rel=""):
+    """The language links, each to the same page in that language."""
+    nav = ['<nav class="langs" id="langs" aria-label="Language">']
+    for code in LANGS:
+        nav.append('  <a href="%s" data-lang="%s" hreflang="%s" title="%s"%s>%s</a>'
+                   % (PATH[code] + rel, code, code, NAME[code],
+                      ' aria-current="page" aria-pressed="true"' if code == lang else "",
+                      LABEL[code]))
+    nav.append("</nav>")
+    return "\n".join(nav)
+
+
+def switcher_css(css):
+    """The template styles buttons; the built pages use links."""
+    css = once(css, ".langs button{", ".langs a,\n.langs button{", "switcher css")
+    css = once(css, ".langs button:hover{color:var(--ink)}",
+               ".langs a{text-decoration:none}\n.langs a:hover,\n.langs button:hover{color:var(--ink)}",
+               "switcher hover")
+    css = once(css, '.langs button[aria-pressed="true"]',
+               '.langs a[aria-pressed="true"],\n.langs button[aria-pressed="true"]',
+               "switcher pressed")
+    return once(css, ".langs button:focus-visible{",
+                ".langs a:focus-visible,\n.langs button:focus-visible{",
+                "switcher focus")
+
+
+def own_language(markup, lang):
+    """Point links between pages at the same language, except the switcher's own.
+
+    Files stay where they are.
+    """
+    return re.sub(r'href="/((?:strokes/|packs/(?:\w+/)?)?)(#[\w-]+)?"(?! data-lang)',
+                  lambda m: 'href="%s%s%s"' % (PATH[lang], m.group(1), m.group(2) or ""), markup)
+
+
+def subpage(lang, rel, meta, og, css, markup, note=None, keep=()):
+    """Write one of the smaller pages in one language."""
+    title, desc, alt = meta["title"], meta["desc"], meta["og_alt"]
+    if lang != "en":
+        tr = Translator(lang, keep)
+        markup = tr.markup(markup)
+        title, desc, alt = tr.text(title), tr.text(desc), tr.text(alt)
+        note = '<p class="langnote">%s</p>' % tr.text(note) if note else ""
+        tr.check(rel)
+    else:
+        note = ""
+    markup = once(markup, "<!-- langnote -->", note, rel + " language note")
+    # after translating, so the names of the languages stay as they are
+    markup = once(markup, "<!-- langs -->", switcher(lang, rel), rel + " switcher")
+    doc = document(lang, head(lang, title, desc, ORIGIN + PATH[lang] + rel, "/og/" + og, alt, rel),
+                   css, own_language(markup, lang), SUBPAGE_JS)
+    write((PATH[lang] + rel).lstrip("/") + "index.html", doc)
+    return len(doc.encode()) / 1024
+
+
 def document(lang, head_html, css, body, script):
     return (
         "<!doctype html>\n"
@@ -332,27 +426,11 @@ def build_main():
     en = extract(body)
     print("  english keys lifted out of the markup:", len(en))
 
-    # ---- the switcher stops being three buttons built by JS and becomes
-    # ---- four links, so a crawler and a no-JS visitor both follow them
-    nav = ['<nav class="langs" id="langs" aria-label="Language">']
-    for code in LANGS:
-        nav.append('  <a href="%s" data-lang="%s" hreflang="%s" title="%s">%s</a>'
-                   % (PATH[code], code, code, NAME[code], LABEL[code]))
-    nav.append("</nav>")
-    body = once(body,
-                '<nav class="langs" id="langs" aria-label="Language"></nav>',
-                "\n".join(nav), "language nav")
-
-    css = once(css, ".langs button{", ".langs a,\n.langs button{", "switcher css")
-    css = once(css, ".langs button:hover{color:var(--ink)}",
-               ".langs a{text-decoration:none}\n.langs a:hover,\n.langs button:hover{color:var(--ink)}",
-               "switcher hover")
-    css = once(css, '.langs button[aria-pressed="true"]',
-               '.langs a[aria-pressed="true"],\n.langs button[aria-pressed="true"]',
-               "switcher pressed")
-    css = once(css, ".langs button:focus-visible{",
-               ".langs a:focus-visible,\n.langs button:focus-visible{",
-               "switcher focus")
+    # ---- the switcher is links rather than buttons built by JS, so a
+    # ---- crawler and a no-JS visitor both follow them
+    body = once(body, '<nav class="langs" id="langs" aria-label="Language"></nav>',
+                switcher("en"), "language nav")
+    css = switcher_css(css)
 
     body = images(body)
     body = buttons(body, script)
@@ -379,8 +457,21 @@ def build_main():
         script = once(script, dead, "", "dead call")
     body = once(body, '    <p class="dlnote" id="dlnote"></p>\n', "", "dlnote")
 
-    script = re.sub(r'const STROKES = "[^"]*";',
-                    'const STROKES = "/strokes/";', script, count=1)
+    # ---- links to the other pages follow the language on screen, which can
+    # ---- change without a reload
+    i = script.index("const STROKES = ")
+    script = script[:i] + script[script.index("\n", i) + 1:]
+    i = script.index("function wireStrokeLinks() {")
+    script = script[:i] + '''function wireStrokeLinks() {
+  document.querySelectorAll("a[data-strokes]").forEach(function (a) {
+    a.href = PATHS[lang] + "strokes/";
+  });
+  document.querySelectorAll('a[data-page]').forEach(function (a) {
+    a.href = PATHS[lang] + a.dataset.page;
+  });
+}''' + script[script.index("\n}", i) + 2:]
+    script = once(script, '  try { localStorage.setItem("kanjidoku.lang", lang); } catch (e) {}\n', "",
+                  "language saved on load")
 
     # ---- the English table, and a fallback that no longer depends on which
     # ---- language the document happened to ship in
@@ -410,7 +501,8 @@ def build_main():
 
     old_nav_js = script[script.index("const langNav = document.getElementById(\"langs\");"):
                         script.index("})();", script.index("const langNav")) + 5]
-    new_nav_js = '''const PATHS = %s;
+    script = "const PATHS = %s;\n\n" % json.dumps(PATH, indent=2) + script
+    new_nav_js = REMEMBER_JS + '''
 
 /* The links are real: without JS they navigate, and a crawler follows them.
    With JS they swap the text in place and push the sibling URL, so the
@@ -432,7 +524,7 @@ window.addEventListener("popstate", function () {
   applyLang(code);
 });
 
-applyLang(document.documentElement.getAttribute("data-lang") || "en");''' % json.dumps(PATH, indent=2)
+applyLang(document.documentElement.getAttribute("data-lang") || "en");'''
     script = once(script, old_nav_js, new_nav_js, "switcher js")
 
     for lang in LANGS:
@@ -441,7 +533,7 @@ applyLang(document.documentElement.getAttribute("data-lang") || "en");''' % json
         doc = document(
             lang,
             head(lang, m["title"], m["desc"], url, "/og/card-%s.png" % lang, m["og_alt"]),
-            css, local_store(localise(body, lang, en, src), lang), script)
+            css, own_language(local_store(localise(body, lang, en, src), lang), lang), script)
         rel = "index.html" if lang == "en" else lang + "/index.html"
         write(rel, doc)
         print("  %-16s %6.1f KB" % (rel, len(doc.encode()) / 1024))
@@ -558,6 +650,7 @@ def core_css(css, *sections):
     The smaller pages lift these rather than copying them, so they cannot
     drift apart from the main page.
     """
+    css = switcher_css(css)
     core = css[:css.index("/* ---------- hero ---------- */")]
     marks = [m.start() for m in re.finditer(r"^/\* -{6,}", css, re.M)] + [len(css)]
     for name in sections:
@@ -582,18 +675,10 @@ def build_strokes():
     markup = images(markup)
     markup = once(markup, '<div class="files" id="files"></div>',
                   supplement_rows(script), "supplement rows")
-    # the rows are markup now, so the script is just the back link
-    script = ('/* Where the main site lives. */\nconst HOME = "/";\n\n'
-              'const home = document.getElementById("home");\n'
-              'if (HOME) home.href = HOME; else home.remove();')
-
-    doc = document("en",
-                   head("en", STROKES_META["title"], STROKES_META["desc"],
-                        ORIGIN + "/strokes/", "/og/card-strokes.png",
-                        STROKES_META["og_alt"], alternates=False),
-                   page_css, markup, script)
-    write("strokes/index.html", doc)
-    print("  %-16s %6.1f KB" % ("strokes/", len(doc.encode()) / 1024))
+    for lang in LANGS:
+        kb = subpage(lang, "strokes/", STROKES_META, "card-strokes.png", page_css, markup,
+                     note="@strokes-note")
+        print("  %-16s %6.1f KB" % ((PATH[lang] + "strokes/").lstrip("/"), kb))
 
 
 # ---------------------------------------------------------------- the puzzle packs
@@ -785,17 +870,16 @@ def build_packs():
                      {"title": t["page_title"], "desc": t["page_desc"],
                       "og_alt": "The cover of %s: %s." % (t["title"], t["cover_line"])},
                      "card-packs-%s.png" % t["key"]))
+    # the hidden words are spelled out in romaji, the same in every language
+    romaji = [p["romaji"] for t in themes for p in t["packs"]]
     for rel, source, meta, og in jobs:
         markup = pack_buttons(source)
         left = re.findall(r"__[A-Z_]+__|\{[a-z_]+\}", markup)
         if left:
             raise SystemExit("%s: unfilled %s" % (rel, left))
-        doc = document("en",
-                       head("en", meta["title"], meta["desc"], ORIGIN + "/" + rel,
-                            "/og/" + og, meta["og_alt"], alternates=False),
-                       page_css, markup, "/* nothing to run */")
-        write(rel + "index.html", doc)
-        print("  %-16s %6.1f KB" % (rel, len(doc.encode()) / 1024))
+        for lang in LANGS:
+            kb = subpage(lang, rel, meta, og, page_css, markup, note="@packs-note", keep=romaji)
+            print("  %-19s %6.1f KB" % ((PATH[lang] + rel).lstrip("/"), kb))
 
 
 # ---------------------------------------------------------------- the rest
@@ -808,15 +892,14 @@ def build_extras():
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN)
 
     urls = []
-    for lang in LANGS:
+    for rel in ["", "strokes/", "packs/"] + ["packs/%s/" % t["key"] for t in packs_themes()]:
         alts = "".join(
             '\n    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>'
-            % (c, ORIGIN, PATH[c]) for c in LANGS)
-        alts += ('\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s/"/>'
-                 % ORIGIN)
-        urls.append("  <url>\n    <loc>%s%s</loc>%s\n  </url>" % (ORIGIN, PATH[lang], alts))
-    for page in ["strokes/", "packs/"] + ["packs/%s/" % t["key"] for t in packs_themes()]:
-        urls.append("  <url>\n    <loc>%s/%s</loc>\n  </url>" % (ORIGIN, page))
+            % (c, ORIGIN, PATH[c] + rel) for c in LANGS)
+        alts += ('\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s/%s"/>'
+                 % (ORIGIN, rel))
+        for lang in LANGS:
+            urls.append("  <url>\n    <loc>%s%s</loc>%s\n  </url>" % (ORIGIN, PATH[lang] + rel, alts))
     write("sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
@@ -825,21 +908,37 @@ def build_extras():
 
     css = read("template.html").split("<style>", 1)[1].split("</style>", 1)[0]
     core = css[:css.index("/* ---------- hero ---------- */")]
+    # Pages has one 404 for the whole site, so it holds every language and
+    # shows the one in the address, or the one the reader picked before
+    english = ("Not here", "That page does not exist.",
+               'Try <a class="inline" href="/">the books</a>, <a class="inline" href="/packs/">'
+               'the puzzle packs</a>, or <a class="inline" href="/strokes/">the stroke-order downloads</a>.')
+    lost = {}
+    for lang in LANGS:
+        table = Translator(lang).table if lang != "en" else {}
+        words = english if lang == "en" else (table[english[0]], table[english[1]], table["@404"])
+        lost[lang] = [words[0], words[1], own_language(words[2], lang)]
     write("404.html", document(
         "en",
         head("en", "Not here — Kanjidoku",
              "That page does not exist on kanjidoku.net.",
              ORIGIN + "/404.html", "/og/card-en.png",
-             META["en"]["og_alt"], alternates=False),
+             META["en"]["og_alt"], rel=None),
         core,
         '<div class="wrap">\n  <header class="masthead">\n'
         '    <div class="topbar"><div class="imprint"><span class="dot"></span> Mind Quests</div></div>\n'
-        '    <div><h1>Not here</h1>\n'
-        '    <p class="strap">That page does not exist.</p></div>\n'
-        "  </header>\n"
-        '  <section><p class="measure">Try <a class="inline" href="/">the books</a>, '
-        'or <a class="inline" href="/strokes/">the stroke-order downloads</a>.</p></section>\n'
-        "</div>", "/* nothing to run */"))
+        '    <div><h1>%s</h1>\n    <p class="strap">%s</p></div>\n  </header>\n'
+        '  <section><p class="measure" id="try">%s</p></section>\n</div>' % tuple(lost["en"]),
+        "const LOST = %s;\n" % json.dumps(lost, ensure_ascii=False, indent=1)
+        + """let code = (location.pathname.match(/^\\/(\\w\\w)(?:\\/|$)/) || [])[1];
+try { if (!LOST[code]) code = localStorage.getItem("%s"); } catch (e) {}
+if (LOST[code] && code !== "en") {
+  document.documentElement.lang = code;
+  document.documentElement.dataset.lang = code;
+  document.querySelector("h1").textContent = LOST[code][0];
+  document.querySelector(".strap").textContent = LOST[code][1];
+  document.getElementById("try").innerHTML = LOST[code][2];
+}""" % CHOICE))
 
     for folder, names in (("samples", SAMPLERS.values()), ("strokes", SUPPLEMENTS),
                           *(("packs/" + t["key"], [pack_file(t, p, "free") for p in t["packs"]])

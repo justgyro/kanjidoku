@@ -333,7 +333,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
     <div class="topbar">
       <div class="imprint"><span class="dot"></span> Mind Quests</div>
       <nav class="langs" id="langs" aria-label="Language">
-  <a href="/" data-lang="en" hreflang="en" title="English">EN</a>
+  <a href="/" data-lang="en" hreflang="en" title="English" aria-current="page" aria-pressed="true">EN</a>
   <a href="/de/" data-lang="de" hreflang="de" title="Deutsch">DE</a>
   <a href="/es/" data-lang="es" hreflang="es" title="Español">ES</a>
   <a href="/fr/" data-lang="fr" hreflang="fr" title="Français">FR</a>
@@ -545,13 +545,13 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 
 <div class="wrap">
   <section id="packs" class="packline">
-    <a class="peek" href="/packs/" tabindex="-1" aria-hidden="true"><img class="cover" src="/img/menu-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt=""></a>
+    <a class="peek" href="/es/packs/" data-page="packs/" tabindex="-1" aria-hidden="true"><img class="cover" src="/img/menu-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt=""></a>
     <div class="say">
       <p class="label" data-i18n="packs.label">Packs de puzles · PDF</p>
       <h3 data-i18n="packs.h2">Más puzles sobre un solo tema</h3>
-      <p data-i18n="packs.pitch">Libros cortos en PDF para imprimir en casa o resolver en una tableta. No forman parte de los cuatro volúmenes. Los packs y sus páginas están en inglés.</p>
+      <p data-i18n="packs.pitch">Libros cortos en PDF para imprimir en casa o resolver en una tableta. No forman parte de los cuatro volúmenes. Los packs están en inglés.</p>
     </div>
-    <div class="actions"><a class="btn" href="/packs/" data-i18n="packs.btn">Ver los packs de puzles</a> <span class="pending" data-i18n="btn.coming"><i></i> Próximamente</span></div>
+    <div class="actions"><a class="btn" href="/es/packs/" data-page="packs/" data-i18n="packs.btn">Ver los packs de puzles</a> <span class="pending" data-i18n="btn.coming"><i></i> Próximamente</span></div>
   </section>
 </div>
 
@@ -652,6 +652,16 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
   </footer>
 </div>
 <script>
+const PATHS = {
+  "en": "/",
+  "de": "/de/",
+  "es": "/es/",
+  "fr": "/fr/",
+  "it": "/it/",
+  "ja": "/ja/"
+};
+
+
 /* ------------------------------------------------------------------
    Translations. English is the markup itself and is cached on load,
    so only the other three languages are listed here. A key that is
@@ -786,7 +796,7 @@ const STRINGS = {
   de: {
     "packs.label": "Rätselpakete · PDF",
     "packs.h2": "Zusätzliche Rätsel zu einem einzigen Thema",
-    "packs.pitch": "Kurze PDF-Bücher zum Ausdrucken oder zum Lösen auf dem Tablet. Sie gehören nicht zu den vier Bänden. Die Pakete und ihre Seiten sind auf Englisch.",
+    "packs.pitch": "Kurze PDF-Bücher zum Ausdrucken oder zum Lösen auf dem Tablet. Sie gehören nicht zu den vier Bänden. Die Pakete sind auf Englisch.",
     "packs.btn": "Rätselpakete ansehen",
     "strap": "Sudoku, das dir ein Wort hinterlässt.",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>die japanische Sprache",
@@ -905,7 +915,7 @@ const STRINGS = {
   es: {
     "packs.label": "Packs de puzles · PDF",
     "packs.h2": "Más puzles sobre un solo tema",
-    "packs.pitch": "Libros cortos en PDF para imprimir en casa o resolver en una tableta. No forman parte de los cuatro volúmenes. Los packs y sus páginas están en inglés.",
+    "packs.pitch": "Libros cortos en PDF para imprimir en casa o resolver en una tableta. No forman parte de los cuatro volúmenes. Los packs están en inglés.",
     "packs.btn": "Ver los packs de puzles",
     "strap": "Sudoku que te deja una palabra.",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>la lengua japonesa",
@@ -1026,7 +1036,7 @@ const STRINGS = {
   fr: {
     "packs.label": "Packs de grilles · PDF",
     "packs.h2": "Des grilles en plus, sur un seul thème",
-    "packs.pitch": "De petits livres PDF à imprimer chez vous ou à résoudre sur tablette. Ils ne font pas partie des quatre tomes. Les packs et leurs pages sont en anglais.",
+    "packs.pitch": "De petits livres PDF à imprimer chez vous ou à résoudre sur tablette. Ils ne font pas partie des quatre tomes. Les packs sont en anglais.",
     "packs.btn": "Voir les packs de grilles",
     "strap": "Le sudoku qui vous laisse un mot.",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>la langue japonaise",
@@ -1145,7 +1155,7 @@ const STRINGS = {
   it: {
     "packs.label": "Pacchetti di schemi · PDF",
     "packs.h2": "Altri schemi su un solo tema",
-    "packs.pitch": "Brevi libri in PDF da stampare a casa o risolvere sul tablet. Non fanno parte dei quattro volumi. I pacchetti e le loro pagine sono in inglese.",
+    "packs.pitch": "Brevi libri in PDF da stampare a casa o risolvere sul tablet. Non fanno parte dei quattro volumi. I pacchetti sono in inglese.",
     "packs.btn": "Vedi i pacchetti di schemi",
     "strap": "Sudoku che ti lascia una parola.",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>la lingua giapponese",
@@ -1266,7 +1276,7 @@ const STRINGS = {
   ja: {
     "packs.label": "パズルパック · PDF",
     "packs.h2": "ひとつのテーマで、もっとパズルを",
-    "packs.pitch": "家で印刷しても、タブレットで解いても楽しめる短いPDFの本です。全四巻とは別のシリーズです。パックと紹介ページは英語です。",
+    "packs.pitch": "家で印刷しても、タブレットで解いても楽しめる短いPDFの本です。全四巻とは別のシリーズです。パックは英語です。",
     "packs.btn": "パズルパックを見る",
     "strap": "解いたあとに、言葉が残る数独。",
     "hero.gloss": "<b>にほんご &nbsp;nihongo</b>日本の言葉",
@@ -1403,7 +1413,6 @@ const STRINGS = {
    which writes the download links straight into the markup. */
 
 /* Where the stroke-order page lives. On kanjidoku.net this becomes "/strokes". */
-const STROKES = "/strokes/";
 
 /* Buy goes to the reader's own Amazon store on the Italian, French, German
    and Japanese pages. English and Spanish readers are spread over too many
@@ -1419,9 +1428,10 @@ function wireStores() {
 
 function wireStrokeLinks() {
   document.querySelectorAll("a[data-strokes]").forEach(function (a) {
-    a.href = STROKES;
-    a.target = "_blank";
-    a.rel = "noopener";
+    a.href = PATHS[lang] + "strokes/";
+  });
+  document.querySelectorAll('a[data-page]').forEach(function (a) {
+    a.href = PATHS[lang] + a.dataset.page;
   });
 }
 
@@ -1456,19 +1466,17 @@ function applyLang(code) {
   document.querySelectorAll("#langs [data-lang]").forEach(function (b) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   });
-  try { localStorage.setItem("kanjidoku.lang", lang); } catch (e) {}
   wireStrokeLinks();
   wireStores();
 }
 
-const PATHS = {
-  "en": "/",
-  "de": "/de/",
-  "es": "/es/",
-  "fr": "/fr/",
-  "it": "/it/",
-  "ja": "/ja/"
-};
+document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
+  ["pointerdown", "click"].forEach(function (type) {
+    a.addEventListener(type, function () {
+      try { localStorage.setItem("kanjidoku.choice", a.dataset.lang); } catch (e) {}
+    });
+  });
+});
 
 /* The links are real: without JS they navigate, and a crawler follows them.
    With JS they swap the text in place and push the sibling URL, so the

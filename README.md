@@ -24,7 +24,7 @@ Requirements: Python 3 with `pillow` and `pymupdf`, and for the cards,
 | | |
 |---|---|
 | `index.html` | English |
-| `es/` `it/` `ja/` | the same page, prerendered in each language |
+| `de/` `es/` `fr/` `it/` `ja/` | the whole site again in each language: home, `strokes/` and `packs/` |
 | `strokes/` | the stroke-order page, **at the URL printed in the books** |
 | `strokes/*.pdf` | the five supplements |
 | `packs/` `packs/food/` `packs/travel/` `packs/seasons/` `packs/manga/` | the PDF puzzle packs, with a free puzzle from each |
@@ -36,12 +36,27 @@ Requirements: Python 3 with `pillow` and `pymupdf`, and for the cards,
 
 `src/packs.json` holds a shop link and a price for each pack. While a link is
 empty the pages say "Coming soon"; paste one in, rebuild, and it becomes a
-Buy button. The pack pages are English only.
+Buy button.
 
 The themes are in `src/packs-themes.json`: one entry there makes a row on
 `/packs/` and a page of its own. It needs its images in `src/img/`, its free
 puzzles in `src/pdf/`, its keys in `src/packs.json` and a card from
-`build_og.py`.
+`build_og.py`. Its wording also needs a translation in each file in
+`src/i18n/`; the build stops and lists any that are missing.
+
+## Languages
+
+The home page keeps its translations in the `STRINGS` tables in
+`src/template.html`. Every other page is written once in English and
+translated by `src/translate.py` from `src/i18n/<language>.json`, which maps
+each English sentence to its translation. Change an English sentence and its
+key has to change in all five files, or the build stops.
+
+Links on a translated page stay in that language. Picking a language in the
+switcher is remembered in the browser, so an English address, such as the
+`/strokes` printed in the books, opens in the language that reader picked.
+Nobody is moved who has not picked one. The packs and the stroke PDFs
+themselves are in English, and the translated pages say so.
 
 ## Turning it on
 
@@ -76,10 +91,10 @@ than `strokes.html`.
 clears `docs/` first and GitHub's own copy would be deleted on the next
 rebuild, silently dropping the custom domain.
 
-**Copy changes are four-way.** The English lives in the markup of
-`src/template.html`; Spanish, Italian and Japanese live in the `STRINGS`
-tables in the same file. A key edited in the markup and not in the
-tables keeps showing the old sentence in the other three languages,
+**Copy changes on the home page are six-way.** The English lives in the
+markup of `src/template.html`; the other five languages live in the
+`STRINGS` tables in the same file. A key edited in the markup and not in
+the tables keeps showing the old sentence in the other five languages,
 because the fallback only catches a *missing* key, never a stale one.
 
 **Page counts and file sizes on the stroke page are read off the PDFs**
@@ -96,7 +111,9 @@ sends a buyer to a different volume and nothing here will catch it.
       build_site.py      builds everything
       build_og.py        the 1200x630 link-preview cards
       i18n_extract.py    lifts the English out of the markup into a table
-      template.html      the main page: markup, styles, the four STRINGS tables
+      template.html      the main page: markup, styles, the STRINGS tables
       strokes-body.html  the stroke page
+      translate.py       puts the other pages into each language
+      i18n/              their translations, one file per language
       img/  pdf/         sources for the assets
     docs/                generated; served by Pages
