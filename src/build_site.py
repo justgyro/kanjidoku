@@ -705,17 +705,36 @@ def pack_buttons(markup):
     def buy(m):
         entry = config[m.group(1).lower()]
         url, price = entry["url"].strip(), entry["price"].strip()
+        tag = '<span class="price">%s</span> ' % price if price else ""
         if not url:
-            return soon
+            return tag + soon
         if not url.startswith("https://"):
             raise SystemExit("packs.json: %s needs an https link" % m.group(1).lower())
-        tag = '<span class="price">%s</span> ' % price if price else ""
         return ('%s<a class="btn" href="%s" target="_blank" rel="noopener">Buy the PDF</a>'
                 % (tag, url))
 
     markup = re.sub(r"__BUY_([A-Z_]+?)__", buy, markup)
     return re.sub(r"__STATUS_([A-Z]+)__",
                   lambda m: "" if packs_on_sale(m.group(1).lower()) else soon, markup)
+
+
+VAT_NOTE = "Where VAT applies, such as in the EU and the UK, it is added at checkout."
+
+
+def price_note(everything=False):
+    """The line about VAT, and on the packs page the two prices before it."""
+    config = {k: v["price"].strip() for k, v in packs_config().items() if k != "_"}
+    if not any(config.values()):
+        return ""
+    line = VAT_NOTE
+    if everything:
+        single = {v for k, v in config.items() if not k.endswith("_pair")}
+        pair = {v for k, v in config.items() if k.endswith("_pair")}
+        if len(single) != 1 or len(pair) != 1:
+            raise SystemExit("packs.json: the packs page needs one price for packs and one for pairs")
+        line = "Each pack is %s, or %s for both levels of a theme. %s" % (
+            single.pop(), pair.pop(), VAT_NOTE)
+    return '    <p class="pricenote">%s</p>\n' % line
 
 
 def pack_file(theme, pack, kind, ext="webp"):
@@ -799,6 +818,7 @@ def theme_packs(t):
       <div class="actions">__BUY_%s_PAIR__</div>
     </div>
 """ % t["key"].upper())
+    out.append(price_note())
     return "".join(out)
 
 
@@ -865,6 +885,7 @@ def build_packs():
     page_css = (core_css(css, "books", "proof", "language") + "\n\n" + read("packs.css"))
     themes = packs_themes()
     index = read("packs-body.html").replace("{themes}", "".join(map(theme_row, themes)))
+    index = index.replace("{prices}", price_note(everything=True))
     jobs = [("packs/", index, PACKS_META, "card-packs.png")]
     for t in themes:
         jobs.append(("packs/%s/" % t["key"], theme_page(t),

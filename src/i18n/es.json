@@ -225,5 +225,7 @@
  "That page does not exist.": "Esa página no existe.",
  "@404": "Prueba con <a class=\"inline\" href=\"/\">los libros</a>, <a class=\"inline\" href=\"/packs/\">los packs de puzles</a> o <a class=\"inline\" href=\"/strokes/\">las guías de orden de trazos</a>.",
  "@language": "Idioma",
- "Buy the PDF": "Comprar el PDF"
+ "Buy the PDF": "Comprar el PDF",
+ "Where VAT applies, such as in the EU and the UK, it is added at checkout.": "Donde se aplica el IVA, como en la UE y el Reino Unido, se añade al pagar.",
+ "Each pack is {}, or {} for both levels of a theme. Where VAT applies, such as in the EU and the UK, it is added at checkout.": "Cada pack cuesta {}, o {} los dos niveles de un tema. Donde se aplica el IVA, como en la UE y el Reino Unido, se añade al pagar."
 }

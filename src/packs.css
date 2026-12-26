@@ -11,6 +11,7 @@
 .masthead .ladder{margin-top:12px}
 .lede{color:var(--ink-soft)}
 .price{font-family:"Zen Kaku Gothic New",sans-serif; font-size:19px; font-weight:700; margin-right:6px}
+.pricenote{max-width:63ch; margin:18px 0 0; font-size:14.5px; line-height:1.5; color:var(--muted)}
 
 /* one theme: its two covers, then its two levels */
 .theme{display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:40px; align-items:center;

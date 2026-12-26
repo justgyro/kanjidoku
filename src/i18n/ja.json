@@ -225,5 +225,7 @@
  "That page does not exist.": "このページは存在しません。",
  "@404": "<a class=\"inline\" href=\"/\">本の一覧</a>、<a class=\"inline\" href=\"/packs/\">パズルパック</a>、<a class=\"inline\" href=\"/strokes/\">筆順の資料</a>をご覧ください。",
  "@language": "言語",
- "Buy the PDF": "PDFを購入"
+ "Buy the PDF": "PDFを購入",
+ "Where VAT applies, such as in the EU and the UK, it is added at checkout.": "EUや英国など、付加価値税（VAT）がかかる地域では、お支払い時に加算されます。",
+ "Each pack is {}, or {} for both levels of a theme. Where VAT applies, such as in the EU and the UK, it is added at checkout.": "各パックは{}、同じテーマの二つのレベルをまとめると{}です。EUや英国など、付加価値税（VAT）がかかる地域では、お支払い時に加算されます。"
 }

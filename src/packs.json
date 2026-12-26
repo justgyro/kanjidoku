@@ -1,13 +1,13 @@
 {
-  "_": "One entry per pack. Leave url empty and the page says Coming soon. Paste the shop link and it becomes a Buy button. price is shown as written and can stay empty. A key is the theme and then the pack; pair is the two levels together.",
-  "food_beginner":        {"url": "", "price": ""},
-  "food_intermediate":    {"url": "", "price": ""},
-  "food_pair":            {"url": "", "price": ""},
-  "travel_beginner":      {"url": "", "price": ""},
-  "travel_intermediate":  {"url": "", "price": ""},
-  "travel_pair":          {"url": "", "price": ""},
-  "seasons_beginner":     {"url": "", "price": ""},
-  "seasons_intermediate": {"url": "", "price": ""},
-  "seasons_pair":         {"url": "", "price": ""},
-  "manga_pack":           {"url": "", "price": ""}
+  "_": "One entry per pack. Leave url empty and the page says Coming soon. Paste the shop link and it becomes a Buy button. price is shown as written, before VAT, and can stay empty. Every single pack has one price and every pair has one price, because the packs page names both. A key is the theme and then the pack; pair is the two levels together.",
+  "food_beginner":        {"url": "", "price": "US$6"},
+  "food_intermediate":    {"url": "", "price": "US$6"},
+  "food_pair":            {"url": "", "price": "US$10"},
+  "travel_beginner":      {"url": "", "price": "US$6"},
+  "travel_intermediate":  {"url": "", "price": "US$6"},
+  "travel_pair":          {"url": "", "price": "US$10"},
+  "seasons_beginner":     {"url": "", "price": "US$6"},
+  "seasons_intermediate": {"url": "", "price": "US$6"},
+  "seasons_pair":         {"url": "", "price": "US$10"},
+  "manga_pack":           {"url": "", "price": "US$6"}
 }

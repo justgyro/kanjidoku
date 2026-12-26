@@ -36,7 +36,8 @@ Requirements: Python 3 with `pillow` and `pymupdf`, and for the cards,
 
 `src/packs.json` holds a shop link and a price for each pack. While a link is
 empty the pages say "Coming soon"; paste one in, rebuild, and it becomes a
-Buy button.
+Buy button. Prices are in US dollars before VAT; the pages add a line saying VAT
+is added at checkout.
 
 The themes are in `src/packs-themes.json`: one entry there makes a row on
 `/packs/` and a page of its own. It needs its images in `src/img/`, its free
