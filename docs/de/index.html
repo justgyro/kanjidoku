@@ -212,9 +212,12 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .slim{display:flex; align-items:center; gap:16px; padding:26px 0; border-top:1px solid var(--rule); border-bottom:2px solid var(--ink); flex-wrap:wrap}
 .slim .lv{margin-right:auto}
 
-/* the puzzle packs get one line that names no theme, so it never grows */
+/* the puzzle packs get one line and one sample cover, so it never grows */
 .packline{display:flex; align-items:center; justify-content:space-between; gap:20px 40px; flex-wrap:wrap}
-.packline > div:first-child{flex:1 1 340px; max-width:600px}
+.packline .peek{flex:0 0 132px}
+.packline .peek img{display:block; width:100%; height:auto}
+.packline .say{flex:1 1 300px; max-width:520px; margin-right:auto}
+@media (max-width:480px){.packline .peek{flex-basis:96px} .packline .say{flex-basis:170px}}
 .packline h3{margin:0 0 6px}
 .packline p:last-child{margin:0}
 .packline .actions{margin:0}
@@ -542,7 +545,8 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 
 <div class="wrap">
   <section id="packs" class="packline">
-    <div>
+    <a class="peek" href="/packs/" tabindex="-1" aria-hidden="true"><img class="cover" src="/img/menu-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt=""></a>
+    <div class="say">
       <p class="label" data-i18n="packs.label">Rätselpakete · PDF</p>
       <h3 data-i18n="packs.h2">Zusätzliche Rätsel zu einem einzigen Thema</h3>
       <p data-i18n="packs.pitch">Kurze PDF-Bücher zum Ausdrucken oder zum Lösen auf dem Tablet. Sie gehören nicht zu den vier Bänden. Die Pakete und ihre Seiten sind auf Englisch.</p>

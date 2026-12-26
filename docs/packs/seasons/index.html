@@ -170,9 +170,12 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .slim{display:flex; align-items:center; gap:16px; padding:26px 0; border-top:1px solid var(--rule); border-bottom:2px solid var(--ink); flex-wrap:wrap}
 .slim .lv{margin-right:auto}
 
-/* the puzzle packs get one line that names no theme, so it never grows */
+/* the puzzle packs get one line and one sample cover, so it never grows */
 .packline{display:flex; align-items:center; justify-content:space-between; gap:20px 40px; flex-wrap:wrap}
-.packline > div:first-child{flex:1 1 340px; max-width:600px}
+.packline .peek{flex:0 0 132px}
+.packline .peek img{display:block; width:100%; height:auto}
+.packline .say{flex:1 1 300px; max-width:520px; margin-right:auto}
+@media (max-width:480px){.packline .peek{flex-basis:96px} .packline .say{flex-basis:170px}}
 .packline h3{margin:0 0 6px}
 .packline p:last-child{margin:0}
 .packline .actions{margin:0}
