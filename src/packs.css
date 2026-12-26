@@ -1,0 +1,70 @@
+/* ---------- puzzle packs ---------- */
+.back{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none; padding:6px 0;
+}
+.back:hover{color:var(--ink)}
+.back span{font-size:15px; line-height:1}
+.masthead .strap{margin-top:8px}
+.masthead .ladder{margin-top:12px}
+.lede{color:var(--ink-soft)}
+.price{font-family:"Zen Kaku Gothic New",sans-serif; font-size:19px; font-weight:700; margin-right:6px}
+
+/* one theme: its two covers, then its two levels */
+.theme{display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:40px; align-items:center;
+  margin-top:30px; padding-top:34px; border-top:2px solid var(--ink)}
+.theme h3{font-size:30px; margin:8px 0 10px}
+.duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
+
+/* two levels, side by side */
+.levels{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px; margin-top:30px}
+.pack{border-top:2px solid var(--ink); padding-top:22px; display:flex; flex-direction:column}
+.pack h3{font-size:26px; margin:20px 0 8px}
+.pack .cover{max-width:300px}
+.pack .spec{margin-top:auto}
+.pack .spec div{padding-right:16px; margin-right:16px}
+.pair{display:flex; justify-content:space-between; align-items:center; gap:14px 28px; flex-wrap:wrap;
+  margin-top:40px; padding:22px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.pair h3{margin:0 0 2px}
+.pair p{color:var(--ink-soft); margin:0}
+
+/* the free puzzles */
+.try h3{font-size:20px; margin:0 0 14px}
+.try img.sheet{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
+.try .actions{margin:18px 0 0}
+details{margin-top:16px; border-top:1px solid var(--rule); padding-top:4px}
+summary{cursor:pointer; font-family:"Zen Kaku Gothic New",sans-serif; font-size:14px; font-weight:700; padding:12px 0}
+summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.answer{display:grid; grid-template-columns:minmax(0,200px) minmax(0,1fr); gap:22px; padding:8px 0 4px}
+.answer img{display:block; width:100%; height:auto; background:#fff}
+.answer .word{font-family:"Zen Kaku Gothic New",sans-serif; font-size:32px; font-weight:700; line-height:1.2; margin:0}
+.answer p{font-size:15px; line-height:1.5; margin:0 0 8px; color:var(--ink-soft)}
+
+/* the five courses */
+.courses{list-style:none; margin:26px 0 0; padding:0; border-top:2px solid var(--ink)}
+.courses li{display:grid; grid-template-columns:14px minmax(0,220px) minmax(0,1fr); gap:6px 18px; align-items:baseline;
+  padding:15px 0; border-bottom:1px solid var(--rule)}
+.courses i{width:12px; height:12px; border-radius:2px}
+.courses b{font-family:"Zen Kaku Gothic New",sans-serif; font-size:18px}
+.courses span{color:var(--ink-soft)}
+.pages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:34px}
+.pages figure{margin:0}
+.pages img{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
+.pages figcaption{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500; color:var(--muted); margin-top:10px}
+
+@media (max-width:860px){
+  .theme{grid-template-columns:minmax(0,1fr); gap:26px}
+  .theme .duo{max-width:420px}
+  .levels{grid-template-columns:minmax(0,1fr)}
+  .pack .cover{max-width:230px}
+}
+@media (max-width:520px){
+  .answer{grid-template-columns:minmax(0,1fr)}
+  .answer img{max-width:220px}
+  .courses li{grid-template-columns:14px minmax(0,1fr)}
+  .courses span{grid-column:2}
+  .pages{grid-template-columns:minmax(0,1fr)}
+}

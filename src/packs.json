@@ -1,0 +1,6 @@
+{
+  "_": "One entry per pack. Leave url empty and the page says Coming soon. Paste the shop link and it becomes a Buy button. price is shown as written and can stay empty. Keys: food_beginner, food_intermediate, food_pair.",
+  "food_beginner":     {"url": "", "price": ""},
+  "food_intermediate": {"url": "", "price": ""},
+  "food_pair":         {"url": "", "price": ""}
+}

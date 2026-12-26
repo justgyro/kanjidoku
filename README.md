@@ -27,9 +27,16 @@ Requirements: Python 3 with `pillow` and `pymupdf`, and for the cards,
 | `es/` `it/` `ja/` | the same page, prerendered in each language |
 | `strokes/` | the stroke-order page, **at the URL printed in the books** |
 | `strokes/*.pdf` | the five supplements |
+| `packs/` `packs/food/` | the PDF puzzle packs, with a free puzzle from each |
 | `samples/*.pdf` | the five samplers |
 | `img/` `og/` | shared images and the link-preview cards |
 | `CNAME` `.nojekyll` `404.html` `robots.txt` `sitemap.xml` | |
+
+## Selling a puzzle pack
+
+`src/packs.json` holds a shop link and a price for each pack. While a link is
+empty the pages say "Coming soon"; paste one in, rebuild, and it becomes a
+Buy button. The pack pages are English only.
 
 ## Turning it on
 

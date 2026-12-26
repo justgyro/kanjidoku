@@ -8,6 +8,8 @@ Output tree, which is what GitHub Pages serves:
     es/ it/ ja/         the same page, prerendered
     strokes/            the stroke-order page at the URL printed in the books
     strokes/*.pdf       the five supplements
+    packs/              the PDF puzzle packs, one page per theme below it
+    packs/food/*.pdf    the free puzzle from each food pack
     samples/*.pdf       the six samplers
     img/*.webp          shared by every page
     og/*.png            link-preview cards
@@ -101,6 +103,27 @@ STROKES_META = {
     "og_alt": "Three characters drawn large with every stroke numbered.",
 }
 
+# The puzzle-pack pages are English only, like /strokes. Shop links and prices
+# live in packs.json, so opening a pack for sale is one edit and a rebuild.
+PACKS_META = {
+    "title": "Puzzle packs — Kanjidoku",
+    "desc": "Themed kanji sudoku as PDF packs, to print at home or solve on "
+            "a tablet. Each theme comes at a beginner and an intermediate "
+            "level, with stroke orders for every kanji.",
+    "og_alt": "The cover of The Menu, a pack of 30 kanji sudoku about Japanese food.",
+}
+FOOD_META = {
+    "title": "The Menu: Japanese food kanji sudoku — Kanjidoku",
+    "desc": "Kanji sudoku about Japanese food and drink. Two PDF packs, "
+            "beginner and intermediate, with 30 puzzles each, stroke orders "
+            "and a free puzzle to try.",
+    "og_alt": PACKS_META["og_alt"],
+}
+PACK_SAMPLES = {
+    "packs/food": ["the-menu-beginner-free-puzzle.pdf",
+                   "the-menu-intermediate-free-puzzle.pdf"],
+}
+
 LABEL = {"en": "EN", "de": "DE", "es": "ES", "fr": "FR", "it": "IT", "ja": "日本語"}
 NAME = {"en": "English", "de": "Deutsch", "es": "Español", "fr": "Français",
         "it": "Italiano", "ja": "日本語"}
@@ -122,6 +145,15 @@ IMG = {
     "__ROW_THREE__": "row-three.webp",
     "__WORKED__": "strokes-worked.webp",
     "__BODYPAGE__": "strokes-page.webp",
+    "__MENU_B__": "menu-cover-beginner.webp",
+    "__MENU_I__": "menu-cover-intermediate.webp",
+    "__TRY_B__": "menu-puzzle-beginner.webp",
+    "__TRY_I__": "menu-puzzle-intermediate.webp",
+    "__ANS_B__": "menu-answer-beginner.webp",
+    "__ANS_I__": "menu-answer-intermediate.webp",
+    "__MENU_COURSE__": "menu-course.webp",
+    "__MENU_NINE__": "menu-nine.webp",
+    "__MENU_STROKES__": "menu-strokes.webp",
 }
 # the one image above the fold, which must not be lazy
 EAGER = {"__HERO_V1__"}
@@ -237,6 +269,13 @@ def buttons(body, script):
         body = once(body, '<div class="actions" data-book="%s"></div>' % key,
                     '<div class="actions" data-book="%s">%s %s%s</div>' % (key, buy, dl, reviews),
                     "actions " + key)
+
+    # the packs are sold from their own pages, so this only leads there
+    soon = "" if packs_on_sale("food") else (
+        ' <span class="pending" data-i18n="btn.coming"><i></i> Coming soon</span>')
+    body = once(body, '<div class="actions" data-packs></div>',
+                '<div class="actions"><a class="btn" href="/packs/" data-i18n="packs.btn">'
+                "See the puzzle packs</a>%s</div>" % soon, "packs actions")
 
     # the sampler cards lower down: a button that JS upgraded becomes a link
     def to_link(m):
@@ -532,29 +571,30 @@ def supplement_rows(script):
     return '<div class="files" id="files">\n' + "\n".join(rows) + "\n</div>"
 
 
+def core_css(css, *sections):
+    """The core of the main stylesheet plus the named sections.
+
+    The smaller pages lift these rather than copying them, so they cannot
+    drift apart from the main page.
+    """
+    core = css[:css.index("/* ---------- hero ---------- */")]
+    marks = [m.start() for m in re.finditer(r"^/\* -{6,}", css, re.M)] + [len(css)]
+    for name in sections:
+        s = css.index("/* ---------- %s ---------- */" % name)
+        core += css[s:next(m for m in marks if m > s + 10)]
+    return core.rstrip()
+
+
 # ---------------------------------------------------------------- the stroke page
 def build_strokes():
     src = read("template.html")
     css = src.split("<style>", 1)[1].split("</style>", 1)[0]
     body = read("strokes-body.html")
 
-    # the stroke page lifts the core of the main stylesheet rather than
-    # copying it, so the two cannot drift apart
-    cut = css.index("/* ---------- hero ---------- */")
-    core = css[:cut]
-    marks = [m.start() for m in re.finditer(r"^/\* -{6,}", css, re.M)] + [len(css)]
-
-    def section(name):
-        s = css.index(name)
-        return css[s:next(m for m in marks if m > s + 10)]
-
-    for marker in ("/* ---------- books ---------- */",
-                   "/* ---------- proof ---------- */",
-                   "/* ---------- language ---------- */"):
-        core += section(marker)
+    core = core_css(css, "books", "proof", "language")
 
     page_css = body.split("<style>", 1)[1].split("</style>", 1)[0]
-    page_css = page_css.replace("__CORE_CSS__", core.rstrip())
+    page_css = page_css.replace("__CORE_CSS__", core)
     markup = body.split("</style>", 1)[1].split("<script>", 1)[0]
     script = body.split("<script>", 1)[1].rsplit("</script>", 1)[0]
 
@@ -575,6 +615,54 @@ def build_strokes():
     print("  %-16s %6.1f KB" % ("strokes/", len(doc.encode()) / 1024))
 
 
+# ---------------------------------------------------------------- the puzzle packs
+def packs_config():
+    return json.loads(read("packs.json"))
+
+
+def packs_on_sale(theme):
+    return any(v["url"].strip() for k, v in packs_config().items()
+               if k.startswith(theme + "_"))
+
+
+def pack_buttons(markup):
+    """Buy buttons for packs that have a shop link, Coming soon for the rest."""
+    soon = '<span class="pending"><i></i> Coming soon</span>'
+    config = packs_config()
+
+    def buy(m):
+        entry = config[m.group(1).lower()]
+        url, price = entry["url"].strip(), entry["price"].strip()
+        if not url:
+            return soon
+        if not url.startswith("https://"):
+            raise SystemExit("packs.json: %s needs an https link" % m.group(1).lower())
+        tag = '<span class="price">%s</span> ' % price if price else ""
+        return ('%s<a class="btn" href="%s" target="_blank" rel="noopener">Buy the PDF</a>'
+                % (tag, url))
+
+    markup = re.sub(r"__BUY_([A-Z_]+?)__", buy, markup)
+    return re.sub(r"__STATUS_([A-Z]+)__",
+                  lambda m: "" if packs_on_sale(m.group(1).lower()) else soon, markup)
+
+
+def build_packs():
+    css = read("template.html").split("<style>", 1)[1].split("</style>", 1)[0]
+    page_css = (core_css(css, "books", "proof", "language") + "\n\n" + read("packs.css"))
+    for rel, source, meta in (("packs/", "packs-body.html", PACKS_META),
+                              ("packs/food/", "packs-food-body.html", FOOD_META)):
+        markup = pack_buttons(images(read(source)))
+        left = re.findall(r"__[A-Z_]+__", markup)
+        if left:
+            raise SystemExit("%s: unfilled %s" % (source, left))
+        doc = document("en",
+                       head("en", meta["title"], meta["desc"], ORIGIN + "/" + rel,
+                            "/og/card-packs.png", meta["og_alt"], alternates=False),
+                       page_css, markup, "/* nothing to run */")
+        write(rel + "index.html", doc)
+        print("  %-16s %6.1f KB" % (rel, len(doc.encode()) / 1024))
+
+
 # ---------------------------------------------------------------- the rest
 def build_extras():
     write("CNAME", DOMAIN + "\n")
@@ -592,7 +680,8 @@ def build_extras():
         alts += ('\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s/"/>'
                  % ORIGIN)
         urls.append("  <url>\n    <loc>%s%s</loc>%s\n  </url>" % (ORIGIN, PATH[lang], alts))
-    urls.append("  <url>\n    <loc>%s/strokes/</loc>\n  </url>" % ORIGIN)
+    for page in ("strokes/", "packs/", "packs/food/"):
+        urls.append("  <url>\n    <loc>%s/%s</loc>\n  </url>" % (ORIGIN, page))
     write("sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
@@ -617,7 +706,8 @@ def build_extras():
         'or <a class="inline" href="/strokes/">the stroke-order downloads</a>.</p></section>\n'
         "</div>", "/* nothing to run */"))
 
-    for folder, names in (("samples", SAMPLERS.values()), ("strokes", SUPPLEMENTS)):
+    for folder, names in (("samples", SAMPLERS.values()), ("strokes", SUPPLEMENTS),
+                          *PACK_SAMPLES.items()):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)
         for name in names:
             shutil.copy2(os.path.join(HERE, "pdf", name),
@@ -646,6 +736,8 @@ def main():
     build_main()
     print("stroke page:")
     build_strokes()
+    print("puzzle packs:")
+    build_packs()
     build_extras()
     total = sum(os.path.getsize(os.path.join(r, f))
                 for r, _, fs in os.walk(OUT) for f in fs)

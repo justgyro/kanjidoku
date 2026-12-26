@@ -91,6 +91,12 @@ async def main():
                       "Free · one PDF per volume · 8.5 × 11",
                       "file://" + os.path.join(HERE, "img", "row-three.webp"))))
 
+    jobs.append(("card-packs.png",
+                 card("", "Puzzle packs",
+                      "One theme at a time, ready to print",
+                      "PDF · beginner and intermediate · stroke orders",
+                      "file://" + os.path.join(HERE, "img", "menu-cover-beginner.webp"))))
+
     async with async_playwright() as pw:
         b = await pw.chromium.launch(executable_path="/opt/pw-browsers/chromium")
         page = await b.new_page(viewport={"width": 1200, "height": 630},

@@ -170,6 +170,13 @@ a.inline:hover{text-decoration-color:var(--ink)}
 .slim{display:flex; align-items:center; gap:16px; padding:26px 0; border-top:1px solid var(--rule); border-bottom:2px solid var(--ink); flex-wrap:wrap}
 .slim .lv{margin-right:auto}
 
+.caveat:empty{display:none}
+/* two pack covers, the second laid over the first */
+.book .art.twin{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-self:start}
+.book .art.twin img{grid-row:1}
+.book .art.twin img:first-child{grid-column:3/-1}
+.book .art.twin img:last-child{grid-column:1/7; margin-top:44px}
+
 /* ---------- proof ---------- */
 .proof{background:var(--shade); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
 .proof ul{list-style:none; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:0 40px}
