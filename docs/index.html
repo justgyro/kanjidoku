@@ -1494,9 +1494,10 @@ document.querySelectorAll("#langs a[data-lang]").forEach(function (a) {
 
 window.addEventListener("popstate", function () {
   const here = location.pathname.replace(/\/+$/, "/") || "/";
-  let code = "en";
-  Object.keys(PATHS).forEach(function (k) { if (PATHS[k] === here) code = k; });
-  applyLang(code);
+  /* Links within the page land here too. If the address names no language,
+     leave the one on screen alone. */
+  const code = Object.keys(PATHS).find(function (k) { return PATHS[k] === here; });
+  if (code) applyLang(code);
 });
 
 applyLang(document.documentElement.getAttribute("data-lang") || "en");
