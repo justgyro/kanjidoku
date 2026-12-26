@@ -227,5 +227,6 @@
  "@language": "言語",
  "Buy the PDF": "PDFを購入",
  "Prices include VAT where it applies.": "付加価値税（VAT）がかかる地域では、税込みの価格です。",
- "Each pack is {}, or {} for both levels of a theme. Prices include VAT where it applies.": "各パックは{}、同じテーマの二つのレベルをまとめると{}です。付加価値税（VAT）がかかる地域では、税込みの価格です。"
+ "Each pack is {}, or {} for both levels of a theme. Prices include VAT where it applies.": "各パックは{}、同じテーマの二つのレベルをまとめると{}です。付加価値税（VAT）がかかる地域では、税込みの価格です。",
+ "Buy both": "二つとも購入"
 }

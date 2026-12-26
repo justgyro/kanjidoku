@@ -710,8 +710,8 @@ def pack_buttons(markup):
             return tag + soon
         if not url.startswith("https://"):
             raise SystemExit("packs.json: %s needs an https link" % m.group(1).lower())
-        return ('%s<a class="btn" href="%s" target="_blank" rel="noopener">Buy the PDF</a>'
-                % (tag, url))
+        return ('%s<a class="btn" href="%s" target="_blank" rel="noopener">%s</a>'
+                % (tag, url, "Buy both" if m.group(1).endswith("_PAIR") else "Buy the PDF"))
 
     markup = re.sub(r"__BUY_([A-Z_]+?)__", buy, markup)
     return re.sub(r"__STATUS_([A-Z]+)__",

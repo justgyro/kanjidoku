@@ -227,5 +227,6 @@
  "@language": "Idioma",
  "Buy the PDF": "Comprar el PDF",
  "Prices include VAT where it applies.": "Los precios incluyen el IVA donde se aplica.",
- "Each pack is {}, or {} for both levels of a theme. Prices include VAT where it applies.": "Cada pack cuesta {}, o {} los dos niveles de un tema. Los precios incluyen el IVA donde se aplica."
+ "Each pack is {}, or {} for both levels of a theme. Prices include VAT where it applies.": "Cada pack cuesta {}, o {} los dos niveles de un tema. Los precios incluyen el IVA donde se aplica.",
+ "Buy both": "Comprar los dos"
 }
