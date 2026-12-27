@@ -1,5 +1,6 @@
 {
-  "_": "One entry per pack. Leave url empty and the page says Coming soon. Paste the shop link and it becomes a Buy button. price is shown as written, with VAT included, and can stay empty. Every single pack has one price and every pair has one price, because the packs page names both. A key is the theme and then the pack; pair is the two levels together.",
+  "_": "on_sale switches every Buy button on (true) or shows Coming soon instead (false). One entry per pack: paste the shop link into url, and an empty url says Coming soon whatever on_sale is. price is shown as written, with VAT included, and can stay empty. Every single pack has one price and every pair has one price, because the packs page names both. A key is the theme and then the pack; pair is the two levels together.",
+  "on_sale": false,
   "food_beginner":        {"url": "https://payhip.com/b/Nn7S3", "price": "US$7"},
   "food_intermediate":    {"url": "https://payhip.com/b/RoPHi", "price": "US$7"},
   "food_pair":            {"url": "https://payhip.com/b/oSHaV", "price": "US$11"},

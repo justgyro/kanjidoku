@@ -34,7 +34,9 @@ Requirements: Python 3 with `pillow` and `pymupdf`, and for the cards,
 
 ## Selling a puzzle pack
 
-`src/packs.json` holds a shop link and a price for each pack. While a link is
+`src/packs.json` holds a shop link and a price for each pack. Set `on_sale` to
+`true` there and rebuild to switch the Buy buttons on, or to `false` to show
+"Coming soon" on every pack while keeping the links. While a link is
 empty the pages say "Coming soon"; paste one in, rebuild, and it becomes a
 Buy button. Prices are in US dollars with VAT included, and the pages say so. The
 shop has to be set the same way.

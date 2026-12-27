@@ -684,7 +684,14 @@ def build_strokes():
 
 # ---------------------------------------------------------------- the puzzle packs
 def packs_config():
-    return json.loads(read("packs.json"))
+    """The shop links and prices. With on_sale false, no link reaches a page."""
+    config = json.loads(read("packs.json"))
+    on_sale = config.pop("on_sale")
+    config.pop("_")
+    if not on_sale:
+        for entry in config.values():
+            entry["url"] = ""
+    return config
 
 
 def packs_themes():
@@ -694,7 +701,7 @@ def packs_themes():
 def packs_on_sale(theme=""):
     """Is any pack of this theme for sale? With no theme, is any pack at all?"""
     return any(v["url"].strip() for k, v in packs_config().items()
-               if k != "_" and k.startswith(theme + "_" if theme else ""))
+               if k.startswith(theme + "_" if theme else ""))
 
 
 def pack_buttons(markup):
@@ -723,7 +730,7 @@ VAT_NOTE = "Prices include VAT where it applies."
 
 def price_note(everything=False):
     """The line about VAT, and on the packs page the two prices before it."""
-    config = {k: v["price"].strip() for k, v in packs_config().items() if k != "_"}
+    config = {k: v["price"].strip() for k, v in packs_config().items()}
     if not any(config.values()):
         return ""
     line = VAT_NOTE
