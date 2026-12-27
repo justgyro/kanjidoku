@@ -11,7 +11,6 @@
 <link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/strokes/">
 <link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/strokes/">
 <link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/strokes/">
-<link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/strokes/">
 <link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/strokes/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kanjidoku">
@@ -263,6 +262,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 
 /* ---------- stroke-order page ---------- */
 .back{
+  position:relative; z-index:1; /* the title's line box reaches up over the link */
   display:inline-flex; align-items:center; gap:8px;
   font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
   font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
@@ -336,7 +336,6 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
   <a href="/es/strokes/" data-lang="es" hreflang="es" title="Español">ES</a>
   <a href="/fr/strokes/" data-lang="fr" hreflang="fr" title="Français">FR</a>
   <a href="/it/strokes/" data-lang="it" hreflang="it" title="Italiano" aria-current="page" aria-pressed="true">IT</a>
-  <a href="/ja/strokes/" data-lang="ja" hreflang="ja" title="日本語">日本語</a>
 </nav>
     </div>
     <div>

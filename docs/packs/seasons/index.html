@@ -11,9 +11,8 @@
 <link rel="alternate" hreflang="es" href="https://kanjidoku.net/es/packs/seasons/">
 <link rel="alternate" hreflang="fr" href="https://kanjidoku.net/fr/packs/seasons/">
 <link rel="alternate" hreflang="it" href="https://kanjidoku.net/it/packs/seasons/">
-<link rel="alternate" hreflang="ja" href="https://kanjidoku.net/ja/packs/seasons/">
 <link rel="alternate" hreflang="x-default" href="https://kanjidoku.net/packs/seasons/">
-<script>try{var c=localStorage.getItem("kanjidoku.choice"),p={"de":"/de/","es":"/es/","fr":"/fr/","it":"/it/","ja":"/ja/"}[c];if(p)location.replace(p+"packs/seasons/"+location.search+location.hash)}catch(e){}</script>
+<script>try{var c=localStorage.getItem("kanjidoku.choice"),p={"de":"/de/","es":"/es/","fr":"/fr/","it":"/it/"}[c];if(p)location.replace(p+"packs/seasons/"+location.search+location.hash)}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kanjidoku">
 <meta property="og:locale" content="en_US">
@@ -264,6 +263,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 
 /* ---------- puzzle packs ---------- */
 .back{
+  position:relative; z-index:1; /* the title's line box reaches up over the link */
   display:inline-flex; align-items:center; gap:8px;
   font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
   font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
@@ -358,7 +358,6 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   <a href="/es/packs/seasons/" data-lang="es" hreflang="es" title="Español">ES</a>
   <a href="/fr/packs/seasons/" data-lang="fr" hreflang="fr" title="Français">FR</a>
   <a href="/it/packs/seasons/" data-lang="it" hreflang="it" title="Italiano">IT</a>
-  <a href="/ja/packs/seasons/" data-lang="ja" hreflang="ja" title="日本語">日本語</a>
 </nav>
     </div>
     <div>

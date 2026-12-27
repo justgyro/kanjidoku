@@ -24,7 +24,8 @@ Requirements: Python 3 with `pillow` and `pymupdf`, and for the cards,
 | | |
 |---|---|
 | `index.html` | English |
-| `de/` `es/` `fr/` `it/` `ja/` | the whole site again in each language: home, `strokes/` and `packs/` |
+| `de/` `es/` `fr/` `it/` | the whole site again in each language: home, `strokes/` and `packs/` |
+| `ja/` | held back until the translation is checked: each address leads to the English page |
 | `strokes/` | the stroke-order page, **at the URL printed in the books** |
 | `strokes/*.pdf` | the five supplements |
 | `packs/` `packs/food/` `packs/travel/` `packs/seasons/` `packs/manga/` | the PDF puzzle packs, with a free puzzle from each |
@@ -93,6 +94,11 @@ than `strokes.html`.
 **`CNAME` is generated.** `build_site.py` writes it, because the build
 clears `docs/` first and GitHub's own copy would be deleted on the next
 rebuild, silently dropping the custom domain.
+
+**Japanese is held back.** The translation is kept in `template.html` and
+`i18n/ja.json`, but `HELD` in `build_site.py` leaves it off the site. To
+bring it back, take `"ja"` out of `HELD` and rebuild. Keep the Japanese copy
+up to date in the meantime, because the build does not check a held language.
 
 **Copy changes on the home page are six-way.** The English lives in the
 markup of `src/template.html`; the other five languages live in the

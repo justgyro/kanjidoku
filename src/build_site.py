@@ -37,8 +37,13 @@ OUT = os.path.join(HERE, "..", "docs")
 DOMAIN = "kanjidoku.net"
 ORIGIN = "https://" + DOMAIN
 
-LANGS = ["en", "de", "es", "fr", "it", "ja"]
-PATH = {"en": "/", "de": "/de/", "es": "/es/", "fr": "/fr/", "it": "/it/", "ja": "/ja/"}
+ALL_LANGS = ["en", "de", "es", "fr", "it", "ja"]
+# Translated but not shown: no switcher link, no sitemap entry, and the old
+# addresses lead to the English page. Take a language out of here, rebuild,
+# and it is back.
+HELD = ["ja"]
+LANGS = [c for c in ALL_LANGS if c not in HELD]
+PATH = {c: "/" if c == "en" else "/%s/" % c for c in LANGS}
 
 # Page-level copy. Not element copy, so it lives here rather than in the
 # markup: a title and a description have no element to hang off.
@@ -477,6 +482,9 @@ def build_main():
     # ---- language the document happened to ship in
     script = once(script, "const STRINGS = {", "const EN_MARKUP = %s;\n\nconst STRINGS = {"
                   % json.dumps(en, ensure_ascii=False, indent=2), "EN_MARKUP")
+    for code in HELD:
+        i = script.index("\n  %s: {" % code)
+        script = script[:i] + script[script.index("\n  }", i) + 4:].lstrip(",")
     # the merge has to come after STRINGS is declared, not before
     script = once(script, "function t(key) {",
                   "Object.assign(STRINGS.en, EN_MARKUP);\n\nfunction t(key) {", "merge en")
@@ -912,6 +920,17 @@ def build_packs():
 
 
 # ---------------------------------------------------------------- the rest
+def moved(rel):
+    """A held language's address: straight on to the same page in English."""
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            "<title>Kanjidoku</title>\n"
+            '<link rel="canonical" href="%s/%s">\n'
+            '<script>location.replace("/%s"+location.search+location.hash)</script>\n'
+            '<meta http-equiv="refresh" content="0; url=/%s">\n</head>\n'
+            '<body><p><a href="/%s">This page in English</a></p></body>\n</html>\n'
+            % (ORIGIN, rel, rel, rel, rel))
+
+
 def build_extras():
     write("CNAME", DOMAIN + "\n")
     # Pages runs Jekyll unless told not to, which would swallow any path
@@ -921,7 +940,11 @@ def build_extras():
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN)
 
     urls = []
-    for rel in ["", "strokes/", "packs/"] + ["packs/%s/" % t["key"] for t in packs_themes()]:
+    rels = ["", "strokes/", "packs/"] + ["packs/%s/" % t["key"] for t in packs_themes()]
+    for code in HELD:
+        for rel in rels:
+            write("%s/%sindex.html" % (code, rel), moved(rel))
+    for rel in rels:
         alts = "".join(
             '\n    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>'
             % (c, ORIGIN, PATH[c] + rel) for c in LANGS)
