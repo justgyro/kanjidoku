@@ -216,7 +216,7 @@ a.inline:hover{text-decoration-color:var(--ink)}
 /* the puzzle packs get one line and one sample cover, so it never grows */
 .packline{display:flex; align-items:center; justify-content:space-between; gap:20px 40px; flex-wrap:wrap}
 .packline .peek{flex:0 0 132px}
-.packline .peek img{display:block; width:100%; height:auto}
+.packline .peek img{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:0 1px 3px rgba(17,17,17,.14), 0 10px 22px -8px rgba(17,17,17,.34)}
 .packline .say{flex:1 1 300px; max-width:520px; margin-right:auto}
 @media (max-width:480px){.packline .peek{flex-basis:96px} .packline .say{flex-basis:170px}}
 .packline h3{margin:0 0 6px}
