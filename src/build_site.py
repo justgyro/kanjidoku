@@ -286,6 +286,8 @@ def head(lang, title, desc, url, og_image, og_alt, rel=""):
     ln = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        # Pinterest's proof that Guy owns the site; keep it, or the claim can lapse.
+        '<meta name="p:domain_verify" content="cebffc42dd4a96407d27914aaed93944"/>',
         "<title>%s</title>" % title,
         '<meta name="description" content="%s">' % desc,
         '<link rel="canonical" href="%s">' % url,
