@@ -755,8 +755,8 @@ def price_note(everything=False):
 
 
 def pack_file(theme, pack, kind, ext="webp"):
-    """menu-cover-beginner.webp, or manga-cover.webp when a theme has one pack."""
-    level = "" if len(theme["packs"]) == 1 else "-" + pack["id"]
+    """menu-cover-beginner.webp, or manga-cover.webp for a pack whose id is just pack."""
+    level = "" if pack["id"] == "pack" else "-" + pack["id"]
     if kind == "free":
         return "the-%s%s-free-puzzle.pdf" % (theme["img"], level)
     return "%s-%s%s.%s" % (theme["img"], kind, level, ext)
