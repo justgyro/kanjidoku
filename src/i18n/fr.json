@@ -125,8 +125,6 @@
  "Kanji sudoku with words you will meet in manga.": "Des sudokus en kanji avec des mots que vous croiserez dans les mangas.",
  "One pack": "Un seul pack",
  "Every grid hides a word from the page.": "Chaque grille cache un mot de la page.",
- "N3 and up": "N3 et au-delà",
- "JLPT N3 to N1.": "JLPT N3 à N1.",
  "Twelve of the grids are N3, eight are N2 and ten are N1. Each genre starts with its easiest puzzle, and the key on the page explains every character.": "Douze des grilles sont de niveau N3, huit N2 et dix N1. Chaque genre commence par sa grille la plus facile, et la légende de la page explique chaque caractère.",
  "Not sure of your level? Try one.": "Vous hésitez sur votre niveau ? Essayez une grille.",
  "This is the opening puzzle of the pack. Put every kanji once in each row, column and heavy-outlined box, then read the shaded cells in number order. Later grids run up to 9×9.": "C’est la première grille du pack. Placez chaque kanji une seule fois par ligne, par colonne et par bloc au contour épais, puis lisez les cases colorées dans l’ordre des numéros. Les grilles suivantes vont jusqu’au 9×9.",
@@ -228,11 +226,10 @@
  "Buy both": "Acheter les deux",
  "The Manga, the manga packs": "The Manga, les packs manga",
  "Five genres: battle, romance, school, fantasy, and mystery and horror. The two packs share no hidden words.": "Cinq genres : combat, romance, école, fantasy, et mystère et horreur. Les deux packs n’ont aucun mot caché en commun.",
- "Kanji sudoku with words you will meet in manga. Two PDF packs, for beginners and for JLPT N3 and up, with 30 puzzles each, stroke orders and a free puzzle to try.": "Des sudokus en kanji avec des mots que vous croiserez dans les mangas. Deux packs PDF, pour débutants et à partir du JLPT N3, avec 30 grilles chacun, l’ordre des traits et une grille gratuite à essayer.",
  "Solve the puzzle and you can read it. Both packs go through the same five genres, and no hidden word appears in both. The solutions explain how manga uses each word.": "Résolvez la grille et vous saurez le lire. Les deux packs parcourent les mêmes cinq genres, et aucun mot caché ne figure dans les deux. Les solutions expliquent comment les mangas emploient chaque mot.",
  "Twenty of the thirty grids use only kanji from the first two levels. The other ten are harder specials, two to a genre and marked with their level.": "Vingt des trente grilles n’utilisent que des kanji des deux premiers niveaux. Les dix autres sont des spéciales plus difficiles, deux par genre, avec leur niveau indiqué.",
  "Not joking any more": "Fini de plaisanter",
  "being serious": "être sérieux, se donner à fond",
  "The hero has been holding back until now. In speech bubbles you may see マジ printed beside it in small letters: that is the slang way to say it.": "Jusqu’ici, le héros se retenait. Dans les bulles, on voit parfois マジ écrit en petit à côté : c’est la façon familière de le dire.",
- "N3 and up: {}": "N3 et au-delà : {}"
+ "Kanji sudoku with words you will meet in manga. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.": "Des sudokus en kanji avec des mots que vous croiserez dans les mangas. Deux packs PDF, débutant et intermédiaire, avec 30 grilles chacun, l’ordre des traits et une grille gratuite à essayer."
 }

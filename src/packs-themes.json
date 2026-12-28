@@ -110,7 +110,7 @@
   {
     "key": "manga", "title": "The Manga", "topic": "Manga", "colour": "n1", "img": "manga",
     "page_title": "The Manga: kanji sudoku with manga words — Kanjidoku",
-    "page_desc": "Kanji sudoku with words you will meet in manga. Two PDF packs, for beginners and for JLPT N3 and up, with 30 puzzles each, stroke orders and a free puzzle to try.",
+    "page_desc": "Kanji sudoku with words you will meet in manga. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.",
     "strap": "Kanji sudoku with words you will meet in manga.",
     "cover_line": "30 kanji sudoku with words you will meet in manga",
     "card": "Five genres: battle, romance, school, fantasy, and mystery and horror. The two packs share no hidden words.",
@@ -134,8 +134,8 @@
         "note": "The hero has been holding back until now. In speech bubbles you may see マジ printed beside it in small letters: that is the slang way to say it."
       },
       {
-        "id": "pack", "name": "N3 and up", "kanji": 153, "pages": 59,
-        "level": "JLPT N3 to N1.",
+        "id": "pack", "name": "Intermediate", "kanji": 153, "pages": 59,
+        "level": "JLPT N3 and up.",
         "about": "Twelve of the grids are N3, eight are N2 and ten are N1. Each genre starts with its easiest puzzle, and the key on the page explains every character.",
         "puzzle": "His name is on the cover", "puzzle_level": "N3",
         "word": "主人公", "kana": "しゅじんこう", "romaji": "shujinkō", "meaning": "the main character",

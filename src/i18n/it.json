@@ -125,8 +125,6 @@
  "Kanji sudoku with words you will meet in manga.": "Sudoku con i kanji e le parole che incontrerai nei manga.",
  "One pack": "Un solo pacchetto",
  "Every grid hides a word from the page.": "Ogni schema nasconde una parola della pagina.",
- "N3 and up": "Da N3 in su",
- "JLPT N3 to N1.": "JLPT da N3 a N1.",
  "Twelve of the grids are N3, eight are N2 and ten are N1. Each genre starts with its easiest puzzle, and the key on the page explains every character.": "Dodici schemi sono N3, otto sono N2 e dieci sono N1. Ogni genere parte dal suo schema più facile, e la legenda nella pagina spiega ogni carattere.",
  "Not sure of your level? Try one.": "Non sai se è il tuo livello? Provane uno.",
  "This is the opening puzzle of the pack. Put every kanji once in each row, column and heavy-outlined box, then read the shaded cells in number order. Later grids run up to 9×9.": "È lo schema di apertura del pacchetto. Metti ogni kanji una sola volta in ogni riga, colonna e riquadro dal bordo spesso, poi leggi le caselle ombreggiate in ordine di numero. Più avanti gli schemi arrivano al 9×9.",
@@ -228,11 +226,10 @@
  "Buy both": "Compra entrambi",
  "The Manga, the manga packs": "The Manga, i pacchetti sui manga",
  "Five genres: battle, romance, school, fantasy, and mystery and horror. The two packs share no hidden words.": "Cinque generi: combattimento, romantico, scuola, fantasy, e mistero e horror. I due pacchetti non hanno parole nascoste in comune.",
- "Kanji sudoku with words you will meet in manga. Two PDF packs, for beginners and for JLPT N3 and up, with 30 puzzles each, stroke orders and a free puzzle to try.": "Sudoku con i kanji e le parole che incontrerai nei manga. Due pacchetti PDF, per principianti e da JLPT N3 in su, con 30 schemi ciascuno, l’ordine dei tratti e uno schema gratis da provare.",
  "Solve the puzzle and you can read it. Both packs go through the same five genres, and no hidden word appears in both. The solutions explain how manga uses each word.": "Risolvi lo schema e saprai leggerla. I due pacchetti percorrono gli stessi cinque generi e nessuna parola nascosta compare in entrambi. Le soluzioni spiegano come i manga usano ogni parola.",
  "Twenty of the thirty grids use only kanji from the first two levels. The other ten are harder specials, two to a genre and marked with their level.": "Venti dei trenta schemi usano solo kanji dei primi due livelli. Gli altri dieci sono speciali più difficili, due per genere e con il livello indicato.",
  "Not joking any more": "Ora si fa sul serio",
  "being serious": "fare sul serio",
  "The hero has been holding back until now. In speech bubbles you may see マジ printed beside it in small letters: that is the slang way to say it.": "Finora l’eroe si era trattenuto. Nelle nuvolette a volte vedrai マジ scritto in piccolo accanto: è il modo colloquiale di dirlo.",
- "N3 and up: {}": "Da N3 in su: {}"
+ "Kanji sudoku with words you will meet in manga. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.": "Sudoku con i kanji e le parole che incontrerai nei manga. Due pacchetti PDF, principiante e intermedio, con 30 schemi ciascuno, l’ordine dei tratti e uno schema gratis da provare."
 }

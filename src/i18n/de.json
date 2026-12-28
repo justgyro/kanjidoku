@@ -125,8 +125,6 @@
  "Kanji sudoku with words you will meet in manga.": "Kanji-Sudoku mit Wörtern, die dir in Manga begegnen.",
  "One pack": "Ein Paket",
  "Every grid hides a word from the page.": "Jedes Raster versteckt ein Wort aus dem Manga.",
- "N3 and up": "Ab N3",
- "JLPT N3 to N1.": "JLPT N3 bis N1.",
  "Twelve of the grids are N3, eight are N2 and ten are N1. Each genre starts with its easiest puzzle, and the key on the page explains every character.": "Zwölf der Raster sind N3, acht N2 und zehn N1. Jedes Genre beginnt mit seinem leichtesten Rätsel, und der Schlüssel auf der Seite erklärt jedes Zeichen.",
  "Not sure of your level? Try one.": "Nicht sicher, ob die Stufe passt? Probier ein Rätsel aus.",
  "This is the opening puzzle of the pack. Put every kanji once in each row, column and heavy-outlined box, then read the shaded cells in number order. Later grids run up to 9×9.": "Das ist das erste Rätsel des Pakets. Setz jedes Kanji genau einmal in jede Zeile, jede Spalte und jeden dick umrandeten Block und lies dann die farbigen Felder in der Reihenfolge ihrer Nummern. Spätere Raster gehen bis 9×9.",
@@ -228,11 +226,10 @@
  "Buy both": "Beide kaufen",
  "The Manga, the manga packs": "The Manga, die Manga-Pakete",
  "Five genres: battle, romance, school, fantasy, and mystery and horror. The two packs share no hidden words.": "Fünf Genres: Kampf, Romantik, Schule, Fantasy sowie Krimi und Horror. Kein verstecktes Wort kommt in beiden Paketen vor.",
- "Kanji sudoku with words you will meet in manga. Two PDF packs, for beginners and for JLPT N3 and up, with 30 puzzles each, stroke orders and a free puzzle to try.": "Kanji-Sudoku mit Wörtern, die dir in Manga begegnen. Zwei PDF-Pakete, für Einsteiger und ab JLPT N3, mit je 30 Rätseln, Strichreihenfolge und einem Gratisrätsel zum Testen.",
  "Solve the puzzle and you can read it. Both packs go through the same five genres, and no hidden word appears in both. The solutions explain how manga uses each word.": "Löse das Rätsel, und du kannst es lesen. Beide Pakete durchlaufen dieselben fünf Genres, und kein verstecktes Wort kommt in beiden vor. Die Lösungen erklären, wie Manga jedes Wort verwenden.",
  "Twenty of the thirty grids use only kanji from the first two levels. The other ten are harder specials, two to a genre and marked with their level.": "Zwanzig der dreißig Raster verwenden nur Kanji der ersten beiden Stufen. Die anderen zehn sind schwerere Extras, zwei pro Genre und mit ihrer Stufe gekennzeichnet.",
  "Not joking any more": "Jetzt wird es ernst",
  "being serious": "es ernst meinen",
  "The hero has been holding back until now. In speech bubbles you may see マジ printed beside it in small letters: that is the slang way to say it.": "Bis jetzt hat sich der Held zurückgehalten. In Sprechblasen steht manchmal klein マジ daneben: So sagt man es umgangssprachlich.",
- "N3 and up: {}": "Ab N3: {}"
+ "Kanji sudoku with words you will meet in manga. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.": "Kanji-Sudoku mit Wörtern, die dir in Manga begegnen. Zwei PDF-Pakete, Einsteiger und Mittelstufe, mit je 30 Rätseln, Strichreihenfolge und einem Gratisrätsel zum Testen."
 }
