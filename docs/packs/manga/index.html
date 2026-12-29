@@ -334,6 +334,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 .courses b{font-family:"Zen Kaku Gothic New",sans-serif; font-size:18px}
 .courses span{color:var(--ink-soft)}
 .pages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:34px}
+.pages.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pages figure{margin:0}
 .pages img{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 .pages figcaption{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500; color:var(--muted); margin-top:10px}
@@ -343,6 +344,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .theme .duo{max-width:420px}
   .levels,.levels.three{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
+  .pages.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .solo .pack,.solo .try{display:block}
 }
 @media (max-width:520px){
@@ -350,7 +352,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .answer img{max-width:220px}
   .courses li{grid-template-columns:14px minmax(0,1fr)}
   .courses span{grid-column:2}
-  .pages{grid-template-columns:minmax(0,1fr)}
+  .pages,.pages.four{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -503,8 +505,9 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
       <li><i style="background:var(--n4)"></i><b>Fantasy</b><span>Wake up in another world, with a sword.</span></li>
       <li><i style="background:var(--kana)"></i><b>Mystery and Horror</b><span>Somebody is hiding something.</span></li>
     </ol>
-    <div class="pages">
-      <figure><img src="/img/manga-course.webp" width="620" height="802" loading="lazy" decoding="async" alt="The opening page of the first genre, Battle, listing its six puzzles with their sizes and levels."><figcaption>Each genre lists its puzzles by size and level</figcaption></figure>
+    <div class="pages four">
+      <figure><img src="/img/manga-opener.webp" width="620" height="802" loading="lazy" decoding="async" alt="The opening page of Battle: two fighters bump fists above the list of its six puzzles."><figcaption>Each genre opens with a manga picture</figcaption></figure>
+      <figure><img src="/img/manga-sound.webp" width="620" height="802" loading="lazy" decoding="async" alt="A sound-effect puzzle: a manga scene of two people in a lift, with four empty boxes in a burst, above a six by six grid of katakana."><figcaption>From the Advanced pack: a bonus sound-effect puzzle</figcaption></figure>
       <figure><img src="/img/manga-nine.webp" width="620" height="802" loading="lazy" decoding="async" alt="A puzzle page with nine kanji in the key above a nine by nine grid."><figcaption>Grids run up to a full 9×9</figcaption></figure>
       <figure><img src="/img/manga-strokes.webp" width="620" height="802" loading="lazy" decoding="async" alt="A stroke-order page with twelve kanji drawn large, each stroke numbered."><figcaption>Stroke orders for every kanji, at the back</figcaption></figure>
     </div>

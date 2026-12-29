@@ -333,6 +333,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 .courses b{font-family:"Zen Kaku Gothic New",sans-serif; font-size:18px}
 .courses span{color:var(--ink-soft)}
 .pages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:34px}
+.pages.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pages figure{margin:0}
 .pages img{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 .pages figcaption{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500; color:var(--muted); margin-top:10px}
@@ -342,6 +343,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .theme .duo{max-width:420px}
   .levels,.levels.three{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
+  .pages.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .solo .pack,.solo .try{display:block}
 }
 @media (max-width:520px){
@@ -349,7 +351,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .answer img{max-width:220px}
   .courses li{grid-template-columns:14px minmax(0,1fr)}
   .courses span{grid-column:2}
-  .pages{grid-template-columns:minmax(0,1fr)}
+  .pages,.pages.four{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -502,8 +504,9 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
       <li><i style="background:var(--n4)"></i><b>Fantasy</b><span>Se réveiller dans un autre monde, une épée à la main.</span></li>
       <li><i style="background:var(--kana)"></i><b>Mystère et horreur</b><span>Quelqu’un cache quelque chose.</span></li>
     </ol>
-    <div class="pages">
-      <figure><img src="/img/manga-course.webp" width="620" height="802" loading="lazy" decoding="async" alt="La page d’ouverture de « Combat », avec ses six grilles, leur taille et leur niveau."><figcaption>Chaque genre présente ses grilles par taille et par niveau</figcaption></figure>
+    <div class="pages four">
+      <figure><img src="/img/manga-opener.webp" width="620" height="802" loading="lazy" decoding="async" alt="La page d’ouverture de « Combat » : deux combattants se heurtent les poings au-dessus de la liste des six grilles."><figcaption>Chaque genre s’ouvre sur une image de manga</figcaption></figure>
+      <figure><img src="/img/manga-sound.webp" width="620" height="802" loading="lazy" decoding="async" alt="Une grille à onomatopée : une scène de manga avec deux personnes dans un ascenseur et quatre cases vides dans une bulle éclatée, au-dessus d’une grille de katakana de six sur six."><figcaption>Dans le pack Avancé : une grille bonus avec une onomatopée</figcaption></figure>
       <figure><img src="/img/manga-nine.webp" width="620" height="802" loading="lazy" decoding="async" alt="Une page de jeu avec neuf kanji dans la légende, au-dessus d’une grille de neuf sur neuf."><figcaption>Les grilles vont jusqu’au 9×9 complet</figcaption></figure>
       <figure><img src="/img/manga-strokes.webp" width="620" height="802" loading="lazy" decoding="async" alt="Une page d’ordre des traits avec douze kanji dessinés en grand, chaque trait numéroté."><figcaption>L’ordre des traits de tous les kanji, à la fin</figcaption></figure>
     </div>

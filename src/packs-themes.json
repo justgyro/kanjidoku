@@ -117,6 +117,10 @@
     "lead": "Every grid hides a word from the page.",
     "intro": "Solve the puzzle and you can read it. All three packs go through the same five genres, and no hidden word appears twice. The solutions explain how manga uses each word.",
     "unit": "genre", "units": "genres",
+    "shots": [
+      ["opener", "The opening page of Battle: two fighters bump fists above the list of its six puzzles.", "Each genre opens with a manga picture"],
+      ["sound", "A sound-effect puzzle: a manga scene of two people in a lift, with four empty boxes in a burst, above a six by six grid of katakana.", "From the Advanced pack: a bonus sound-effect puzzle"]
+    ],
     "chapters": [
       ["Battle", "Lose, train, make friends and try again."],
       ["Romance", "Two people who cannot say what they mean."],

@@ -333,6 +333,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 .courses b{font-family:"Zen Kaku Gothic New",sans-serif; font-size:18px}
 .courses span{color:var(--ink-soft)}
 .pages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:34px}
+.pages.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pages figure{margin:0}
 .pages img{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 .pages figcaption{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500; color:var(--muted); margin-top:10px}
@@ -342,6 +343,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .theme .duo{max-width:420px}
   .levels,.levels.three{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
+  .pages.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .solo .pack,.solo .try{display:block}
 }
 @media (max-width:520px){
@@ -349,7 +351,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .answer img{max-width:220px}
   .courses li{grid-template-columns:14px minmax(0,1fr)}
   .courses span{grid-column:2}
-  .pages{grid-template-columns:minmax(0,1fr)}
+  .pages,.pages.four{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -502,8 +504,9 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
       <li><i style="background:var(--n4)"></i><b>Fantasy</b><span>Svegliarsi in un altro mondo, con una spada.</span></li>
       <li><i style="background:var(--kana)"></i><b>Mistero e horror</b><span>Qualcuno nasconde qualcosa.</span></li>
     </ol>
-    <div class="pages">
-      <figure><img src="/img/manga-course.webp" width="620" height="802" loading="lazy" decoding="async" alt="La pagina iniziale di «Combattimento», con i suoi sei schemi, le dimensioni e i livelli."><figcaption>Ogni genere elenca i suoi schemi per dimensione e livello</figcaption></figure>
+    <div class="pages four">
+      <figure><img src="/img/manga-opener.webp" width="620" height="802" loading="lazy" decoding="async" alt="La pagina iniziale di «Combattimento»: due lottatori si scontrano pugno contro pugno sopra l’elenco dei sei schemi."><figcaption>Ogni genere si apre con un’immagine manga</figcaption></figure>
+      <figure><img src="/img/manga-sound.webp" width="620" height="802" loading="lazy" decoding="async" alt="Uno schema con effetto sonoro: una scena manga con due persone in ascensore e quattro caselle vuote in uno scoppio, sopra uno schema di katakana sei per sei."><figcaption>Dal pacchetto Avanzato: uno schema bonus con effetto sonoro</figcaption></figure>
       <figure><img src="/img/manga-nine.webp" width="620" height="802" loading="lazy" decoding="async" alt="Una pagina con nove kanji nella legenda sopra uno schema nove per nove."><figcaption>Gli schemi arrivano fino a un 9×9 pieno</figcaption></figure>
       <figure><img src="/img/manga-strokes.webp" width="620" height="802" loading="lazy" decoding="async" alt="Una pagina sull’ordine dei tratti con dodici kanji disegnati in grande, ogni tratto numerato."><figcaption>L’ordine dei tratti di ogni kanji, in fondo</figcaption></figure>
     </div>

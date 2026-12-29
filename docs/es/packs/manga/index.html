@@ -333,6 +333,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 .courses b{font-family:"Zen Kaku Gothic New",sans-serif; font-size:18px}
 .courses span{color:var(--ink-soft)}
 .pages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:34px}
+.pages.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pages figure{margin:0}
 .pages img{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 .pages figcaption{font-family:"Zen Kaku Gothic New",sans-serif; font-size:13px; font-weight:500; color:var(--muted); margin-top:10px}
@@ -342,6 +343,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .theme .duo{max-width:420px}
   .levels,.levels.three{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
+  .pages.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .solo .pack,.solo .try{display:block}
 }
 @media (max-width:520px){
@@ -349,7 +351,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   .answer img{max-width:220px}
   .courses li{grid-template-columns:14px minmax(0,1fr)}
   .courses span{grid-column:2}
-  .pages{grid-template-columns:minmax(0,1fr)}
+  .pages,.pages.four{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -502,8 +504,9 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
       <li><i style="background:var(--n4)"></i><b>Fantasía</b><span>Despierta en otro mundo, con una espada.</span></li>
       <li><i style="background:var(--kana)"></i><b>Misterio y terror</b><span>Alguien esconde algo.</span></li>
     </ol>
-    <div class="pages">
-      <figure><img src="/img/manga-course.webp" width="620" height="802" loading="lazy" decoding="async" alt="La página inicial de «Batalla», con sus seis puzles, su tamaño y su nivel."><figcaption>Cada género enumera sus puzles por tamaño y nivel</figcaption></figure>
+    <div class="pages four">
+      <figure><img src="/img/manga-opener.webp" width="620" height="802" loading="lazy" decoding="async" alt="La página inicial de «Batalla»: dos luchadores chocan los puños sobre la lista de sus seis puzles."><figcaption>Cada género empieza con una imagen de manga</figcaption></figure>
+      <figure><img src="/img/manga-sound.webp" width="620" height="802" loading="lazy" decoding="async" alt="Un puzle de efecto de sonido: una escena de manga con dos personas en un ascensor y cuatro casillas vacías en un estallido, sobre una cuadrícula de katakana de seis por seis."><figcaption>Del pack Avanzado: un puzle extra con efecto de sonido</figcaption></figure>
       <figure><img src="/img/manga-nine.webp" width="620" height="802" loading="lazy" decoding="async" alt="Una página de puzle con nueve kanji en la clave sobre una cuadrícula de nueve por nueve."><figcaption>Las cuadrículas llegan hasta un 9×9 completo</figcaption></figure>
       <figure><img src="/img/manga-strokes.webp" width="620" height="802" loading="lazy" decoding="async" alt="Una página de orden de trazos con doce kanji dibujados en grande y cada trazo numerado."><figcaption>El orden de trazos de todos los kanji, al final</figcaption></figure>
     </div>

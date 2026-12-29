@@ -882,22 +882,25 @@ def theme_tries(t):
 def theme_page(t):
     chapters = "".join('      <li><i style="background:var(--%s)"></i><b>%s</b><span>%s</span></li>\n'
                        % (c, name, line) for c, (name, line) in zip(LADDER, t["chapters"]))
-    pages = "".join("      <figure>%s<figcaption>%s</figcaption></figure>\n"
-                    % (pack_img("%s-%s.webp" % (t["img"], kind), alt), caption)
-                    for kind, alt, caption in (
+    shots = [
         ("course", "The opening page of the first %s, %s, listing its six puzzles with their "
                    "sizes and levels." % (t["unit"], t["chapters"][0][0]),
          "Each %s lists its puzzles by size and level" % t["unit"]),
         ("nine", "A puzzle page with nine kanji in the key above a nine by nine grid.",
          "Grids run up to a full 9×9"),
         ("strokes", "A stroke-order page with twelve kanji drawn large, each stroke numbered.",
-         "Stroke orders for every kanji, at the back")))
+         "Stroke orders for every kanji, at the back")]
+    if "shots" in t:  # a theme's own pages take the place of the first one
+        shots[:1] = [tuple(s) for s in t["shots"]]
+    pages = "".join("      <figure>%s<figcaption>%s</figcaption></figure>\n"
+                    % (pack_img("%s-%s.webp" % (t["img"], kind), alt), caption)
+                    for kind, alt, caption in shots)
     body = read("packs-theme-body.html")
     for token, value in (("title", t["title"]), ("strap", t["strap"]), ("lead", t["lead"]),
                          ("intro", t["intro"]), ("units", t["units"]),
                          ("levels_label", {1: "One pack", 3: "Three levels"}.get(len(t["packs"]), "Two levels")),
                          ("packs", theme_packs(t)), ("tries", theme_tries(t)),
-                         ("chapters", chapters), ("pages", pages)):
+                         ("chapters", chapters), ("pages", pages), ("pages_class", " four" if len(shots) == 4 else "")):
         body = body.replace("{%s}" % token, value)
     return body
 

@@ -143,7 +143,6 @@
  "Wake up in another world, with a sword.": "目を覚ますと別の世界。手には剣。",
  "Mystery and Horror": "ミステリーとホラー",
  "Somebody is hiding something.": "誰かが何かを隠している。",
- "Each genre lists its puzzles by size and level": "ジャンルごとに、大きさとレベルを一覧で",
  "Three entries from the supplement: 学, 人 and 大, each drawn large with every stroke numbered, with level, stroke count, readings and meaning beneath.": "資料の三つの項目。学、人、大を大きく示し、一画ごとに番号を付け、下にレベル、画数、読み、意味を載せています。",
  "The worked-example page: 言 built one stroke at a time across seven frames, then printed and written forms compared.": "例題のページ。「言」を七つのこまで一画ずつ組み立て、活字の形と手書きの形を比べています。",
  "A body page of the supplement: nine characters in three columns, each drawn large with numbered strokes.": "資料の本文ページ。三列に九字を並べ、大きく示して画に番号を付けています。",
@@ -241,5 +240,9 @@
  "Beat all four, then the boss": "四人を倒して、最後にボス",
  "the four strongest; the big four": "最も強い四人、四強",
  "The first four were Buddhist guardians, one for each direction. Now the word names the top four of almost anything, and in manga they attack one at a time.": "もとは四つの方角を守る仏教の守護神です。今ではさまざまな分野の上位四人を指し、漫画ではなぜか一人ずつ攻めてきます。",
- "Advanced: {}": "上級：{}"
+ "Advanced: {}": "上級：{}",
+ "The opening page of Battle: two fighters bump fists above the list of its six puzzles.": "「バトル」の最初のページ。拳を合わせる二人の絵の下に、六題の一覧があります。",
+ "Each genre opens with a manga picture": "どのジャンルも漫画の絵から始まります",
+ "A sound-effect puzzle: a manga scene of two people in a lift, with four empty boxes in a burst, above a six by six grid of katakana.": "効果音のパズル。エレベーターの二人を描いた漫画の一コマに空のマスが四つあり、その下に6×6のカタカナの盤面があります。",
+ "From the Advanced pack: a bonus sound-effect puzzle": "上級パックより：効果音のおまけパズル"
 }
