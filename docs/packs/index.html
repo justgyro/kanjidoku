@@ -285,6 +285,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
 .duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 
+.duo.trio{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
 .theme+.theme{margin-top:44px}
 
 /* two levels, side by side */
@@ -294,6 +295,11 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .pack .cover{max-width:300px}
 .pack .spec{margin-top:auto}
 .pack .spec div{padding-right:16px; margin-right:16px}
+/* a theme with three levels */
+.levels.three{grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px}
+.three .pack .spec div{padding-right:12px; margin-right:12px}
+.three .answer{grid-template-columns:minmax(0,1fr)}
+.three .answer img{max-width:200px}
 /* a theme with a single pack: picture on the left, words on the right */
 .levels.solo{grid-template-columns:minmax(0,1fr)}
 .solo .pack{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto auto 1fr}
@@ -335,7 +341,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 @media (max-width:860px){
   .theme{grid-template-columns:minmax(0,1fr); gap:26px}
   .theme .duo{max-width:420px}
-  .levels{grid-template-columns:minmax(0,1fr)}
+  .levels,.levels.three{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
   .solo .pack,.solo .try{display:block}
 }
@@ -383,7 +389,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
     <h2 class="measure">Pick a theme, then pick your level.</h2>
     <p class="measure lede">A pack is a short PDF book of kanji sudoku. You download it, then print it at home or solve it on a tablet. The rules are the ones from the printed books: fill the grid, read the shaded cells in order, and you have a real Japanese word.</p>
     
-    <p class="pricenote">Each pack is US$7, or US$11 for both levels of a theme. Prices include VAT where it applies.</p>
+    <p class="pricenote">Each pack is US$7, or US$11 for Beginner and Intermediate together. Prices include VAT where it applies.</p>
 
     <div class="theme" id="food">
       <a class="duo" href="/packs/food/" aria-label="The Menu, the food packs">
@@ -437,17 +443,19 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
       </div>
     </div>
     <div class="theme" id="manga">
-      <a class="duo" href="/packs/manga/" aria-label="The Manga, the manga packs">
+      <a class="duo trio" href="/packs/manga/" aria-label="The Manga, the manga packs">
         <img src="/img/manga-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Manga, Beginner: 30 kanji sudoku with words you will meet in manga.">
         <img src="/img/manga-cover.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Manga, Intermediate: 30 kanji sudoku with words you will meet in manga.">
+        <img src="/img/manga-cover-advanced.webp" width="620" height="802" loading="lazy" decoding="async" alt="The cover of The Manga, Advanced: 30 kanji sudoku with words you will meet in manga.">
       </a>
       <div>
         <span class="lv"><i style="background:var(--n1)"></i> Manga</span>
         <h3>The Manga</h3>
-        <p class="lede">Five genres: battle, romance, school, fantasy, and mystery and horror. The two packs share no hidden words.</p>
+        <p class="lede">Five genres: battle, romance, school, fantasy, and mystery and horror. The three packs share no hidden words.</p>
         <div class="actions">
           <a class="btn" href="/packs/manga/#beginner">Beginner</a>
           <a class="btn" href="/packs/manga/#pack">Intermediate</a>
+          <a class="btn" href="/packs/manga/#advanced">Advanced</a>
           
         </div>
         <p style="margin-top:16px"><a class="inline" href="/packs/manga/#try">Try a free puzzle from each</a></p>

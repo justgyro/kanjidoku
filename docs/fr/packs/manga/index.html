@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="p:domain_verify" content="cebffc42dd4a96407d27914aaed93944"/>
 <title>The Manga : sudokus en kanji avec des mots de manga — Kanjidoku</title>
-<meta name="description" content="Des sudokus en kanji avec des mots que vous croiserez dans les mangas. Deux packs PDF, débutant et intermédiaire, avec 30 grilles chacun, l’ordre des traits et une grille gratuite à essayer.">
+<meta name="description" content="Des sudokus en kanji avec des mots que vous croiserez dans les mangas. Trois packs PDF, débutant, intermédiaire et avancé, avec 30 grilles chacun, l’ordre des traits et une grille gratuite à essayer.">
 <link rel="canonical" href="https://kanjidoku.net/fr/packs/manga/">
 <link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/manga/">
 <link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/manga/">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Kanjidoku">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="The Manga : sudokus en kanji avec des mots de manga — Kanjidoku">
-<meta property="og:description" content="Des sudokus en kanji avec des mots que vous croiserez dans les mangas. Deux packs PDF, débutant et intermédiaire, avec 30 grilles chacun, l’ordre des traits et une grille gratuite à essayer.">
+<meta property="og:description" content="Des sudokus en kanji avec des mots que vous croiserez dans les mangas. Trois packs PDF, débutant, intermédiaire et avancé, avec 30 grilles chacun, l’ordre des traits et une grille gratuite à essayer.">
 <meta property="og:url" content="https://kanjidoku.net/fr/packs/manga/">
 <meta property="og:image" content="https://kanjidoku.net/og/card-packs-manga.png">
 <meta property="og:image:width" content="1200">
@@ -284,6 +284,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
 .duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 
+.duo.trio{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
 .theme+.theme{margin-top:44px}
 
 /* two levels, side by side */
@@ -293,6 +294,11 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .pack .cover{max-width:300px}
 .pack .spec{margin-top:auto}
 .pack .spec div{padding-right:16px; margin-right:16px}
+/* a theme with three levels */
+.levels.three{grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px}
+.three .pack .spec div{padding-right:12px; margin-right:12px}
+.three .answer{grid-template-columns:minmax(0,1fr)}
+.three .answer img{max-width:200px}
 /* a theme with a single pack: picture on the left, words on the right */
 .levels.solo{grid-template-columns:minmax(0,1fr)}
 .solo .pack{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto auto 1fr}
@@ -334,7 +340,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 @media (max-width:860px){
   .theme{grid-template-columns:minmax(0,1fr); gap:26px}
   .theme .duo{max-width:420px}
-  .levels{grid-template-columns:minmax(0,1fr)}
+  .levels,.levels.three{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
   .solo .pack,.solo .try{display:block}
 }
@@ -378,11 +384,11 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 
 <div class="wrap">
   <section>
-    <p class="label">Deux niveaux</p>
+    <p class="label">Trois niveaux</p>
     <h2 class="measure">Chaque grille cache un mot de la page.</h2>
-    <p class="measure lede">Résolvez la grille et vous saurez le lire. Les deux packs parcourent les mêmes cinq genres, et aucun mot caché ne figure dans les deux. Les solutions expliquent comment les mangas emploient chaque mot.</p>
+    <p class="measure lede">Résolvez la grille et vous saurez le lire. Les trois packs parcourent les mêmes cinq genres, et aucun mot caché ne revient deux fois. Les solutions expliquent comment les mangas emploient chaque mot.</p>
     <p class="langnote">Les packs eux-mêmes sont en anglais : les titres, les sens et les notes y sont donnés en anglais.</p>
-    <div class="levels">
+    <div class="levels three">
       <div class="pack" id="beginner">
         <img class="cover" src="/img/manga-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Manga, Débutant.">
         <h3>Débutant</h3>
@@ -405,9 +411,20 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
         </div>
         <div class="actions"><span class="price">US$7</span> <a class="btn" href="https://payhip.com/b/TzIco" target="_blank" rel="noopener">Acheter le PDF</a> <a class="btn ghost" href="#try">Essayer une grille</a></div>
       </div>
+      <div class="pack" id="advanced">
+        <img class="cover" src="/img/manga-cover-advanced.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Manga, Avancé.">
+        <h3>Avancé</h3>
+        <p class="lede"><strong>Surtout JLPT N1.</strong> Vingt-quatre des trente grilles sont de niveau N1, quatre N2, et deux contiennent un kanji absent de toutes les listes du JLPT. Cinq grilles bonus cachent des onomatopées, et la réponse de chacune occupe une page entière de manga.</p>
+        <div class="spec">
+          <div><b>30</b><span>Grilles</span></div>
+          <div><b>169</b><span>Kanji</span></div>
+          <div><b>70</b><span>Pages</span></div>
+        </div>
+        <div class="actions"><span class="price">US$7</span> <span class="pending"><i></i> Bientôt</span> <a class="btn ghost" href="#try">Essayer une grille</a></div>
+      </div>
     </div>
     <div class="pair" id="pair">
-      <div><h3>Les deux packs</h3><p>Soixante grilles et soixante mots différents.</p></div>
+      <div><h3>Débutant et intermédiaire</h3><p>Soixante grilles et soixante mots différents.</p></div>
       <div class="actions"><span class="price">US$11</span> <span class="pending"><i></i> Bientôt</span></div>
     </div>
     <p class="pricenote">Les prix incluent la TVA là où elle s’applique.</p>
@@ -419,8 +436,8 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   <section id="try">
     <p class="label">Gratuit</p>
     <h2 class="measure">Vous hésitez sur votre niveau ? Essayez une grille de chaque.</h2>
-    <p class="measure lede">Ce sont les premières grilles des deux packs. Placez chaque kanji une seule fois par ligne, par colonne et par bloc au contour épais, puis lisez les cases colorées dans l’ordre des numéros. Les grilles suivantes vont jusqu’au 9×9.</p>
-    <div class="levels">
+    <p class="measure lede">Ce sont les premières grilles des trois packs. Placez chaque kanji une seule fois par ligne, par colonne et par bloc au contour épais, puis lisez les cases colorées dans l’ordre des numéros. Les grilles suivantes vont jusqu’au 9×9.</p>
+    <div class="levels three">
       <div class="try">
         <h3>Débutant : Fini de plaisanter</h3>
         <img class="sheet" src="/img/manga-puzzle-beginner.webp" width="900" height="1165" loading="lazy" decoding="async" alt="La page de la grille « Fini de plaisanter » : six kanji avec lectures et sens au-dessus d’une grille de six sur six, JLPT N4.">
@@ -449,6 +466,22 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
               <p class="word" lang="ja">主人公</p>
               <p><span lang="ja">しゅじんこう</span> shujinkō<br><strong>le personnage principal</strong></p>
               <p>Le mot vaut aussi pour une héroïne. Tous les autres personnages sont des 脇役 (わきやく, wakiyaku), des seconds rôles, aussi populaires soient-ils.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="try">
+        <h3>Avancé : Battez les quatre, puis le boss</h3>
+        <img class="sheet" src="/img/manga-puzzle-advanced.webp" width="900" height="1165" loading="lazy" decoding="async" alt="La page de la grille « Battez les quatre, puis le boss » : six kanji avec lectures et sens au-dessus d’une grille de six sur six, JLPT N2.">
+        <div class="actions"><a class="btn ghost" href="/packs/manga/the-manga-advanced-free-puzzle.pdf">Télécharger le PDF</a></div>
+        <details>
+          <summary>Voir la réponse</summary>
+          <div class="answer">
+            <img src="/img/manga-answer-advanced.webp" width="440" height="440" loading="lazy" decoding="async" alt="La grille résolue.">
+            <div>
+              <p class="word" lang="ja">四天王</p>
+              <p><span lang="ja">してんのう</span> shitennō<br><strong>les quatre plus forts ; les quatre grands</strong></p>
+              <p>Les quatre premiers étaient des gardiens bouddhistes, un par point cardinal. Aujourd’hui, le mot désigne les quatre meilleurs de presque tout, et dans les mangas ils attaquent un par un.</p>
             </div>
           </div>
         </details>

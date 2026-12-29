@@ -749,7 +749,7 @@ def price_note(everything=False):
         pair = {v for k, v in config.items() if k.endswith("_pair")}
         if len(single) != 1 or len(pair) != 1:
             raise SystemExit("packs.json: the packs page needs one price for packs and one for pairs")
-        line = "Each pack is %s, or %s for both levels of a theme. %s" % (
+        line = "Each pack is %s, or %s for Beginner and Intermediate together. %s" % (
             single.pop(), pair.pop(), VAT_NOTE)
     return '    <p class="pricenote">%s</p>\n' % line
 
@@ -791,7 +791,7 @@ def theme_row(t):
                                       % (url, p["id"], p["name"]) for p in packs)
         aria, free = "%s, the %s packs" % (t["title"], t["key"]), "Try a free puzzle from each"
     return """    <div class="theme" id="%s">
-      <a class="duo" href="%s" aria-label="%s">
+      <a class="duo%s" href="%s" aria-label="%s">
         %s
       </a>
       <div>
@@ -805,13 +805,17 @@ def theme_row(t):
         <p style="margin-top:16px"><a class="inline" href="%s#try">%s</a></p>
       </div>
     </div>
-""" % (t["key"], url, aria, "\n        ".join(art), t["colour"], t["topic"], t["title"],
+""" % (t["key"], " trio" if len(packs) == 3 else "", url, aria, "\n        ".join(art), t["colour"], t["topic"], t["title"],
        t["card"], buttons, t["key"].upper(), url, free)
+
+
+# a third level sits beside the pair, which stays Beginner and Intermediate
+LEVELS_CLASS = {1: " solo", 3: " three"}
 
 
 def theme_packs(t):
     solo = len(t["packs"]) == 1
-    out = ['    <div class="levels%s">\n' % (" solo" if solo else "")]
+    out = ['    <div class="levels%s">\n' % LEVELS_CLASS.get(len(t["packs"]), "")]
     for p in t["packs"]:
         name = t["title"] if solo else "%s, %s" % (t["title"], p["name"])
         out.append("""      <div class="pack" id="%s">
@@ -831,10 +835,10 @@ def theme_packs(t):
     out.append("    </div>\n")
     if not solo:
         out.append("""    <div class="pair" id="pair">
-      <div><h3>Both packs</h3><p>Sixty puzzles and sixty different words.</p></div>
+      <div><h3>%s</h3><p>Sixty puzzles and sixty different words.</p></div>
       <div class="actions">__BUY_%s_PAIR__</div>
     </div>
-""" % t["key"].upper())
+""" % ("Beginner and Intermediate" if len(t["packs"]) == 3 else "Both packs", t["key"].upper()))
     out.append(price_note())
     return "".join(out)
 
@@ -846,7 +850,8 @@ def theme_tries(t):
     <div class="levels%s">
 """ % (("Not sure of your level? Try one.", "This is the opening puzzle of the pack.", " solo") if solo else
        ("Not sure of your level? Try one of each.",
-        "These are the opening puzzles from the two packs.", ""))]
+        "These are the opening puzzles from the %s packs." % ("three" if len(t["packs"]) == 3 else "two"),
+        LEVELS_CLASS.get(len(t["packs"]), "")))]
     for p in t["packs"]:
         sheet = pack_img(pack_file(t, p, "puzzle"),
                          "The puzzle page %s: six kanji with readings and meanings above a six "
@@ -890,7 +895,7 @@ def theme_page(t):
     body = read("packs-theme-body.html")
     for token, value in (("title", t["title"]), ("strap", t["strap"]), ("lead", t["lead"]),
                          ("intro", t["intro"]), ("units", t["units"]),
-                         ("levels_label", "One pack" if len(t["packs"]) == 1 else "Two levels"),
+                         ("levels_label", {1: "One pack", 3: "Three levels"}.get(len(t["packs"]), "Two levels")),
                          ("packs", theme_packs(t)), ("tries", theme_tries(t)),
                          ("chapters", chapters), ("pages", pages)):
         body = body.replace("{%s}" % token, value)

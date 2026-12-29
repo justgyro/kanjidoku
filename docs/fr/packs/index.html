@@ -284,6 +284,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
 .duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 
+.duo.trio{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
 .theme+.theme{margin-top:44px}
 
 /* two levels, side by side */
@@ -293,6 +294,11 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .pack .cover{max-width:300px}
 .pack .spec{margin-top:auto}
 .pack .spec div{padding-right:16px; margin-right:16px}
+/* a theme with three levels */
+.levels.three{grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px}
+.three .pack .spec div{padding-right:12px; margin-right:12px}
+.three .answer{grid-template-columns:minmax(0,1fr)}
+.three .answer img{max-width:200px}
 /* a theme with a single pack: picture on the left, words on the right */
 .levels.solo{grid-template-columns:minmax(0,1fr)}
 .solo .pack{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto auto 1fr}
@@ -334,7 +340,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 @media (max-width:860px){
   .theme{grid-template-columns:minmax(0,1fr); gap:26px}
   .theme .duo{max-width:420px}
-  .levels{grid-template-columns:minmax(0,1fr)}
+  .levels,.levels.three{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
   .solo .pack,.solo .try{display:block}
 }
@@ -382,7 +388,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
     <h2 class="measure">Choisissez un thème, puis votre niveau.</h2>
     <p class="measure lede">Un pack est un petit livre PDF de sudokus en kanji. Vous le téléchargez, puis vous l’imprimez chez vous ou vous le résolvez sur tablette. Les règles sont celles des livres imprimés : remplissez la grille, lisez les cases colorées dans l’ordre, et vous obtenez un vrai mot japonais.</p>
     <p class="langnote">Les packs eux-mêmes sont en anglais : les titres, les sens et les notes y sont donnés en anglais.</p>
-    <p class="pricenote">Chaque pack coûte US$7, ou US$11 pour les deux niveaux d’un thème. Les prix incluent la TVA là où elle s’applique.</p>
+    <p class="pricenote">Chaque pack coûte US$7, ou US$11 pour le débutant et l’intermédiaire ensemble. Les prix incluent la TVA là où elle s’applique.</p>
 
     <div class="theme" id="food">
       <a class="duo" href="/fr/packs/food/" aria-label="The Menu, les packs sur la cuisine">
@@ -436,17 +442,19 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
       </div>
     </div>
     <div class="theme" id="manga">
-      <a class="duo" href="/fr/packs/manga/" aria-label="The Manga, les packs manga">
+      <a class="duo trio" href="/fr/packs/manga/" aria-label="The Manga, les packs manga">
         <img src="/img/manga-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Manga, Débutant : 30 sudokus en kanji avec des mots que vous croiserez dans les mangas.">
         <img src="/img/manga-cover.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Manga, Intermédiaire : 30 sudokus en kanji avec des mots que vous croiserez dans les mangas.">
+        <img src="/img/manga-cover-advanced.webp" width="620" height="802" loading="lazy" decoding="async" alt="La couverture de The Manga, Avancé : 30 sudokus en kanji avec des mots que vous croiserez dans les mangas.">
       </a>
       <div>
         <span class="lv"><i style="background:var(--n1)"></i> Manga</span>
         <h3>The Manga</h3>
-        <p class="lede">Cinq genres : combat, romance, école, fantasy, et mystère et horreur. Les deux packs n’ont aucun mot caché en commun.</p>
+        <p class="lede">Cinq genres : combat, romance, école, fantasy, et mystère et horreur. Les trois packs n’ont aucun mot caché en commun.</p>
         <div class="actions">
           <a class="btn" href="/fr/packs/manga/#beginner">Débutant</a>
           <a class="btn" href="/fr/packs/manga/#pack">Intermédiaire</a>
+          <a class="btn" href="/fr/packs/manga/#advanced">Avancé</a>
           
         </div>
         <p style="margin-top:16px"><a class="inline" href="/fr/packs/manga/#try">Essayer gratuitement une grille de chaque</a></p>

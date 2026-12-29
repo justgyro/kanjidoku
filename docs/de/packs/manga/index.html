@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="p:domain_verify" content="cebffc42dd4a96407d27914aaed93944"/>
 <title>The Manga: Kanji-Sudoku mit Manga-Wörtern — Kanjidoku</title>
-<meta name="description" content="Kanji-Sudoku mit Wörtern, die dir in Manga begegnen. Zwei PDF-Pakete, Einsteiger und Mittelstufe, mit je 30 Rätseln, Strichreihenfolge und einem Gratisrätsel zum Testen.">
+<meta name="description" content="Kanji-Sudoku mit Wörtern, die dir in Manga begegnen. Drei PDF-Pakete, Einsteiger, Mittelstufe und Fortgeschrittene, mit je 30 Rätseln, Strichreihenfolge und einem Gratisrätsel zum Testen.">
 <link rel="canonical" href="https://kanjidoku.net/de/packs/manga/">
 <link rel="alternate" hreflang="en" href="https://kanjidoku.net/packs/manga/">
 <link rel="alternate" hreflang="de" href="https://kanjidoku.net/de/packs/manga/">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Kanjidoku">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="The Manga: Kanji-Sudoku mit Manga-Wörtern — Kanjidoku">
-<meta property="og:description" content="Kanji-Sudoku mit Wörtern, die dir in Manga begegnen. Zwei PDF-Pakete, Einsteiger und Mittelstufe, mit je 30 Rätseln, Strichreihenfolge und einem Gratisrätsel zum Testen.">
+<meta property="og:description" content="Kanji-Sudoku mit Wörtern, die dir in Manga begegnen. Drei PDF-Pakete, Einsteiger, Mittelstufe und Fortgeschrittene, mit je 30 Rätseln, Strichreihenfolge und einem Gratisrätsel zum Testen.">
 <meta property="og:url" content="https://kanjidoku.net/de/packs/manga/">
 <meta property="og:image" content="https://kanjidoku.net/og/card-packs-manga.png">
 <meta property="og:image:width" content="1200">
@@ -284,6 +284,7 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
 .duo img,.pack img.cover{display:block; width:100%; height:auto; border:1px solid var(--rule); box-shadow:var(--shadow); background:#fff}
 
+.duo.trio{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
 .theme+.theme{margin-top:44px}
 
 /* two levels, side by side */
@@ -293,6 +294,11 @@ footer .mark{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; lett
 .pack .cover{max-width:300px}
 .pack .spec{margin-top:auto}
 .pack .spec div{padding-right:16px; margin-right:16px}
+/* a theme with three levels */
+.levels.three{grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px}
+.three .pack .spec div{padding-right:12px; margin-right:12px}
+.three .answer{grid-template-columns:minmax(0,1fr)}
+.three .answer img{max-width:200px}
 /* a theme with a single pack: picture on the left, words on the right */
 .levels.solo{grid-template-columns:minmax(0,1fr)}
 .solo .pack{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:44px; grid-template-rows:auto auto auto 1fr}
@@ -334,7 +340,7 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 @media (max-width:860px){
   .theme{grid-template-columns:minmax(0,1fr); gap:26px}
   .theme .duo{max-width:420px}
-  .levels{grid-template-columns:minmax(0,1fr)}
+  .levels,.levels.three{grid-template-columns:minmax(0,1fr)}
   .pack .cover{max-width:230px}
   .solo .pack,.solo .try{display:block}
 }
@@ -378,11 +384,11 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 
 <div class="wrap">
   <section>
-    <p class="label">Zwei Stufen</p>
+    <p class="label">Drei Stufen</p>
     <h2 class="measure">Jedes Raster versteckt ein Wort aus dem Manga.</h2>
-    <p class="measure lede">Löse das Rätsel, und du kannst es lesen. Beide Pakete durchlaufen dieselben fünf Genres, und kein verstecktes Wort kommt in beiden vor. Die Lösungen erklären, wie Manga jedes Wort verwenden.</p>
+    <p class="measure lede">Löse das Rätsel, und du kannst es lesen. Alle drei Pakete durchlaufen dieselben fünf Genres, und kein verstecktes Wort kommt zweimal vor. Die Lösungen erklären, wie Manga jedes Wort verwenden.</p>
     <p class="langnote">Die Pakete selbst sind auf Englisch: Titel, Bedeutungen und Anmerkungen stehen auf Englisch.</p>
-    <div class="levels">
+    <div class="levels three">
       <div class="pack" id="beginner">
         <img class="cover" src="/img/manga-cover-beginner.webp" width="620" height="802" loading="lazy" decoding="async" alt="Das Cover von The Manga, Einsteiger.">
         <h3>Einsteiger</h3>
@@ -405,9 +411,20 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
         </div>
         <div class="actions"><span class="price">US$7</span> <a class="btn" href="https://payhip.com/b/TzIco" target="_blank" rel="noopener">PDF kaufen</a> <a class="btn ghost" href="#try">Rätsel testen</a></div>
       </div>
+      <div class="pack" id="advanced">
+        <img class="cover" src="/img/manga-cover-advanced.webp" width="620" height="802" loading="lazy" decoding="async" alt="Das Cover von The Manga, Fortgeschrittene.">
+        <h3>Fortgeschrittene</h3>
+        <p class="lede"><strong>Überwiegend JLPT N1.</strong> Vierundzwanzig der dreißig Raster sind N1, vier N2, und zwei enthalten ein Kanji, das auf keiner JLPT-Liste steht. Fünf Bonusrätsel verstecken Soundwörter, und jede Lösung füllt eine ganze Mangaseite.</p>
+        <div class="spec">
+          <div><b>30</b><span>Rätsel</span></div>
+          <div><b>169</b><span>Kanji</span></div>
+          <div><b>70</b><span>Seiten</span></div>
+        </div>
+        <div class="actions"><span class="price">US$7</span> <span class="pending"><i></i> Demnächst</span> <a class="btn ghost" href="#try">Rätsel testen</a></div>
+      </div>
     </div>
     <div class="pair" id="pair">
-      <div><h3>Beide Pakete</h3><p>Sechzig Rätsel und sechzig verschiedene Wörter.</p></div>
+      <div><h3>Einsteiger und Mittelstufe</h3><p>Sechzig Rätsel und sechzig verschiedene Wörter.</p></div>
       <div class="actions"><span class="price">US$11</span> <span class="pending"><i></i> Demnächst</span></div>
     </div>
     <p class="pricenote">Die Preise enthalten die Mehrwertsteuer, wo sie anfällt.</p>
@@ -419,8 +436,8 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
   <section id="try">
     <p class="label">Kostenlos</p>
     <h2 class="measure">Nicht sicher, welche Stufe passt? Probier je ein Rätsel aus.</h2>
-    <p class="measure lede">Das sind die ersten Rätsel der beiden Pakete. Setz jedes Kanji genau einmal in jede Zeile, jede Spalte und jeden dick umrandeten Block und lies dann die farbigen Felder in der Reihenfolge ihrer Nummern. Spätere Raster gehen bis 9×9.</p>
-    <div class="levels">
+    <p class="measure lede">Das sind die ersten Rätsel der drei Pakete. Setz jedes Kanji genau einmal in jede Zeile, jede Spalte und jeden dick umrandeten Block und lies dann die farbigen Felder in der Reihenfolge ihrer Nummern. Spätere Raster gehen bis 9×9.</p>
+    <div class="levels three">
       <div class="try">
         <h3>Einsteiger: Jetzt wird es ernst</h3>
         <img class="sheet" src="/img/manga-puzzle-beginner.webp" width="900" height="1165" loading="lazy" decoding="async" alt="Die Rätselseite „Jetzt wird es ernst“: sechs Kanji mit Lesungen und Bedeutungen über einem 6×6-Raster, JLPT N4.">
@@ -449,6 +466,22 @@ summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
               <p class="word" lang="ja">主人公</p>
               <p><span lang="ja">しゅじんこう</span> shujinkō<br><strong>die Hauptfigur</strong></p>
               <p>Das Wort gilt auch für eine Heldin. Alle anderen in der Geschichte sind 脇役 (わきやく, wakiyaku), Nebenrollen, egal wie beliebt sie werden.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="try">
+        <h3>Fortgeschrittene: Erst alle vier, dann der Boss</h3>
+        <img class="sheet" src="/img/manga-puzzle-advanced.webp" width="900" height="1165" loading="lazy" decoding="async" alt="Die Rätselseite „Erst alle vier, dann der Boss“: sechs Kanji mit Lesungen und Bedeutungen über einem 6×6-Raster, JLPT N2.">
+        <div class="actions"><a class="btn ghost" href="/packs/manga/the-manga-advanced-free-puzzle.pdf">PDF-Download</a></div>
+        <details>
+          <summary>Lösung zeigen</summary>
+          <div class="answer">
+            <img src="/img/manga-answer-advanced.webp" width="440" height="440" loading="lazy" decoding="async" alt="Das gelöste Raster.">
+            <div>
+              <p class="word" lang="ja">四天王</p>
+              <p><span lang="ja">してんのう</span> shitennō<br><strong>die vier Stärksten; die großen Vier</strong></p>
+              <p>Die ersten vier waren buddhistische Wächter, einer für jede Himmelsrichtung. Heute bezeichnet das Wort die besten vier von fast allem, und in Manga greifen sie einer nach dem anderen an.</p>
             </div>
           </div>
         </details>

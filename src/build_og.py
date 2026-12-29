@@ -104,7 +104,9 @@ async def main():
         solo = len(t["packs"]) == 1
         jobs.append(("card-packs-%s.png" % t["key"],
                      card("", t["title"], t["strap"].rstrip("."),
-                          "PDF · %s · stroke orders" % ("JLPT N3 and up" if solo else "beginner and intermediate"),
+                          "PDF · %s · stroke orders" % ("JLPT N3 and up" if solo else
+                                                          "beginner, intermediate and advanced" if len(t["packs"]) == 3
+                                                          else "beginner and intermediate"),
                           "file://" + os.path.join(HERE, "img", "%s-cover%s.webp"
                                                    % (t["img"], "" if solo else "-beginner")))))
 

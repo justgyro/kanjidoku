@@ -110,12 +110,12 @@
   {
     "key": "manga", "title": "The Manga", "topic": "Manga", "colour": "n1", "img": "manga",
     "page_title": "The Manga: kanji sudoku with manga words — Kanjidoku",
-    "page_desc": "Kanji sudoku with words you will meet in manga. Two PDF packs, beginner and intermediate, with 30 puzzles each, stroke orders and a free puzzle to try.",
+    "page_desc": "Kanji sudoku with words you will meet in manga. Three PDF packs, beginner, intermediate and advanced, with 30 puzzles each, stroke orders and a free puzzle to try.",
     "strap": "Kanji sudoku with words you will meet in manga.",
     "cover_line": "30 kanji sudoku with words you will meet in manga",
-    "card": "Five genres: battle, romance, school, fantasy, and mystery and horror. The two packs share no hidden words.",
+    "card": "Five genres: battle, romance, school, fantasy, and mystery and horror. The three packs share no hidden words.",
     "lead": "Every grid hides a word from the page.",
-    "intro": "Solve the puzzle and you can read it. Both packs go through the same five genres, and no hidden word appears in both. The solutions explain how manga uses each word.",
+    "intro": "Solve the puzzle and you can read it. All three packs go through the same five genres, and no hidden word appears twice. The solutions explain how manga uses each word.",
     "unit": "genre", "units": "genres",
     "chapters": [
       ["Battle", "Lose, train, make friends and try again."],
@@ -140,6 +140,14 @@
         "puzzle": "His name is on the cover", "puzzle_level": "N3",
         "word": "主人公", "kana": "しゅじんこう", "romaji": "shujinkō", "meaning": "the main character",
         "note": "It works for a heroine too. Everyone else in the story is a 脇役 (わきやく, wakiyaku), a supporting part, however popular they become."
+      },
+      {
+        "id": "advanced", "name": "Advanced", "kanji": 169, "pages": 70,
+        "level": "Mostly JLPT N1.",
+        "about": "Twenty-four of the thirty grids are N1, four are N2, and two use a kanji that is on no JLPT list. Five bonus puzzles hide sound effects, each with a full manga page for its answer.",
+        "puzzle": "Beat all four, then the boss", "puzzle_level": "N2",
+        "word": "四天王", "kana": "してんのう", "romaji": "shitennō", "meaning": "the four strongest; the big four",
+        "note": "The first four were Buddhist guardians, one for each direction. Now the word names the top four of almost anything, and in manga they attack one at a time."
       }
     ]
   }
