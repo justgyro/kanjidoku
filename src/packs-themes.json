@@ -119,6 +119,7 @@
     "unit": "genre", "units": "genres",
     "shots": [
       ["opener", "The opening page of Battle: two fighters bump fists above the list of its six puzzles.", "Each genre opens with a manga picture"],
+      ["mystery", "A puzzle page from Mystery and Horror with nine kanji in the key, blood, tooth and demon among them, above a nine by nine grid.", "Grids run up to a full 9×9"],
       ["sound", "A sound-effect puzzle: a manga scene of two people in a lift, with four empty boxes in a burst, above a six by six grid of katakana.", "From the Advanced pack: a bonus sound-effect puzzle"]
     ],
     "chapters": [

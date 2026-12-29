@@ -890,8 +890,8 @@ def theme_page(t):
          "Grids run up to a full 9×9"),
         ("strokes", "A stroke-order page with twelve kanji drawn large, each stroke numbered.",
          "Stroke orders for every kanji, at the back")]
-    if "shots" in t:  # a theme's own pages take the place of the first one
-        shots[:1] = [tuple(s) for s in t["shots"]]
+    if "shots" in t:  # a theme's own pages come first, then the stroke orders
+        shots[:2] = [tuple(s) for s in t["shots"]]
     pages = "".join("      <figure>%s<figcaption>%s</figcaption></figure>\n"
                     % (pack_img("%s-%s.webp" % (t["img"], kind), alt), caption)
                     for kind, alt, caption in shots)
