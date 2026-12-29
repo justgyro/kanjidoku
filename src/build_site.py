@@ -21,6 +21,7 @@ artifact CSP no longer applies. And each language is a document of its own,
 with its language in the markup, so a crawler and a shared link both get the
 language they asked for.
 """
+import hashlib
 import io
 import json
 import os
@@ -169,7 +170,14 @@ def read(p):
     return io.open(os.path.join(HERE, p), encoding="utf-8").read()
 
 
+def stamp(m):
+    """/img/x.webp?v=1a2b3c4d: the address changes with the picture, so no browser keeps an old one."""
+    with open(os.path.join(HERE, "img", m.group(1)), "rb") as f:
+        return 'src="/img/%s?v=%s"' % (m.group(1), hashlib.sha256(f.read()).hexdigest()[:8])
+
+
 def write(rel, text):
+    text = re.sub(r'src="/img/([^"?]+)"', stamp, text)
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     io.open(p, "w", encoding="utf-8").write(text)
