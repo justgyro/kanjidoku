@@ -10,8 +10,8 @@
   "seasons_beginner":     {"url": "https://payhip.com/b/EKCZL", "price": "US$6"},
   "seasons_intermediate": {"url": "https://payhip.com/b/0jZiO", "price": "US$6"},
   "seasons_pair":         {"url": "https://payhip.com/b/7iIQb", "price": "US$10"},
-  "manga_beginner":       {"url": "", "price": "US$6"},
-  "manga_pack":           {"url": "https://payhip.com/b/TzIco", "price": "US$6"},
-  "manga_advanced":       {"url": "", "price": "US$6"},
-  "manga_pair":           {"url": "", "price": "US$10"}
+  "manga_beginner":       {"url": "https://payhip.com/b/TzIco", "price": "US$6"},
+  "manga_pack":           {"url": "https://payhip.com/b/7ke6d", "price": "US$6"},
+  "manga_advanced":       {"url": "https://payhip.com/b/61aqN", "price": "US$6"},
+  "manga_pair":           {"url": "https://payhip.com/b/tTNXx", "price": "US$10"}
 }
